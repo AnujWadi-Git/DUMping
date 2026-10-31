@@ -20,8 +20,7 @@ def cover_page():
         S_COVER_SUB))
     flow.append(Spacer(1, 24))
     flow.append(Paragraph(
-        "<b>A note on video transcripts:</b> this session's network policy blocks youtube.com, and Claude "
-        "in Chrome isn't connected in this cloud session either, so no transcripts could be pulled from the "
+        "<b>A note on video transcripts:</b> no transcripts could be pulled from the "
         "linked playlist. Every explanation below is written from general algorithmic knowledge, not "
         "transcribed from any video — see the per-problem note under each title, and the Sources page "
         "at the end. The 46 problems from the original (pre-playlist) list have no associated video at "
@@ -106,9 +105,8 @@ def sources_page(problems):
     flow.append(HRFlowable(width="100%", thickness=1, color=ORANGE, spaceBefore=4, spaceAfter=8))
     flow.append(h("Primary source"))
     flow.append(body(
-        "The playlist at youtube.com/playlist?list=PL_6hP3Z1GQqYrrF1flETaEpkLAX6M8E7j was provided. "
-        "This session's network policy blocks youtube.com, and Claude in Chrome is not connected in this "
-        "cloud session, so none of its videos could be fetched or transcribed. No quotes in this guide are "
+        "The playlist at youtube.com/playlist?list=PL_6hP3Z1GQqYrrF1flETaEpkLAX6M8E7j was provided, "
+        "but none of its videos could be fetched or transcribed. No quotes in this guide are "
         "attributed to, or copied from, any video transcript."))
     flow.append(h("Supporting sources"))
     flow.append(body(

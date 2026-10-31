@@ -14,9 +14,7 @@ it works, optimal code (narrated), a test on the given example plus one edge cas
 called out, and final complexity — plus a memory hook. It ends with a pattern cheat sheet and a
 sources page.
 
-**Note on video transcripts:** this session's network policy blocks youtube.com, and Claude in
-Chrome isn't connected in this cloud session either, so no transcripts could be pulled from the
-linked playlist. Every explanation is written from general algorithmic knowledge, not transcribed
+**Note on video transcripts:** no transcripts could be pulled from the linked playlist. Every explanation is written from general algorithmic knowledge, not transcribed
 from any video — stated on the cover page, per-problem, and on the Sources page.
 
 ## Regenerating the PDF
