@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume defense plan</title>
+<meta name="claude:search" content="An interactive 15-day study plan and progress tracker for software, AI and solutions engineering interviews. Each day lists what to learn, what to build by hand with AI turned off, a data structures practice pattern, a Claude code review and a no-notes spoken check, with checkboxes, a start date, and filters for three resume versions. Also known as a crash course checklist or interview prep schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a sticky day rail over a single column of day cards, each card a checklist of five timed blocks. */
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --surface2:#f5f7fa; --ink:#131a26; --muted:#556073; --line:#d3dae4;
+  --accent:#d4401a;
+  --p1:#2a62d6; --p2:#7b4bd1; --p3:#a85a05; --p4:#1b7a50; --on-ph:#ffffff;
+  --font-display:"Archivo",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141c; --surface:#172030; --surface2:#1c2738; --ink:#e8edf5; --muted:#9aa7bb; --line:#2a3547;
+    --accent:#ff7a4d;
+    --p1:#7ea6ff; --p2:#b595ff; --p3:#f0a24a; --p4:#55c995; --on-ph:#0f141c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --surface:#172030; --surface2:#1c2738; --ink:#e8edf5; --muted:#9aa7bb; --line:#2a3547;
+  --accent:#ff7a4d;
+  --p1:#7ea6ff; --p2:#b595ff; --p3:#f0a24a; --p4:#55c995; --on-ph:#0f141c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-body);-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+button,input{font:inherit;color:inherit}
+
+/* header */
+.top{padding:40px 0 22px}
+.kicker{font:500 12px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font:800 clamp(30px,5.4vw,48px)/1.04 var(--font-display);margin:12px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+.lede{max-width:62ch;color:var(--muted);margin:0;font-size:17px}
+.summary{display:grid;grid-template-columns:1fr auto;gap:20px 32px;align-items:end;margin-top:26px}
+.pct{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pct b{font:600 40px/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.pct span{font:13px var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s ease}
+.startbox{display:flex;flex-direction:column;gap:6px;font:13px var(--font-mono);color:var(--muted)}
+.startbox input{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);font:500 14px var(--font-mono);min-height:40px}
+.status{color:var(--ink);font-weight:500}
+
+/* rhythm */
+.rules{counter-reset:r;list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.rules li{counter-increment:r;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 48px;position:relative;font-size:15px}
+.rules li::before{content:counter(r);position:absolute;left:14px;top:12px;font:600 18px/1 var(--font-mono);color:var(--accent)}
+.rules b{display:block;font:600 14px var(--font-mono);margin-bottom:2px}
+.nai{display:inline-block;font:600 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:3px 5px;margin-right:6px;vertical-align:1px}
+.rhythm{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:6px 0 4px}
+.rhythm div{border-top:3px solid var(--ink);padding-top:8px}
+.rhythm b{font:600 18px var(--font-mono);display:block;font-variant-numeric:tabular-nums}
+.rhythm span{font-size:14px;color:var(--muted)}
+.rhythm-note{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+/* sticky bar */
+.bar{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;z-index:5}
+@media (min-width:720px){.bar{position:sticky;top:0}}
+.barin{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px}
+.rail{display:flex;flex-wrap:wrap;gap:6px}
+.dbtn{--f:0;--ph:var(--p1);width:38px;height:38px;border-radius:8px;border:1.5px solid var(--ph);
+  background:linear-gradient(to top,color-mix(in srgb,var(--ph) 38%,transparent) calc(var(--f)*100%),transparent calc(var(--f)*100%)),var(--surface);
+  color:var(--ink);font:500 13px var(--font-mono);cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
+.dbtn.done{background:var(--ph);color:var(--on-ph);font-weight:600}
+.dbtn.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.dbtn.dim{opacity:.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chips small{font:12px var(--font-mono);color:var(--muted);margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:34px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* phases legend */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 4px;font:12px var(--font-mono);color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+
+/* day cards */
+main{padding-bottom:56px}
+.day{--ph:var(--p1);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ph);border-radius:10px;margin:14px 0;scroll-margin-top:110px}
+.day[data-ph="2"]{--ph:var(--p2)} .day[data-ph="3"]{--ph:var(--p3)} .day[data-ph="4"]{--ph:var(--p4)}
+.day.skim{border-left-style:dashed}
+.day summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:2px 16px;align-items:center;padding:14px 16px 14px 14px}
+.day summary::-webkit-details-marker{display:none}
+.dnum{grid-row:1 / span 2;font:700 34px/1 var(--font-display);color:var(--ph);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.dtitle{font:700 20px/1.2 var(--font-display);text-wrap:balance}
+.dmeta{font:12px var(--font-mono);color:var(--muted);display:flex;gap:4px 12px;flex-wrap:wrap}
+.dmeta .ph{color:var(--ph);font-weight:600}
+.dmeta .tdy{color:var(--accent);font-weight:600}
+.skimtag{display:none}
+.day.skim .skimtag{display:inline}
+.dright{grid-row:1 / span 2;grid-column:3;display:flex;align-items:center;gap:12px}
+.dprog{font:500 13px var(--font-mono);font-variant-numeric:tabular-nums}
+.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s ease;margin-bottom:3px}
+.day[open] .chev{transform:rotate(-135deg);margin-bottom:-3px}
+.dbody{border-top:1px solid var(--line);padding:4px 18px 14px}
+.backs{font:13px/1.5 var(--font-mono);color:var(--muted);padding:10px 0 4px;margin:0}
+.backs b{color:var(--ink);font-weight:600}
+.watch{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-left:3px solid var(--accent);padding:9px 12px;border-radius:4px;margin:8px 0 6px;font-size:15px}
+.blk{display:grid;grid-template-columns:24px 1fr;gap:2px 12px;padding:12px 0;border-top:1px dashed var(--line)}
+.blk:first-of-type{border-top:0}
+.blk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ph);cursor:pointer}
+.bh{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}
+.bh label{font:600 13px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.bt{font:12px var(--font-mono);color:var(--muted)}
+.bc{grid-column:2}
+.bc p{margin:4px 0}
+.bc ul{margin:4px 0 0;padding-left:18px}
+.bc li{margin:3px 0}
+.bc .res{font:13px/1.5 var(--font-mono);color:var(--muted);margin-top:8px}
+.blk.done .bc{opacity:.55}
+.blk.done .bh label{text-decoration:line-through;text-decoration-thickness:1px}
+
+/* sections below the days */
+h2{font:800 clamp(24px,4vw,32px)/1.1 var(--font-display);margin:48px 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px;max-width:64ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:4px 20px;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{font:600 14px var(--font-mono)}
+.row span{color:var(--muted);font-size:15px}
+.q4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.q4 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.q4 b{font:600 12px var(--font-mono);color:var(--accent);display:block;margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase}
+.q4 span{font-size:15px}
+.num{display:grid;grid-template-columns:24px minmax(130px,220px) 1fr;gap:4px 14px;padding:12px 16px;border-top:1px solid var(--line);align-items:start}
+.num:first-child{border-top:0}
+.num input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.num label{font:600 14px var(--font-mono);cursor:pointer}
+.num span{color:var(--muted);font-size:15px}
+.num.done label{text-decoration:line-through;text-decoration-thickness:1px}
+.limits{margin:0;padding-left:20px;color:var(--ink)}
+.limits li{margin:6px 0;max-width:70ch}
+footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:12px var(--font-mono);color:var(--muted);margin-top:36px}
+.reset{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;cursor:pointer;font:500 12px var(--font-mono);min-height:36px}
+
+@media (max-width:719px){
+  .summary{grid-template-columns:1fr}
+  .rhythm{grid-template-columns:repeat(2,1fr)}
+  .rules{grid-template-columns:1fr}
+  .q4{grid-template-columns:1fr 1fr}
+  .row,.num{grid-template-columns:24px 1fr}
+  .row{grid-template-columns:1fr}
+  .num span{grid-column:2}
+  .dtitle{font-size:18px}
+  .dnum{font-size:28px;min-width:36px}
+  .dbody{padding:4px 14px 12px}
+}
+@media (max-width:420px){.q4{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">15 days · about 6.5 focused hours a day</p>
+    <h1>Defend every line on your resume</h1>
+    <p class="lede">One plan for all three resume versions: Software Engineer, FDE and Solutions, and AI Engineer. You write every build yourself with AI turned off. Claude only reviews your finished code and quizzes you afterward. A day is finished when you can explain its topic out loud with no notes.</p>
+    <div class="summary">
+      <div>
+        <div class="pct"><b id="pct">0%</b><span id="counts">0 of 0 blocks · 0 of 15 days</span></div>
+        <div class="meter" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i id="meterfill"></i></div>
+      </div>
+      <div class="startbox">
+        <label for="start">Start date</label>
+        <input type="date" id="start">
+        <span class="status" id="status"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap barin">
+    <div class="rail" id="rail" role="navigation" aria-label="Jump to a day"></div>
+    <div class="chips" id="chips">
+      <small>Resume</small>
+      <button class="chip" type="button" data-role="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-role="swe" aria-pressed="false">Software Engineer</button>
+      <button class="chip" type="button" data-role="fde" aria-pressed="false">FDE and Solutions</button>
+      <button class="chip" type="button" data-role="ai" aria-pressed="false">AI Engineer</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="legend" aria-label="Phases">
+    <span style="--c:var(--p1)">Days 1–6 Full-stack</span>
+    <span style="--c:var(--p2)">Days 7–10 Systems and ML</span>
+    <span style="--c:var(--p3)">Days 11–13 LLM and native</span>
+    <span style="--c:var(--p4)">Days 14–15 Interview</span>
+  </div>
+
+  <h2>Ground rules</h2>
+  <p class="sub">The goal is that you can code this without help. Claude is the reviewer and the examiner, never the author.</p>
+  <ol class="rules">
+    <li><b>AI off while you build.</b> Turn off Copilot, Cursor, Claude Code and chat assistants in your editor. You type every line.</li>
+    <li><b>Stuck? Docs first.</b> Read the official docs and your notes. Debug with print statements and the debugger. Write down what you tried before you give up on a problem.</li>
+    <li><b>Claude reviews afterward.</b> Paste your finished code and ask for bugs, edge cases and design problems. Ask it to point at issues, not rewrite. Fix them yourself.</li>
+    <li><b>Then the no-notes check.</b> Close everything and answer the day's questions out loud. Ask Claude to quiz you on the same topic and grade your answers.</li>
+  </ol>
+
+  <h2>Every day, same rhythm</h2>
+  <p class="sub">If a day runs long, cut the Learn block. Keep the Build and the no-notes check.</p>
+  <div class="rhythm">
+    <div><b>2 hrs</b><span>Learn</span></div>
+    <div><b>2.5 hrs</b><span>Build by hand</span></div>
+    <div><b>1 hr</b><span>DSA, 2 problems</span></div>
+    <div><b>20 min</b><span>Claude reviews</span></div>
+    <div><b>25 min</b><span>No-notes check</span></div>
+    <div><b>15 min</b><span>Flashcards</span></div>
+  </div>
+  <p class="rhythm-note" id="rolenote">Showing all days. Pick a resume above to open only the days it leans on and fold the rest.</p>
+
+  <div id="days"></div>
+
+  <h2>Skim only</h2>
+  <p class="sub">Give each of these 30 minutes. Prepare a two-minute honest answer so you are not caught blank, and expect shallow questions on them.</p>
+  <div class="panel" id="skim"></div>
+
+  <h2>Bullet drill</h2>
+  <p class="sub">For every bullet on every resume, answer these four. Do it on Day 15, and before then whenever a day touches a bullet.</p>
+  <div class="q4">
+    <div><b>What</b><span>did you build or do, in one sentence?</span></div>
+    <div><b>Why</b><span>this approach over the alternatives?</span></div>
+    <div><b>How</b><span>does it work, one layer deeper than is comfortable?</span></div>
+    <div><b>Change</b><span>what would you do differently, and how did you measure the result?</span></div>
+  </div>
+  <p class="sub">Tick each claim only when you can say exactly how it was measured. If you can't, soften or cut it before an interviewer asks.</p>
+  <div class="panel" id="nums"></div>
+
+  <h2>Honest limits</h2>
+  <ul class="limits">
+    <li>Fifteen days gets you to credible and able to defend your own work. It does not get you to production mastery of PyTorch, graphics APIs or AWS.</li>
+    <li>Build every mini-project, even a tiny one. Code you wrote this week is what makes an answer sound lived-in.</li>
+    <li>The riskiest bullets are the ones with numbers and the Apara graphics-layer claim. Spend Day 15 there first.</li>
+  </ul>
+
+  <footer>
+    <span>Progress is saved in this browser only.</span>
+    <button class="reset" type="button" id="reset">Clear all progress</button>
+  </footer>
+</main>
+
+<script>
+const DAYS = [
+  {n:1, ph:1, title:"Git, the web and HTTP", roles:["swe","fde"], dsa:"Arrays and hashing",
+   backs:"Git workflow · working in a shared codebase",
+   learn:["Terminal, commits, branches, merge vs rebase, pull requests, resolving conflicts","HTTP methods, status codes, headers, cookies, DNS, TLS"],
+   res:["The Missing Semester (MIT)","Pro Git, chapters 1–3","MDN: How the web works"],
+   build:"A repo with a branch, a pull request and a deliberately resolved merge conflict. Then trace one HTTP request end to end in the browser's Network tab.",
+   say:["What is the difference between merge and rebase?","What happens between typing a URL and seeing a page?"]},
+  {n:2, ph:1, title:"JavaScript and TypeScript", roles:["swe","fde"], dsa:"Two pointers",
+   backs:"Shipped TypeScript and React features for Mello FM",
+   learn:["Scope, closures, this, promises, async/await, the event loop, fetch","TypeScript types, interfaces, generics, union types, narrowing, strict mode"],
+   res:["javascript.info","The TypeScript Handbook"],
+   build:"A page that fetches a public API and renders a list with loading and error states, then convert it to TypeScript.",
+   say:["What is the event loop?","What is a closure?","What is unknown vs any, and why does TypeScript help a team?"]},
+  {n:3, ph:1, title:"React and Capacitor", roles:["swe","fde"], dsa:"Sliding window",
+   backs:"Reusable UI components so listeners browse events · the Capacitor app · the responsive 25-page site",
+   learn:["Components, props, state, hooks (useState, useEffect, useMemo, custom hooks), keys, context, data fetching","Capacitor: a webview-wrapped app, native plugins, cap sync, running on iOS and Android","Skim responsive CSS: flexbox, grid, media queries"],
+   res:["react.dev, the Learn section","capacitorjs.com docs","MDN: Responsive design"],
+   build:"An events browser with search and filters and a reusable EventCard component. Wrap it in Capacitor and run it in a simulator.",
+   say:["What triggers a re-render?","What makes a component reusable?","Capacitor vs React Native: why one codebase for web and app?"]},
+  {n:4, ph:1, title:"Node, Express and REST", roles:["swe","fde"], dsa:"Stack",
+   backs:"Node.js and Express REST APIs for the blood bank system",
+   learn:["Node runtime, Express routing, middleware, validation, error handling","REST design: resources, verbs, status codes, pagination","Authentication basics: sessions vs JWT"],
+   res:["Node.js docs","Express docs","Web API Design (Apigee, free)"],
+   build:"A CRUD API for donation records with input validation and authentication.",
+   say:["What is middleware?","What makes an API RESTful?","PUT vs PATCH?","Sessions vs JWT: when each?"]},
+  {n:5, ph:1, title:"PostgreSQL and Supabase", roles:["swe","fde"], dsa:"Binary search",
+   backs:"PostgreSQL in two jobs · Supabase events feature that shows one staff post on web and app",
+   learn:["Primary and foreign keys, joins, indexes, transactions (ACID), normalization, EXPLAIN, migrations","Supabase: Postgres as a service, auth, Row Level Security, auto-generated API, realtime"],
+   res:["postgresqltutorial.com","SQLBolt","Use the Index, Luke","Supabase docs: quickstart and RLS guide"],
+   build:"The blood-bank schema (donors, donations, hospitals, inventory) with joins and an index checked using EXPLAIN. Then a Supabase events table with RLS that your React app reads.",
+   say:["What does an index cost?","What is a transaction?","How can one table feed both a website and an app?","What does Row Level Security protect?"]},
+  {n:6, ph:1, title:"FastAPI, CI/CD and AWS basics", roles:["swe","fde"], dsa:"Linked list",
+   backs:"Git and CI/CD that cut bug fix time from two days to four hours · hosted on AWS · FastAPI voice assistant",
+   learn:["FastAPI: path operations, Pydantic models, async endpoints, background tasks","CI/CD stages, GitHub Actions, secrets, deploy strategies","AWS skim: IAM, EC2, S3, RDS, Lambda"],
+   res:["FastAPI official tutorial","GitHub Actions docs","AWS Cloud Practitioner overview"],
+   build:"A GitHub Actions workflow that runs tests on every pull request and deploys on merge. One FastAPI endpoint with a Pydantic model.",
+   say:["Why did CI/CD cut fix time from two days to four hours?","EC2 vs Lambda?","Why does least-privilege IAM matter?"]},
+  {n:7, ph:2, title:"System design and the job queue", roles:["swe","fde"], dsa:"Trees: BFS and DFS",
+   backs:"Job queue cut reply wait from 20 to 7 seconds · system design coursework",
+   watch:"Be exact about what made 20 seconds into 7. A queue alone does not make anything faster. Parallel calls, moving work off the request, or not blocking do. Know which one it was.",
+   learn:["Load balancing, caching, replication, sharding, CDNs, consistency vs availability, back-of-envelope estimates","Job queues: producers, consumers, workers, Celery or RQ with Redis, retries, idempotency, async I/O, p50 and p95 latency"],
+   res:["The System Design Primer (GitHub)","Designing Data-Intensive Applications, chapter 1","Celery or RQ docs","FastAPI background tasks docs"],
+   build:"Draw the blood-bank system at 3 hospitals, then at 300. Then build a FastAPI endpoint that fetches 5 slow sources in parallel and measure before and after.",
+   say:["What breaks first as traffic grows, and how do you fix it?","Why did the queue make replies faster?","How did you measure 20 seconds and 7 seconds?"]},
+  {n:8, ph:2, title:"Classical ML and forecasting", roles:["ai"], dsa:"Heap and priority queue",
+   backs:"Python ML models on 10,000+ donation records · shortage forecast seven days out",
+   learn:["NumPy, pandas, matplotlib, Jupyter","Supervised learning, train/validation/test splits, overfitting, regularization, cross-validation, precision, recall, F1, MAE and RMSE","Time series: trend, seasonality, lag features, rolling windows, walk-forward validation, naive baselines"],
+   res:["Andrew Ng's Machine Learning Specialization (skim)","scikit-learn docs","Forecasting: Principles and Practice (free online)"],
+   build:"A 7-day-ahead forecast on synthetic donation data, compared with a naive baseline using walk-forward validation.",
+   say:["How do you know a model is not overfitting?","Why is accuracy a bad metric for rare shortages?","Why can't you shuffle time-series data when splitting?","How do you prove the model beats a simple baseline?"]},
+  {n:9, ph:2, title:"Deep learning and LSTM", roles:["ai"], dsa:"Graphs: BFS and DFS",
+   backs:"LSTM models in Harmony · Deep Learning coursework",
+   learn:["Neurons, layers, activations, loss, backpropagation, gradient descent, Adam, dropout, PyTorch basics","Why plain RNNs forget (vanishing gradients). LSTM gates: forget, input, output"],
+   res:["Karpathy's Neural Networks: Zero to Hero (first lectures)","Chris Olah: Understanding LSTM Networks"],
+   build:"A small neural network in PyTorch, then an LSTM that classifies sequences.",
+   say:["What does backprop actually compute?","What problem do LSTM gates solve?"]},
+  {n:10, ph:2, title:"Transformers, BERT and fusion", roles:["ai"], dsa:"Graphs, part two",
+   backs:"BERT models · three data types in Harmony · NLP, vision and RL coursework",
+   watch:"Write down your own answer today: what are the three data types in Harmony, and how did you combine them?",
+   learn:["Tokenization, self-attention, encoder vs decoder, pretraining vs fine-tuning, masked language modeling","Fusing modalities: early vs late fusion","Skim: convolutions and CNNs; states, actions, rewards, Q-learning"],
+   res:["Jay Alammar: The Illustrated Transformer","Hugging Face NLP course","Stanford CS231n notes (skim)","Sutton and Barto, chapter 1 (skim)"],
+   build:"Fine-tune BERT on a small text-classification set with Hugging Face.",
+   say:["Why did attention beat RNNs?","Why fine-tune instead of training from scratch?","How did you combine the three data types?"]},
+  {n:11, ph:3, title:"LLM APIs, embeddings and RAG", roles:["ai","fde"], dsa:"1-D dynamic programming",
+   backs:"Claude LLM APIs · RAG · grounded answers from five live data sources · embeddings in Clippy",
+   learn:["Messages, system prompts, tokens, context windows, temperature, streaming, tool calling","Embeddings, cosine similarity, chunking, vector stores","The RAG pipeline: ingest, chunk, embed, retrieve, rerank, generate with citations. Hybrid search and how to evaluate it"],
+   res:["Anthropic docs (docs.claude.com)","sentence-transformers docs","pgvector README","Anthropic's contextual retrieval post"],
+   build:"A Q&A bot over 3 sources using embeddings and retrieval, with cited answers.",
+   say:["What is a context window?","How does tool calling work, step by step?","Why chunk documents?","How does RAG reduce hallucination, and what do you do when retrieval is wrong?"]},
+  {n:12, ph:3, title:"MCP, guardrails and voice", roles:["ai","fde"], dsa:"Backtracking",
+   backs:"MCP tools · guardrails that block passwords, API keys and one-time codes · the voice assistant",
+   learn:["MCP: servers, tools, resources, prompts, transports, how an agent loop picks a tool, security of tool access","Guardrails: input and output filters, PII and secret detection, prompt injection, false positives vs false negatives","Voice pipelines: speech to text, text to speech, streaming audio, latency budget"],
+   res:["modelcontextprotocol.io","OWASP Top 10 for LLM Applications","Whisper docs"],
+   build:"A small MCP server that exposes one data source, called from Claude. Then a filter that detects API keys and one-time-code-like strings.",
+   say:["What problem does MCP solve compared with hand-written API wrappers?","What are the failure modes of regex-based detection?","Which error is worse: blocking a safe copy or storing a secret?","Where does latency come from in a voice pipeline?"]},
+  {n:13, ph:3, title:"Swift, on-device LLMs and Metal", roles:["swe","ai"], dsa:"Intervals and greedy",
+   backs:"Clippy: Swift app with on-device LLM search · Apara: Direct3D 12 to Metal graphics layer",
+   watch:"The hardest day. Stay at overview depth, and be honest about what Claude Code did and what you did yourself.",
+   learn:["Swift optionals, structs vs classes, SwiftUI, NSPasteboard, menu bar apps, persistence","On-device models: quantization, model size vs RAM, Core ML, MLX, llama.cpp","GPU pipeline, command queues, pipeline state objects, HLSL vs MSL","Translation layers: Wine, DXVK, MoltenVK, Rosetta 2, unified memory"],
+   res:["Apple's SwiftUI tutorials","MLX docs","Apple Metal docs","DXVK README"],
+   build:"A menu bar app that logs clipboard text and expires it after 24 hours. Then read how DXVK maps a Direct3D call to another API.",
+   say:["How do you watch the clipboard on macOS?","Why on-device for a clipboard, and what did you give up?","What does the D3D12-to-Metal layer translate, and where is performance lost?"]},
+  {n:14, ph:4, title:"AI agents, leadership and the FDE angle", roles:["fde"], dsa:"Mixed set, timed",
+   backs:"Using AI coding agents · led a five-person team · interviewed 12+ coordinators · trained 20+ staff · presented to a seven-member panel · 15+ beta users",
+   learn:["Prompting agents, project context notes, reviewing diffs critically, tests as guardrails","Requirement interviews, scoping, training non-technical users, presenting","Forward deployed engineering: customer scoping, integrating with messy systems, rapid prototyping, demos"],
+   res:["Claude Code docs and best practices","The Mom Test (Rob Fitzpatrick)","Palantir's engineering writing on forward deployed engineers"],
+   build:"One STAR story (Situation, Task, Action, Result with numbers) for every bullet that mentions people. Plus a 10-minute demo script of the voice assistant for a non-technical customer.",
+   say:["How do you make sure agent-written code is correct and maintainable?","What did the coordinators tell you that changed what you built?","How is a forward deployed engineer different from a typical software engineer?"]},
+  {n:15, ph:4, title:"Full mock drill", roles:["swe","fde","ai"], dsa:"",
+   backs:"Every bullet and every number",
+   blocks:[
+     {k:"drill", label:"Bullet drill", time:"Morning", html:"<p>Answer what, why, how and what you would change for every bullet on every resume. Cross out or soften any number you can't back up. Use the checklist at the bottom of this page.</p>"},
+     {k:"mock", label:"Mock interview", time:"Afternoon · 45 min", html:"<ul><li>Ask Claude or a friend to grill you bullet by bullet</li><li>One system-design question</li><li>Two DSA problems, timed</li></ul>"},
+     {k:"cards", label:"Flashcard review", time:"Last hour", html:"<p>Go through every card you wrote over the last 14 days. Re-do the ones you miss.</p>"}
+   ]}
+];
+
+const PHASES = {1:"Full-stack", 2:"Systems and ML", 3:"LLM and native", 4:"Interview"};
+const ROLE_NAMES = {swe:"Software Engineer", fde:"FDE and Solutions", ai:"AI Engineer"};
+
+const SKIM = [
+  ["PHP", "Server-side scripts, forms and sessions. Why you used it for the first public site."],
+  ["Computer vision", "What a convolution does, what a CNN is, what transfer learning means."],
+  ["Reinforcement learning", "States, actions, rewards, exploration vs exploitation, Q-learning in one minute."],
+  ["Spark and data at scale", "Why one machine isn't always enough, batch vs stream, what a shuffle costs."],
+  ["AWS depth", "EC2 vs Lambda, IAM least privilege, what RDS gives you over running Postgres yourself."],
+  ["Direct3D 12 internals", "Command lists, pipeline state objects, resource barriers, and how HLSL maps to MSL at a high level."]
+];
+
+const NUMS = [
+  ["20 s → 7 s", "Which change gave the gain: parallel calls, offloading, or not blocking? How many runs, on what machine?"],
+  ["2 days → 4 hours", "What exactly was timed: report to deployed fix? How many bugs before and after?"],
+  ["10,000+ records", "Where the data came from, the features, the split, the metric and the baseline."],
+  ["7 days ahead", "The forecast horizon, how you validated it, and the error against a naive baseline."],
+  ["12,000+ users", "Unique visitors or sessions? Over what period? Which analytics source?"],
+  ["30+ peers · 15+ beta users", "Who they were, how you collected feedback, and what you changed because of it."],
+  ["Apara graphics layer", "Exactly what you wrote, what Claude Code wrote, and what you debugged yourself."],
+  ["Team and reach figures", "5-person team, 3 hospitals, 12+ coordinators, 20+ staff trained, 7-member panel, 5 data sources, 3 data types. Names, dates and who did what."]
+];
+
+const KEY = "resume-defense-plan-v1";
+const hot = window.claude && window.claude.hot;
+let S = {done:{}, nums:{}, role:"all", start:""};
+
+function pad(n){return String(n).padStart(2,"0")}
+function todayISO(){const t=new Date();return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())}
+function parseISO(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function loadLS(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+function blocksFor(d){
+  if(d.blocks) return d.blocks;
+  const learn = "<ul>"+d.learn.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul><p class=\"res\">Resources: "+d.res.map(esc).join(" · ")+"</p>";
+  const say = "<ul>"+d.say.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";
+  return [
+    {k:"learn", label:"Learn", time:"2 hrs", html:learn},
+    {k:"build", label:"Build by hand", time:"2.5 hrs", html:"<p><span class=\"nai\">AI off</span> "+esc(d.build)+"</p><p class=\"res\">Stuck: official docs, your notes, a debugger. No generated code until the review step.</p>"},
+    {k:"dsa", label:"DSA by hand", time:"1 hr", html:"<p><span class=\"nai\">AI off</span> "+esc(d.dsa)+". Two problems from the NeetCode 150 list.</p><p class=\"res\">Try for 30 minutes before you read an editorial. Then close it and re-code the solution from memory.</p>"},
+    {k:"review", label:"Claude reviews", time:"20 min", html:"<p>Paste today's finished code into Claude. Ask for bugs, edge cases and design problems, and ask it to point at them rather than rewrite. Fix each one yourself.</p>"},
+    {k:"say", label:"No-notes check", time:"25 min", html:"<p>Close the notes and answer out loud:</p>"+say+"<p class=\"res\">Then ask Claude to quiz you on today's topic and grade your answers. Anything you miss becomes a flashcard.</p>"},
+    {k:"cards", label:"Flashcards", time:"15 min", html:"<p>Write 5 cards from today, including every question you missed: a question and a one-line answer.</p>"}
+  ];
+}
+const keysFor = d => blocksFor(d).map(b => "d"+d.n+"-"+b.k);
+
+function render(){
+  document.getElementById("days").innerHTML = DAYS.map(d=>{
+    const blocks = blocksFor(d);
+    const rows = blocks.map(b=>{
+      const id = "d"+d.n+"-"+b.k;
+      return '<div class="blk" id="row-'+id+'"><input type="checkbox" id="'+id+'" data-k="'+id+'" aria-label="Mark '+b.label+' done for day '+d.n+'">'+
+        '<div class="bh"><label for="'+id+'">'+b.label+'</label><span class="bt">'+b.time+'</span></div>'+
+        '<div class="bc">'+b.html+'</div></div>';
+    }).join("");
+    return '<details class="day" id="day-'+d.n+'" data-n="'+d.n+'" data-ph="'+d.ph+'" open>'+
+      '<summary><span class="dnum">'+d.n+'</span>'+
+      '<span class="dtitle">'+esc(d.title)+'</span>'+
+      '<span class="dright"><span class="dprog" id="prog-'+d.n+'"></span><span class="chev" aria-hidden="true"></span></span>'+
+      '<span class="dmeta"><span class="ph">'+PHASES[d.ph]+'</span><span id="date-'+d.n+'"></span><span class="skimtag">Skim for this resume</span></span></summary>'+
+      '<div class="dbody"><p class="backs"><b>Backs:</b> '+esc(d.backs)+'</p>'+
+      (d.watch?'<p class="watch">'+esc(d.watch)+'</p>':'')+rows+'</div></details>';
+  }).join("");
+
+  document.getElementById("rail").innerHTML = DAYS.map(d=>
+    '<button type="button" class="dbtn" id="rb-'+d.n+'" data-n="'+d.n+'" style="--ph:var(--p'+d.ph+')">'+d.n+'</button>').join("");
+
+  document.getElementById("skim").innerHTML = SKIM.map(r=>'<div class="row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join("");
+
+  document.getElementById("nums").innerHTML = NUMS.map((r,i)=>
+    '<div class="num" id="nrow-'+i+'"><input type="checkbox" id="n'+i+'" data-n="'+i+'" aria-label="I can back up: '+r[0]+'"><label for="n'+i+'">'+r[0]+'</label><span>'+r[1]+'</span></div>').join("");
+
+  document.getElementById("start").value = S.start;
+  applyRole(false);
+  syncChecks();
+  refresh();
+}
+
+function syncChecks(){
+  document.querySelectorAll("#days input[data-k]").forEach(c=>{c.checked = !!S.done[c.dataset.k]});
+  document.querySelectorAll("#nums input[data-n]").forEach(c=>{c.checked = !!S.nums[c.dataset.n]});
+}
+
+function offsetToday(){
+  const s = parseISO(S.start); if(!s) return null;
+  const t = parseISO(todayISO());
+  return Math.round((t - s) / 86400000);
+}
+
+function refresh(){
+  let total = 0, done = 0, daysDone = 0;
+  const off = offsetToday();
+  DAYS.forEach((d,i)=>{
+    const ks = keysFor(d);
+    const c = ks.filter(k=>S.done[k]).length;
+    total += ks.length; done += c;
+    const full = c === ks.length;
+    if(full) daysDone++;
+    ks.forEach(k=>{
+      const row = document.getElementById("row-"+k);
+      if(row) row.classList.toggle("done", !!S.done[k]);
+    });
+    document.getElementById("prog-"+d.n).textContent = c+"/"+ks.length;
+    const rb = document.getElementById("rb-"+d.n);
+    rb.style.setProperty("--f", (c/ks.length).toFixed(3));
+    rb.classList.toggle("done", full);
+    rb.classList.toggle("today", off === i);
+    rb.setAttribute("aria-label","Day "+d.n+", "+c+" of "+ks.length+" done"+(off===i?", today":""));
+    const s = parseISO(S.start);
+    const dateEl = document.getElementById("date-"+d.n);
+    if(s){
+      const dt = new Date(s.getFullYear(), s.getMonth(), s.getDate()+i);
+      let txt = dt.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+      dateEl.innerHTML = esc(txt)+(off===i?' <span class="tdy">· today</span>':"");
+    } else dateEl.textContent = "";
+  });
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById("pct").textContent = pct+"%";
+  document.getElementById("counts").textContent = done+" of "+total+" blocks · "+daysDone+" of "+DAYS.length+" days";
+  const meter = document.getElementById("meter");
+  meter.setAttribute("aria-valuenow", pct);
+  document.getElementById("meterfill").style.width = pct+"%";
+
+  let st = "";
+  if(off === null) st = "Pick a start date to see your calendar.";
+  else if(off < 0) st = "Starts in "+(-off)+(off===-1?" day":" days");
+  else if(off < DAYS.length) st = "Day "+(off+1)+" of "+DAYS.length+" · "+(DAYS.length-off-1)+(DAYS.length-off-1===1?" day":" days")+" left after today";
+  else st = "The 15-day window has ended";
+  document.getElementById("status").textContent = st;
+
+  NUMS.forEach((_,i)=>{
+    const row = document.getElementById("nrow-"+i);
+    if(row) row.classList.toggle("done", !!S.nums[i]);
+  });
+}
+
+function applyRole(scroll){
+  const role = S.role;
+  document.querySelectorAll("#chips .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.role===role)));
+  DAYS.forEach(d=>{
+    const core = role==="all" || d.roles.includes(role);
+    const el = document.getElementById("day-"+d.n);
+    el.classList.toggle("skim", !core);
+    el.open = core;
+    document.getElementById("rb-"+d.n).classList.toggle("dim", !core);
+  });
+  const coreDays = DAYS.filter(d=>role==="all"||d.roles.includes(role)).map(d=>d.n);
+  document.getElementById("rolenote").textContent = role==="all"
+    ? "Showing all days. Pick a resume above to open only the days it leans on and fold the rest."
+    : ROLE_NAMES[role]+" resume leans on days "+coreDays.join(", ")+". The other days are folded; open any of them to read it.";
+}
+
+function goToDay(n){
+  const el = document.getElementById("day-"+n);
+  if(!el) return;
+  el.open = true;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+}
+
+document.addEventListener("change", e=>{
+  const t = e.target;
+  if(t.matches("#days input[data-k]")){
+    if(t.checked) S.done[t.dataset.k] = true; else delete S.done[t.dataset.k];
+    save(); refresh();
+  } else if(t.matches("#nums input[data-n]")){
+    if(t.checked) S.nums[t.dataset.n] = true; else delete S.nums[t.dataset.n];
+    save(); refresh();
+  } else if(t.id === "start"){
+    S.start = t.value; save(); refresh();
+  }
+});
+
+document.addEventListener("click", e=>{
+  const rb = e.target.closest(".dbtn");
+  if(rb){ goToDay(+rb.dataset.n); return; }
+  const chip = e.target.closest("#chips .chip");
+  if(chip){ S.role = chip.dataset.role; save(); applyRole(true); refresh(); return; }
+});
+
+let resetArmed = false, resetTimer = null;
+document.getElementById("reset").addEventListener("click", function(){
+  if(!resetArmed){
+    resetArmed = true; this.textContent = "Click again to clear";
+    resetTimer = setTimeout(()=>{resetArmed=false; this.textContent="Clear all progress"}, 4000);
+    return;
+  }
+  clearTimeout(resetTimer); resetArmed = false; this.textContent = "Clear all progress";
+  S.done = {}; S.nums = {}; save(); syncChecks(); refresh();
+});
+
+function start(d){
+  const init = d && Object.keys(d).length ? d : loadLS();
+  S = Object.assign({done:{}, nums:{}, role:"all", start:""}, init);
+  if(!parseISO(S.start)) S.start = todayISO();
+  render();
+}
+
+if(hot && hot.snapshot) hot.snapshot(()=>S);
+if(hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>

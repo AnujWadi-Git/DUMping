@@ -4,17 +4,25 @@ Goal: in 15 days you will not master everything. You will be able to **explain, 
 
 Full details for each topic (resources, builds, questions) are in `resume-learning-path.md`. Step numbers below point to it.
 
+## Ground rules (no vibe coding)
+
+1. **AI off while you build.** Turn off Copilot, Cursor, Claude Code and chat assistants. You type every line.
+2. **Stuck? Docs first.** Official docs, your notes, a debugger. Write down what you tried.
+3. **Claude reviews afterward.** Paste your finished code and ask for bugs and edge cases. Ask it to point, not rewrite, and fix issues yourself.
+4. **Then the no-notes check.** Answer the day's questions out loud, then ask Claude to quiz you and grade your answers.
+
 ## Daily rhythm (about 6.5 hrs)
 
 | Block | Time | What |
 |---|---|---|
 | Learn | 2 hrs | Read or watch only the listed resource |
-| Build | 2.5 hrs | The mini-build. Always write code; never just watch |
-| DSA | 1 hr | 2 problems (NeetCode 150, in order of the pattern list) |
-| Explain aloud | 30 min | Answer the "Can you explain?" questions out loud with no notes. Record yourself if you can |
-| Review | 30 min | Write 5 flashcards (question and one-line answer) |
+| Build by hand | 2.5 hrs | The mini-build, AI off |
+| DSA by hand | 1 hr | 2 problems (NeetCode 150). Try 30 min before reading an editorial, then re-code from memory |
+| Claude reviews | 20 min | Review of your finished code, no rewriting |
+| No-notes check | 25 min | Answer the questions out loud, then get quizzed |
+| Flashcards | 15 min | Write 5 cards, including every question you missed |
 
-If a day runs long, cut the Learn block, not the Build or Explain blocks.
+If a day runs long, cut the Learn block, not the Build or the no-notes check.
 
 ## What to cut (skim only, 30 min each)
 
