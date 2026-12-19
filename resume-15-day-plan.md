@@ -30,6 +30,13 @@ PHP, Computer Vision, Reinforcement Learning, Spark/data processing at scale, de
 
 ---
 
+## Added later: two extra days (the interactive page is now 17 days)
+
+- **SQL from scratch**, placed before the Postgres day. SELECT and NULLs, aggregates, joins, CTEs, window functions. Build 15 queries by hand on a local Postgres with AI off. Go deeper with 2 problems a day on pgexercises.com.
+- **What agentic AI really is**, placed after MCP. Workflow vs agent, the agent loop, memory and planning, the five common patterns, why agents fail, how to make them reliable, and when not to use one. Build a minimal agent from scratch with 3 tools and a step limit, then rebuild it as a fixed workflow and compare.
+
+The page at the artifact link has the full day-by-day detail for both.
+
 ## Days 1-6: the full-stack story (3 of your 4 jobs live here)
 
 **Day 1: Git, the web and HTTP.** Path steps 0.1, 1.3.

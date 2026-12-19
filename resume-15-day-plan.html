@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resume defense plan</title>
-<meta name="claude:search" content="An interactive 15-day study plan and progress tracker for software, AI and solutions engineering interviews. Each day lists what to learn, what to build by hand with AI turned off, a data structures practice pattern, a Claude code review and a no-notes spoken check, with checkboxes, a start date, and filters for three resume versions. Also known as a crash course checklist or interview prep schedule.">
+<meta name="claude:search" content="An interactive 17-day study plan and progress tracker for software, AI and solutions engineering interviews. Each day lists what to learn, what to build by hand with AI turned off, a data structures practice pattern, a Claude code review and a no-notes spoken check, with checkboxes, a start date, and filters for three resume versions. Also known as a crash course checklist or interview prep schedule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -165,7 +165,7 @@ footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:12px var(--f
 <body>
 <header class="top">
   <div class="wrap">
-    <p class="kicker">15 days · about 6.5 focused hours a day</p>
+    <p class="kicker">17 days · about 6.5 focused hours a day</p>
     <h1>Defend every line on your resume</h1>
     <p class="lede">One plan for all three resume versions: Software Engineer, FDE and Solutions, and AI Engineer. You write every build yourself with AI turned off. Claude only reviews your finished code and quizzes you afterward. A day is finished when you can explain its topic out loud with no notes.</p>
     <div class="summary">
@@ -196,12 +196,7 @@ footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:12px var(--f
 </div>
 
 <main class="wrap">
-  <div class="legend" aria-label="Phases">
-    <span style="--c:var(--p1)">Days 1–6 Full-stack</span>
-    <span style="--c:var(--p2)">Days 7–10 Systems and ML</span>
-    <span style="--c:var(--p3)">Days 11–13 LLM and native</span>
-    <span style="--c:var(--p4)">Days 14–15 Interview</span>
-  </div>
+  <div class="legend" id="legend" aria-label="Phases"></div>
 
   <h2>Ground rules</h2>
   <p class="sub">The goal is that you can code this without help. Claude is the reviewer and the examiner, never the author.</p>
@@ -231,7 +226,7 @@ footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:12px var(--f
   <div class="panel" id="skim"></div>
 
   <h2>Bullet drill</h2>
-  <p class="sub">For every bullet on every resume, answer these four. Do it on Day 15, and before then whenever a day touches a bullet.</p>
+  <p class="sub">For every bullet on every resume, answer these four. Do it on the last day, and before then whenever a day touches a bullet.</p>
   <div class="q4">
     <div><b>What</b><span>did you build or do, in one sentence?</span></div>
     <div><b>Why</b><span>this approach over the alternatives?</span></div>
@@ -243,9 +238,9 @@ footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:12px var(--f
 
   <h2>Honest limits</h2>
   <ul class="limits">
-    <li>Fifteen days gets you to credible and able to defend your own work. It does not get you to production mastery of PyTorch, graphics APIs or AWS.</li>
+    <li>Seventeen days gets you to credible and able to defend your own work. It does not get you to production mastery of PyTorch, graphics APIs or AWS.</li>
     <li>Build every mini-project, even a tiny one. Code you wrote this week is what makes an answer sound lived-in.</li>
-    <li>The riskiest bullets are the ones with numbers and the Apara graphics-layer claim. Spend Day 15 there first.</li>
+    <li>The riskiest bullets are the ones with numbers and the Apara graphics-layer claim. Spend the last day there first.</li>
   </ul>
 
   <footer>
@@ -280,11 +275,18 @@ const DAYS = [
    res:["Node.js docs","Express docs","Web API Design (Apigee, free)"],
    build:"A CRUD API for donation records with input validation and authentication.",
    say:["What is middleware?","What makes an API RESTful?","PUT vs PATCH?","Sessions vs JWT: when each?"]},
+  {n:16, ph:1, title:"SQL from scratch", roles:["swe","fde","ai"], dsa:"Review: re-do two problems you missed earlier",
+   backs:"PostgreSQL in two jobs · queries over 10,000+ donation records · the blood bank database",
+   watch:"One day gets you fluent in the core. To go deeper, spend the first 15 minutes of the DSA block on later days doing 2 problems on pgexercises.com. Check each result by hand on 5 rows before you trust the query.",
+   learn:["SELECT, WHERE, ORDER BY, LIMIT, DISTINCT, and how NULL behaves","Aggregates: COUNT, SUM, AVG, GROUP BY, HAVING","Joins: INNER vs LEFT, and what happens to row counts","Subqueries and CTEs (WITH)","Window functions: ROW_NUMBER, RANK, running totals, LAG and LEAD","INSERT, UPDATE, DELETE and constraints"],
+   res:["SQLBolt (free, interactive)","PostgreSQL Tutorial","Mode SQL Tutorial, the window functions section","pgexercises.com (free practice)"],
+   build:"Install Postgres locally. Create donors, donations and hospitals tables by hand and load sample rows. Write 15 queries yourself: daily donation totals, donors with no donation in 90 days, stock per hospital by blood type, a 7-day rolling average with a window function, and the top donor per hospital using a CTE and ROW_NUMBER.",
+   say:["What is the difference between WHERE and HAVING?","INNER vs LEFT JOIN: which rows does each keep or drop?","How does NULL behave in comparisons and in aggregates?","How is a window function different from GROUP BY?","What does a CTE give you over a subquery?"]},
   {n:5, ph:1, title:"PostgreSQL and Supabase", roles:["swe","fde"], dsa:"Binary search",
    backs:"PostgreSQL in two jobs · Supabase events feature that shows one staff post on web and app",
-   learn:["Primary and foreign keys, joins, indexes, transactions (ACID), normalization, EXPLAIN, migrations","Supabase: Postgres as a service, auth, Row Level Security, auto-generated API, realtime"],
-   res:["postgresqltutorial.com","SQLBolt","Use the Index, Luke","Supabase docs: quickstart and RLS guide"],
-   build:"The blood-bank schema (donors, donations, hospitals, inventory) with joins and an index checked using EXPLAIN. Then a Supabase events table with RLS that your React app reads.",
+   learn:["Schema design, primary and foreign keys, normalization, indexes and EXPLAIN, transactions (ACID), migrations","Supabase: Postgres as a service, auth, Row Level Security, auto-generated API, realtime"],
+   res:["postgresqltutorial.com","Use the Index, Luke","Supabase docs: quickstart and RLS guide"],
+   build:"The blood-bank schema (donors, donations, hospitals, inventory) with an index you check using EXPLAIN. Then a Supabase events table with RLS that your React app reads.",
    say:["What does an index cost?","What is a transaction?","How can one table feed both a website and an app?","What does Row Level Security protect?"]},
   {n:6, ph:1, title:"FastAPI, CI/CD and AWS basics", roles:["swe","fde"], dsa:"Linked list",
    backs:"Git and CI/CD that cut bug fix time from two days to four hours · hosted on AWS · FastAPI voice assistant",
@@ -330,6 +332,13 @@ const DAYS = [
    res:["modelcontextprotocol.io","OWASP Top 10 for LLM Applications","Whisper docs"],
    build:"A small MCP server that exposes one data source, called from Claude. Then a filter that detects API keys and one-time-code-like strings.",
    say:["What problem does MCP solve compared with hand-written API wrappers?","What are the failure modes of regex-based detection?","Which error is worse: blocking a safe copy or storing a secret?","Where does latency come from in a voice pipeline?"]},
+  {n:17, ph:3, title:"What agentic AI really is", roles:["ai","fde"], dsa:"Tries",
+   backs:"Multimodal AI Agent Runtime · MCP tools and tool calling · guardrails · using AI coding agents",
+   watch:"Most things called agents are one prompt with a tool, or a fixed workflow. Be able to say exactly where your voice assistant sits on that spectrum, and why.",
+   learn:["Workflow vs agent: a workflow follows code paths you wrote; an agent lets the model choose the next step inside a loop","The agent loop: observe, decide, call a tool, read the result, repeat until done or a stop condition fires","The parts: model, tools, memory (context, summaries, stores), planning, and the environment it acts on","Patterns: prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer","Why agents fail: compounding errors, context bloat, wrong tool choice, endless loops, prompt injection, cost and latency","Making them reliable: narrow tools, step limits, clear stop conditions, human approval for risky actions, logging every step, evals","When not to use an agent: when one call or a fixed workflow is enough"],
+   res:["Anthropic engineering blog: Building effective agents","Anthropic docs: tool use","modelcontextprotocol.io","OWASP Top 10 for LLM Applications (prompt injection)"],
+   build:"A minimal agent with no framework. A loop that calls the Claude API, offers 3 tools you write yourself (for example search your notes, read a file, a calculator), runs the tool calls it asks for, feeds results back, and stops on a final answer or after a maximum number of steps. Log every step. Then rebuild the same task as a fixed workflow and compare cost, speed and reliability.",
+   say:["What is the difference between a workflow and an agent?","Walk through one full turn of an agent loop.","What in your voice assistant is agentic, and what is just a fixed pipeline?","Name three ways agents fail and one fix for each.","When would you choose not to use an agent?"]},
   {n:13, ph:3, title:"Swift, on-device LLMs and Metal", roles:["swe","ai"], dsa:"Intervals and greedy",
    backs:"Clippy: Swift app with on-device LLM search · Apara: Direct3D 12 to Metal graphics layer",
    watch:"The hardest day. Stay at overview depth, and be honest about what Claude Code did and what you did yourself.",
@@ -337,7 +346,7 @@ const DAYS = [
    res:["Apple's SwiftUI tutorials","MLX docs","Apple Metal docs","DXVK README"],
    build:"A menu bar app that logs clipboard text and expires it after 24 hours. Then read how DXVK maps a Direct3D call to another API.",
    say:["How do you watch the clipboard on macOS?","Why on-device for a clipboard, and what did you give up?","What does the D3D12-to-Metal layer translate, and where is performance lost?"]},
-  {n:14, ph:4, title:"AI agents, leadership and the FDE angle", roles:["fde"], dsa:"Mixed set, timed",
+  {n:14, ph:4, title:"AI coding agents, leadership and the FDE angle", roles:["fde"], dsa:"Mixed set, timed",
    backs:"Using AI coding agents · led a five-person team · interviewed 12+ coordinators · trained 20+ staff · presented to a seven-member panel · 15+ beta users",
    learn:["Prompting agents, project context notes, reviewing diffs critically, tests as guardrails","Requirement interviews, scoping, training non-technical users, presenting","Forward deployed engineering: customer scoping, integrating with messy systems, rapid prototyping, demos"],
    res:["Claude Code docs and best practices","The Mom Test (Rob Fitzpatrick)","Palantir's engineering writing on forward deployed engineers"],
@@ -351,6 +360,9 @@ const DAYS = [
      {k:"cards", label:"Flashcard review", time:"Last hour", html:"<p>Go through every card you wrote over the last 14 days. Re-do the ones you miss.</p>"}
    ]}
 ];
+
+/* Each day keeps its original number as a stable id for saved progress; the shown number is its position. */
+DAYS.forEach((d,i)=>{ d.id = d.n; d.n = i+1; });
 
 const PHASES = {1:"Full-stack", 2:"Systems and ML", 3:"LLM and native", 4:"Interview"};
 const ROLE_NAMES = {swe:"Software Engineer", fde:"FDE and Solutions", ai:"AI Engineer"};
@@ -399,13 +411,13 @@ function blocksFor(d){
     {k:"cards", label:"Flashcards", time:"15 min", html:"<p>Write 5 cards from today, including every question you missed: a question and a one-line answer.</p>"}
   ];
 }
-const keysFor = d => blocksFor(d).map(b => "d"+d.n+"-"+b.k);
+const keysFor = d => blocksFor(d).map(b => "d"+d.id+"-"+b.k);
 
 function render(){
   document.getElementById("days").innerHTML = DAYS.map(d=>{
     const blocks = blocksFor(d);
     const rows = blocks.map(b=>{
-      const id = "d"+d.n+"-"+b.k;
+      const id = "d"+d.id+"-"+b.k;
       return '<div class="blk" id="row-'+id+'"><input type="checkbox" id="'+id+'" data-k="'+id+'" aria-label="Mark '+b.label+' done for day '+d.n+'">'+
         '<div class="bh"><label for="'+id+'">'+b.label+'</label><span class="bt">'+b.time+'</span></div>'+
         '<div class="bc">'+b.html+'</div></div>';
@@ -427,6 +439,10 @@ function render(){
   document.getElementById("nums").innerHTML = NUMS.map((r,i)=>
     '<div class="num" id="nrow-'+i+'"><input type="checkbox" id="n'+i+'" data-n="'+i+'" aria-label="I can back up: '+r[0]+'"><label for="n'+i+'">'+r[0]+'</label><span>'+r[1]+'</span></div>').join("");
 
+  document.getElementById("legend").innerHTML = [1,2,3,4].map(p=>{
+    const ns = DAYS.filter(d=>d.ph===p).map(d=>d.n);
+    return '<span style="--c:var(--p'+p+')">Days '+ns[0]+'–'+ns[ns.length-1]+' '+PHASES[p]+'</span>';
+  }).join("");
   document.getElementById("start").value = S.start;
   applyRole(false);
   syncChecks();
@@ -482,7 +498,7 @@ function refresh(){
   if(off === null) st = "Pick a start date to see your calendar.";
   else if(off < 0) st = "Starts in "+(-off)+(off===-1?" day":" days");
   else if(off < DAYS.length) st = "Day "+(off+1)+" of "+DAYS.length+" · "+(DAYS.length-off-1)+(DAYS.length-off-1===1?" day":" days")+" left after today";
-  else st = "The 15-day window has ended";
+  else st = "The "+DAYS.length+"-day window has ended";
   document.getElementById("status").textContent = st;
 
   NUMS.forEach((_,i)=>{
