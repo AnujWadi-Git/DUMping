@@ -2,7 +2,7 @@
 """Generate story.html (beginner story version, dark, one page per day)."""
 import html, re
 from pathlib import Path
-from stories import STORIES, CAST
+from stories_lite import STORIES, CAST
 
 root = Path(__file__).parent
 GRP = {"Full-stack": "#7ea6ff", "Systems and ML": "#b595ff", "LLM and native": "#f0a24a", "Interview": "#55c995"}
@@ -14,6 +14,52 @@ def m(s):
     return s
 
 def footer(n): return f'<div class="foot"><span>Build it. Break it. Explain it.</span><span>{n}</span></div>'
+
+
+def item_html(it):
+    if isinstance(it, list):
+        return '<div class="fg">' + "".join(item_html(x) for x in it) + '</div>'
+    t, _, sub = it.partition("|")
+    return f'<div class="fi"><b>{m(t)}</b>' + (f'<span>{m(sub)}</span>' if sub else '') + '</div>'
+
+def diagram_html(rows):
+    out = []
+    for r in rows:
+        kind = r[0]
+        if kind == "flow":
+            parts = []
+            for i, it in enumerate(r[1]):
+                if i: parts.append('<span class="fa">→</span>')
+                parts.append(item_html(it))
+            cap = f'<p class="cap">{m(r[2])}</p>' if len(r) > 2 and r[2] else ""
+            out.append(f'<div class="fl">{"".join(parts)}</div>{cap}')
+        elif kind == "compare":
+            def side(t, cls):
+                lines = "".join(f"<span>{m(x)}</span>" for x in t[1:])
+                return f'<div class="cside {cls}"><b>{m(t[0])}</b>{lines}</div>'
+            out.append(f'<div class="cmp">{side(r[1], "bad")}{side(r[2], "good")}</div>')
+        elif kind == "tables":
+            tbs = []
+            for i, t in enumerate(r[1]):
+                if i: tbs.append('<span class="fa">→</span>')
+                head = "".join(f"<th>{m(c)}</th>" for c in t["cols"])
+                body = ""
+                for ri, row in enumerate(t["rows"]):
+                    cls = ' class="mk"' if t.get("mark") == ri else ""
+                    body += f'<tr{cls}>' + "".join(f"<td>{m(c)}</td>" for c in row) + "</tr>"
+                tbs.append(f'<div class="tb"><b>{m(t["title"])}</b><table><tr>{head}</tr>{body}</table></div>')
+            cap = f'<p class="cap">{m(r[2])}</p>' if len(r) > 2 and r[2] else ""
+            out.append(f'<div class="tbs">{"".join(tbs)}</div>{cap}')
+        elif kind == "bars":
+            seq = "".join('<i class="seg">3 s</i>' for _ in range(5))
+            par = "".join('<i class="seg par">3 s</i>' for _ in range(5))
+            out.append(f'''<div class="bars">
+  <div class="brow"><span class="bl">One after another</span><div class="bt">{seq}</div><span class="bv">15 s</span></div>
+  <div class="brow"><span class="bl">At the same time</span><div class="bt stack">{par}</div><span class="bv">about 3 s</span></div></div>''')
+        elif kind == "cards":
+            cs = "".join(f'<div class="cd"><em>{m(a)}</em><b>{m(b)}</b><span>{m(c)}</span></div>' for a, b, c in r[1])
+            out.append(f'<div class="cards4">{cs}</div>')
+    return '<div class="diag">' + "".join(out) + '</div>'
 
 pages = []
 
@@ -77,17 +123,17 @@ for s in STORIES:
     words = "".join(f'<div class="w"><b>{m(t)}</b><span>{m(d)}</span></div>' for t, d in s["words"])
     label = "SIDE QUEST" if s["kind"] == "Side quest" else ("FINAL CHAPTER" if s["kind"] == "Final chapter" else f'CHAPTER {s["n"]}')
     pages.append(f'''
-<section class="page story" style="--c:{col}"><div class="inner">
+<section class="page story lite" style="--c:{col}"><div class="inner">
   <div class="top"><span class="dn">{label}</span><span class="grp">{s["tag"]}</span></div>
   <h1>{m(s["title"])}</h1>
   <div class="text">{paras}</div>
+  {diagram_html(s["diagram"])}
   <div class="one"><b>The idea in one line</b>{m(s["one"])}</div>
-  <h2>New words</h2>
   <div class="words">{words}</div>
-  <p class="build"><b>Try it by hand</b> {m(s["try_"])}</p>
+  <p class="build"><b>Try it</b> {m(s["try_"])}</p>
 </div>{footer(s["n"] + 2)}</section>''')
 
-css = (root / "style.css").read_text(encoding="utf-8") + (root / "story.css").read_text(encoding="utf-8")
+css = (root / "style.css").read_text(encoding="utf-8") + (root / "story.css").read_text(encoding="utf-8") + (root / "lite.css").read_text(encoding="utf-8")
 doc = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Build it. Break it. Explain it.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">

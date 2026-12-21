@@ -1,0 +1,65 @@
+
+/* ---- light version: airy, big type, one picture per chapter ---- */
+.lite h1{font-size:25pt;margin-bottom:6mm}
+.lite .text p{font-size:12.2pt;line-height:1.62;margin:0 0 3.8mm;color:#e3e9f3}
+.lite .text p.duck{font-size:11.6pt;margin-left:3mm}
+.lite .text p.hook{font-size:11.6pt;margin-top:5mm}
+.lite .text p:first-child::first-letter{font-size:30pt}
+.diag{margin:5.5mm 0 0;padding:4.5mm;background:var(--surface);border:.6pt solid var(--line);border-radius:6pt;display:flex;flex-direction:column;gap:4mm}
+.fl{display:flex;align-items:stretch;gap:1.5mm}
+.fi{flex:1;min-width:0;padding:2.4mm 2.2mm;border:.8pt solid var(--c);border-radius:4pt;background:#0f1520;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:.6mm}
+.fi b{font:700 9.2pt/1.2 "Archivo",sans-serif;color:#fff}
+.fi span{font-size:7.6pt;color:#aab6c9;line-height:1.25}
+.fg{flex:1;display:flex;flex-direction:column;gap:1.5mm}
+.fg .fi{flex:1}
+.fa{align-self:center;font:600 11pt "IBM Plex Mono",monospace;color:var(--muted);flex:none}
+.cap{margin:-1.5mm 0 0;font-size:8.6pt;color:var(--muted);text-align:center}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.cside{display:flex;flex-direction:column;gap:1mm;padding:3mm 3.5mm;border-radius:4pt;border:.8pt solid var(--line);background:#0f1520;font-size:9.4pt;color:#c9d3e3}
+.cside b{font:700 10pt "Archivo",sans-serif;margin-bottom:1mm}
+.cside.bad{border-color:#e5736b}.cside.bad b{color:#ff9d96}
+.cside.good{border-color:#55c995}.cside.good b{color:#7fe0b2}
+.tbs{display:flex;align-items:center;gap:2.5mm;justify-content:center}
+.tb{flex:1}
+.tb b{display:block;font:600 8pt "IBM Plex Mono",monospace;color:var(--c);margin-bottom:1mm;letter-spacing:.04em}
+.tb table{width:100%;border-collapse:collapse;font-size:8.6pt}
+.tb th{font:600 7pt "IBM Plex Mono",monospace;color:var(--muted);text-align:left;padding:.9mm 1.5mm;border-bottom:.6pt solid var(--line);text-transform:uppercase}
+.tb td{padding:.9mm 1.5mm;border-bottom:.4pt solid var(--line);color:#dbe3ef}
+.tb tr.mk td{background:#3a2420;color:#ffd2bd;font-weight:600}
+.bars{display:flex;flex-direction:column;gap:3mm}
+.brow{display:grid;grid-template-columns:30mm 1fr 20mm;gap:3mm;align-items:center}
+.bl{font-size:9pt;color:#c9d3e3}
+.bv{font:600 10pt "IBM Plex Mono",monospace;color:var(--c)}
+.bt{display:flex;gap:.6mm}
+.seg{font:500 7.4pt "IBM Plex Mono",monospace;font-style:normal;text-align:center;color:#0d121a;background:var(--c);padding:1.6mm 0;flex:1;border-radius:2pt}
+.bt.stack{flex-direction:column;width:20%;gap:.8mm}
+.bt.stack .seg{padding:.7mm 0;font-size:6pt}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.cd{display:flex;flex-direction:column;gap:.8mm;padding:3mm;border:.8pt solid var(--c);border-radius:4pt;background:#0f1520}
+.cd em{font:800 20pt/1 "Archivo",sans-serif;color:var(--c);font-style:normal}
+.cd b{font:700 9.6pt "Archivo",sans-serif;color:#fff}
+.cd span{font-size:8.2pt;color:#b9c4d6;line-height:1.3}
+.lite .one{margin-top:5mm;font-size:10.8pt}
+.lite .words{margin-top:3.5mm;grid-template-columns:repeat(3,1fr);gap:2.5mm}
+.lite .w{padding:1.6mm 0;border-bottom:none;border-top:.6pt solid var(--line)}
+.lite .build{margin-top:3.5mm;font-size:9.6pt;padding:2.2mm 3.5mm}
+
+/* refinements */
+.story .text p:first-child::first-letter{font:inherit;float:none;margin:0;color:inherit}
+.lite h1{font-size:27pt;margin-bottom:7mm}
+.lite .text p{font-size:13pt;line-height:1.66;margin:0 0 4.4mm}
+.lite .text p.duck{font-size:12.2pt}
+.lite .text p.hook{font-size:12.2pt;margin-top:6mm}
+.diag{margin-top:7mm;padding:5.5mm;gap:5mm}
+.fi{padding:3.2mm 2.4mm}
+.fi b{font-size:10pt}
+.fi span{font-size:8.2pt}
+.cap{font-size:9.2pt}
+.cside{font-size:10.2pt;padding:3.6mm 4mm}
+.cside b{font-size:11pt}
+.tb table{font-size:9.4pt}
+.cd b{font-size:10.4pt}.cd span{font-size:8.8pt}
+.lite .one{margin-top:6.5mm;font-size:11.4pt}
+.lite .words{margin-top:5mm}
+.lite .w b{font-size:9.4pt}.lite .w span{font-size:9.4pt}
+.lite .build{margin-top:5mm;font-size:10.2pt}
