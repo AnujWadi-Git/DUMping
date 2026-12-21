@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Study notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>@page{size:210mm 297mm;margin:0}
+:root{--bg:#0d121a;--surface:#151c28;--line:#263043;--ink:#e8edf5;--muted:#93a0b5;--accent:#ff8a5c;--c:#7ea6ff}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:10.6pt/1.45 "IBM Plex Sans",system-ui,sans-serif}
+.page{width:210mm;height:297mm;padding:14mm 16mm 16mm;position:relative;overflow:hidden;background:var(--bg);page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.inner{height:100%}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:500 7.5pt "IBM Plex Mono",monospace;color:var(--muted)}
+
+.top{display:flex;justify-content:space-between;align-items:baseline;font:600 8.5pt "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.top .dn{color:var(--c)}
+.top .grp{color:var(--muted)}
+h1{font:800 23pt/1.08 "Archivo",sans-serif;margin:3mm 0 3.5mm;letter-spacing:-.01em}
+.why{margin:0 0 4mm;padding:2.2mm 3.5mm;border-left:2.5pt solid var(--c);background:var(--surface);border-radius:0 3pt 3pt 0;color:var(--muted);font-size:9.6pt}
+.why b{color:var(--c);font:600 7.5pt "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin-right:2mm}
+h2{font:600 7.8pt "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:4.2mm 0 2mm;display:flex;gap:3mm;align-items:baseline}
+h2 small{font:400 7.2pt "IBM Plex Mono",monospace;letter-spacing:0;text-transform:none;color:var(--c);margin-left:auto}
+.pts,.qs{list-style:none;margin:0;padding:0}
+.pts li{position:relative;padding-left:4.5mm;margin:1.45mm 0}
+.pts li::before{content:"";position:absolute;left:.5mm;top:2.1mm;width:1.7mm;height:1.7mm;border-radius:50%;background:var(--c)}
+b{font-weight:600;color:#fff}
+code{font:500 .88em "IBM Plex Mono",monospace;background:#1d2636;padding:.2mm 1.1mm;border-radius:2pt;color:#ffd7c6}
+pre{margin:3.2mm 0 0;padding:2.8mm 3.5mm;background:#0a0e15;border:.6pt solid var(--line);border-radius:4pt;font:400 8.6pt/1.42 "IBM Plex Mono",monospace;color:#cfe0ff;white-space:pre-wrap;word-break:break-word}
+.qs li{margin:1.2mm 0;padding-left:9mm;position:relative}
+.qn{position:absolute;left:0;font:600 7.6pt "IBM Plex Mono",monospace;color:var(--c);top:.5mm}
+.build{margin:4mm 0 0;padding:2.6mm 3.5mm;border:.6pt solid var(--line);border-radius:4pt;background:var(--surface);font-size:9.8pt}
+.build b{font:600 7.5pt "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:2mm}
+
+/* cover */
+.cover .inner{display:flex;flex-direction:column}
+.kicker{font:500 8.5pt "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10mm 0 0}
+h1.big{font:800 46pt/1 "Archivo",sans-serif;margin:4mm 0 3mm}
+.sub{font-size:13pt;color:var(--muted);margin:0 0 9mm}
+.how{background:var(--surface);border:.6pt solid var(--line);border-radius:5pt;padding:4mm 5mm;margin-bottom:8mm}
+.how b{font:600 8pt "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.how ol{margin:2mm 0 0;padding-left:5mm}
+.how li{margin:.8mm 0}
+.toc{list-style:none;margin:0;padding:0;columns:2;column-gap:9mm}
+.toc li{display:grid;grid-template-columns:8mm 1fr auto;gap:2mm;align-items:baseline;padding:1.5mm 0;border-bottom:.5pt solid var(--line);break-inside:avoid;font-size:9.3pt}
+.toc .tn{font:600 8.5pt "IBM Plex Mono",monospace}
+.toc .tp{font:500 8pt "IBM Plex Mono",monospace;color:var(--muted)}
+
+/* DSA */
+table.dsa{width:100%;border-collapse:collapse;font-size:8.8pt}
+.dsa th{text-align:left;font:600 7.2pt "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:1.3mm 2mm;border-bottom:.8pt solid var(--line)}
+.dsa td{padding:1.35mm 2mm;border-bottom:.5pt solid var(--line);vertical-align:top}
+.dsa td.p{font-weight:600;color:#fff;white-space:nowrap}
+.proc{margin:0;padding-left:5mm}
+.proc li{margin:.9mm 0}
+.bigo{display:flex;flex-wrap:wrap;gap:1.5mm 6mm;margin-top:4mm;font:400 8pt "IBM Plex Mono",monospace;color:var(--muted)}
+.bigo b{color:var(--c);font-weight:600}
+
+/* answer key */
+.key .cols{columns:2;column-gap:9mm;margin-top:4mm}
+.kd{break-inside:avoid;margin-bottom:5mm}
+.kd h3{font:700 10pt "Archivo",sans-serif;margin:0 0 1.5mm;padding-bottom:1.4mm;border-bottom:.8pt solid var(--c);display:flex;gap:2.5mm;align-items:baseline}
+.kd h3 span{font:600 8pt "IBM Plex Mono",monospace;color:var(--c)}
+.ka{position:relative;padding-left:8.5mm;margin:1.9mm 0}
+.ka .q{margin:0;font-weight:600;color:#fff;font-size:8.8pt;line-height:1.3}
+.ka .a{margin:.4mm 0 0;color:#b9c4d6;font-size:8.6pt;line-height:1.38}
+.ka .qn{top:.3mm}
+</style></head><body>
+<section class="page cover"><div class="inner">
+  <p class="kicker">17 days · one page each</p>
+  <h1 class="big">Study notes</h1>
+  <p class="sub">Software, AI and forward deployed engineering</p>
+  <div class="how">
+    <b>How to use a page</b>
+    <ol>
+      <li>Read it once.</li>
+      <li>Close it and say the answers out loud.</li>
+      <li>Check yourself against the answer key at the back.</li>
+      <li>Do the build by hand, with AI off.</li>
+    </ol>
+  </div>
+  <ul class="toc"><li><span class="tn" style="color:#7ea6ff">01</span><span class="tt">Git, the web and HTTP</span><span class="tp">2</span></li><li><span class="tn" style="color:#7ea6ff">02</span><span class="tt">JavaScript and TypeScript</span><span class="tp">3</span></li><li><span class="tn" style="color:#7ea6ff">03</span><span class="tt">React and Capacitor</span><span class="tp">4</span></li><li><span class="tn" style="color:#7ea6ff">04</span><span class="tt">Node, Express and REST</span><span class="tp">5</span></li><li><span class="tn" style="color:#7ea6ff">05</span><span class="tt">SQL from scratch</span><span class="tp">6</span></li><li><span class="tn" style="color:#7ea6ff">06</span><span class="tt">PostgreSQL and Supabase</span><span class="tp">7</span></li><li><span class="tn" style="color:#7ea6ff">07</span><span class="tt">FastAPI, CI/CD and AWS</span><span class="tp">8</span></li><li><span class="tn" style="color:#b595ff">08</span><span class="tt">System design and the job queue</span><span class="tp">9</span></li><li><span class="tn" style="color:#b595ff">09</span><span class="tt">Classical ML and forecasting</span><span class="tp">10</span></li><li><span class="tn" style="color:#b595ff">10</span><span class="tt">Deep learning and LSTM</span><span class="tp">11</span></li><li><span class="tn" style="color:#b595ff">11</span><span class="tt">Transformers, BERT and fusion</span><span class="tp">12</span></li><li><span class="tn" style="color:#f0a24a">12</span><span class="tt">LLM APIs, embeddings and RAG</span><span class="tp">13</span></li><li><span class="tn" style="color:#f0a24a">13</span><span class="tt">MCP, guardrails and voice</span><span class="tp">14</span></li><li><span class="tn" style="color:#f0a24a">14</span><span class="tt">What agentic AI really is</span><span class="tp">15</span></li><li><span class="tn" style="color:#f0a24a">15</span><span class="tt">Swift, on-device LLMs and Metal</span><span class="tp">16</span></li><li><span class="tn" style="color:#55c995">16</span><span class="tt">AI coding agents, leadership and FDE</span><span class="tp">17</span></li><li><span class="tn" style="color:#55c995">17</span><span class="tt">Mock drill and defending bullets</span><span class="tp">18</span></li><li><span class="tn" style="color:#93a0b5">DS</span><span class="tt">Data structures and algorithms patterns</span><span class="tp">19</span></li><li><span class="tn" style="color:#93a0b5">A</span><span class="tt">Answer key</span><span class="tp">20</span></li></ul>
+</div><div class="foot"><span>Study notes</span><span>1</span></div></section>
+<section class="page" style="--c:#7ea6ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 1</span><span class="grp">Full-stack</span></div>
+  <h1>Git, the web and HTTP</h1>
+  <p class="why"><b>On your resume</b> Git and CI/CD, working in a shared codebase</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>A commit is a snapshot. A branch is a movable label on a commit. HEAD is where you are now.</li><li>Flow: edit → <code>add</code> → <code>commit</code> → <code>push</code> → pull request → review → merge.</li><li><b>Merge</b> keeps true history with a merge commit. <b>Rebase</b> replays your commits for a straight line. Never rebase a branch others have pulled.</li><li>A <b>conflict</b> means the same lines changed on two branches. Remove the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> <code>=======</code> <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markers, <code>add</code>, commit.</li><li>Undo on a shared branch with <code>git revert</code> (a new commit), not <code>reset</code>.</li><li>HTTP request = method + URL + headers + body. Response = status + headers + body. It is <b>stateless</b>; cookies carry the session.</li><li>GET read · POST create · PUT replace · PATCH change part · DELETE remove. PUT and DELETE are idempotent, POST is not.</li><li>Status: 2xx ok · 3xx redirect · 4xx your fault (401 not logged in, 403 not allowed, 404 missing) · 5xx server's fault.</li><li>URL to page: DNS → TCP → TLS → HTTP request → server → response → parse HTML → fetch CSS/JS → render.</li></ul>
+  <pre>git switch -c fix-login
+git add -p &amp;&amp; git commit -m "Fix redirect"
+git push -u origin fix-login</pre>
+  <h2>Be able to answer <small>answers on p. 20</small></h2>
+  <ul class="qs"><li><span class="qn">1.1</span>Merge vs rebase?</li><li><span class="qn">1.2</span>Why is PUT idempotent and POST not?</li><li><span class="qn">1.3</span>What happens when you type a URL?</li><li><span class="qn">1.4</span>401 vs 403?</li></ul>
+  <p class="build"><b>Build by hand</b> Make two branches that edit the same line, merge them, resolve the conflict. Then trace one request in the browser's Network tab.</p>
+</div><div class="foot"><span>Study notes</span><span>2</span></div></section>
+<section class="page" style="--c:#7ea6ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 2</span><span class="grp">Full-stack</span></div>
+  <h1>JavaScript and TypeScript</h1>
+  <p class="why"><b>On your resume</b> Shipped TypeScript and React features for Mello FM</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li><code>const</code> by default, <code>let</code> when you reassign. Functions are values: <code>map</code>, <code>filter</code>, <code>reduce</code>.</li><li>A <b>closure</b> is a function that remembers the variables from where it was created. It gives private state and powers React hooks.</li><li>JavaScript has one thread and an <b>event loop</b>: run the stack → run all microtasks (promises) → run one task (timer) → repeat.</li><li><code>async/await</code> is promise syntax. <code>await</code> pauses only that function. <code>Promise.all</code> runs calls in parallel.</li><li><code>fetch</code> does <b>not</b> reject on 404 or 500. Always check <code>res.ok</code>.</li><li>TypeScript is JavaScript plus types checked before running. Types <b>vanish at runtime</b>, so validate API data (for example with Zod).</li><li><code>interface</code> for object shapes. Union types plus narrowing make impossible states impossible. Generics are types with parameters.</li><li><code>unknown</code> forces you to check the type first. <code>any</code> switches checking off. Keep <code>strict</code> mode on.</li></ul>
+  <pre>console.log(1);
+setTimeout(() =&gt; console.log(2));
+Promise.resolve().then(() =&gt; console.log(3));
+console.log(4);   // prints 1, 4, 3, 2</pre>
+  <h2>Be able to answer <small>answers on p. 20</small></h2>
+  <ul class="qs"><li><span class="qn">2.1</span>What prints, and why?  (the code above)</li><li><span class="qn">2.2</span>What is a closure?</li><li><span class="qn">2.3</span>Why can fetch succeed on a 404?</li><li><span class="qn">2.4</span>unknown vs any?</li></ul>
+  <p class="build"><b>Build by hand</b> Fetch a public API, show loading, error and list states. Write it in JavaScript first, then convert to TypeScript with an <code>interface</code>.</p>
+</div><div class="foot"><span>Study notes</span><span>3</span></div></section>
+<section class="page" style="--c:#7ea6ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 3</span><span class="grp">Full-stack</span></div>
+  <h1>React and Capacitor</h1>
+  <p class="why"><b>On your resume</b> Reusable UI components so listeners browse events · the Capacitor app</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li><b>UI is a function of state.</b> A component is a function that returns UI. Props come in (read-only). State is owned inside.</li><li>A re-render happens when its own state changes, its parent re-renders, or a context it uses changes. It is not a page reload.</li><li><code>key</code> must be a stable unique id (the database id), not the array index.</li><li><code>useEffect(fn, deps)</code> runs side effects after render. It reruns when a dependency changes. <code>[]</code> means once. Return a cleanup function.</li><li><b>Reusable</b> means: everything through props, one job, composable with <code>children</code>, no hard-coded data.</li><li>Lift state up to the nearest common parent when siblings share it.</li><li><b>Capacitor</b> wraps your built web app in a native shell (a WebView). Plugins bridge to native features. Flow: build → <code>cap sync</code> → open Xcode or Android Studio.</li><li>Capacitor reuses the web UI, so one codebase serves web and app. React Native renders real native components: better feel, but a UI rewrite.</li></ul>
+  <pre>function EventCard({ event }: { event: Event }) {
+  return &lt;li&gt;{event.title}&lt;/li&gt;;
+}
+{events.filter(e =&gt; e.title.includes(q))
+       .map(e =&gt; &lt;EventCard key={e.id} event={e} /&gt;)}</pre>
+  <h2>Be able to answer <small>answers on p. 20</small></h2>
+  <ul class="qs"><li><span class="qn">3.1</span>What triggers a re-render?</li><li><span class="qn">3.2</span>Props vs state?</li><li><span class="qn">3.3</span>What does the useEffect dependency array do?</li><li><span class="qn">3.4</span>Why Capacitor over React Native for Mello FM?</li></ul>
+  <p class="build"><b>Build by hand</b> Events browser with search, a city filter, a reusable EventCard and a loading state, in a <code>useEvents</code> hook. Works at 360px and 1200px.</p>
+</div><div class="foot"><span>Study notes</span><span>4</span></div></section>
+<section class="page" style="--c:#7ea6ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 4</span><span class="grp">Full-stack</span></div>
+  <h1>Node, Express and REST</h1>
+  <p class="why"><b>On your resume</b> Node.js and Express REST APIs for the blood bank system</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>Node runs JavaScript outside the browser. One thread, non-blocking: great for I/O, poor for heavy CPU work.</li><li>Express maps (method, path) to a handler. <b>Middleware</b> <code>(req, res, next)</code> runs in order: log → parse JSON → auth → validate → route → error handler (4 arguments).</li><li>Never trust <code>req.body</code>: validate it. Never build SQL from strings: use parameters (<code>$1</code>).</li><li>REST: nouns in URLs, HTTP methods as verbs. Create → 201, delete → 204, bad input → 400, not logged in → 401, missing → 404.</li><li>PUT replaces the whole resource. PATCH changes some fields. Paginate lists (limit/offset, or cursor for big tables).</li><li><b>Sessions:</b> server remembers you, easy to revoke. <b>JWT:</b> signed token holds the claims, stateless, hard to revoke. Prefer an httpOnly cookie. Hash passwords with bcrypt or argon2.</li><li>CORS is a browser rule: the API must say which origins may call it.</li></ul>
+  <pre>app.use(express.json());
+app.post("/donations", requireAuth, (req, res) =&gt; {
+  const { donorId, units } = req.body;
+  if (!donorId || !(units &gt; 0))
+    return res.status(400).json({ error: "bad input" });
+  res.status(201).json(save(donorId, units));
+});</pre>
+  <h2>Be able to answer <small>answers on p. 20</small></h2>
+  <ul class="qs"><li><span class="qn">4.1</span>What is middleware and why does order matter?</li><li><span class="qn">4.2</span>PUT vs PATCH?</li><li><span class="qn">4.3</span>Sessions vs JWT?</li><li><span class="qn">4.4</span>How do you stop SQL injection?</li></ul>
+  <p class="build"><b>Build by hand</b> A donations CRUD API with validation, correct status codes, a <code>requireAuth</code> middleware, pagination and an error handler. Test bad inputs with curl.</p>
+</div><div class="foot"><span>Study notes</span><span>5</span></div></section>
+<section class="page" style="--c:#7ea6ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 5</span><span class="grp">Full-stack</span></div>
+  <h1>SQL from scratch</h1>
+  <p class="why"><b>On your resume</b> PostgreSQL in two jobs · queries over 10,000+ donation records</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>Logical order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.</li><li><code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups after.</li><li><b>NULL means unknown.</b> <code>x = NULL</code> is never true: use <code>IS NULL</code>. <code>COUNT(*)</code> counts rows, <code>COUNT(col)</code> skips NULLs, <code>SUM</code> and <code>AVG</code> ignore them.</li><li><code>INNER JOIN</code> keeps matches only. <code>LEFT JOIN</code> keeps every left row, NULL when no match. "No match" = LEFT JOIN … <code>WHERE right.id IS NULL</code>.</li><li>One-to-many joins multiply rows. That is how double-counting bugs happen.</li><li>A <b>CTE</b> (<code>WITH</code>) names a step so a query reads top to bottom.</li><li><b>Window functions</b> calculate across related rows and keep every row: <code>ROW_NUMBER</code>, <code>RANK</code>, <code>LAG</code>, running totals, rolling averages.</li><li><code>UPDATE</code> or <code>DELETE</code> without <code>WHERE</code> changes every row.</li></ul>
+  <pre>SELECT donated_on, SUM(units) AS day_units,
+  AVG(SUM(units)) OVER (ORDER BY donated_on
+    ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS avg_7d
+FROM donations
+GROUP BY donated_on;</pre>
+  <h2>Be able to answer <small>answers on p. 20</small></h2>
+  <ul class="qs"><li><span class="qn">5.1</span>WHERE vs HAVING?</li><li><span class="qn">5.2</span>INNER vs LEFT JOIN?</li><li><span class="qn">5.3</span>COUNT(*) vs COUNT(col)?</li><li><span class="qn">5.4</span>Window function vs GROUP BY?</li><li><span class="qn">5.5</span>Donors with no donation in 90 days?</li></ul>
+  <p class="build"><b>Build by hand</b> Create donors, hospitals and donations tables with 30+ rows. Write 5 queries yourself: daily totals, 90-day gap, stock by blood type, 7-day average, top donor per hospital.</p>
+</div><div class="foot"><span>Study notes</span><span>6</span></div></section>
+<section class="page" style="--c:#7ea6ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 6</span><span class="grp">Full-stack</span></div>
+  <h1>PostgreSQL and Supabase</h1>
+  <p class="why"><b>On your resume</b> PostgreSQL on AWS · Supabase events feature shared by the site and the app</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>Store each fact once (normalization). A primary key identifies a row. A foreign key links tables and blocks orphans.</li><li>An <b>index</b> is a sorted lookup structure. It speeds <code>WHERE</code>, <code>JOIN</code> and <code>ORDER BY</code>, but costs disk and slows writes. Foreign keys are not indexed automatically.</li><li>A composite index <code>(a, b)</code> helps queries on <code>a</code>, or <code>a</code> and <code>b</code>. It does not help <code>b</code> alone.</li><li><code>EXPLAIN ANALYZE</code>: <b>Seq Scan</b> means the whole table was read. <b>Index Scan</b> means an index was used.</li><li>A <b>transaction</b> is all-or-nothing (<code>BEGIN … COMMIT</code> or <code>ROLLBACK</code>). ACID = Atomic, Consistent, Isolated, Durable.</li><li><b>Supabase</b> is hosted Postgres plus auth, an auto-generated REST API, realtime and storage. It is still PostgreSQL.</li><li><b>Row Level Security:</b> policies inside the database decide who can read or write each row. RLS on with no policy means nobody gets in.</li><li>The <code>anon</code> key is safe in clients only because of RLS. The <code>service_role</code> key bypasses RLS: never put it in browser or app code.</li><li>Mello FM: one <code>events</code> table, staff-only insert policy, the website and the Capacitor app run the same query.</li></ul>
+  <pre>ALTER TABLE events ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "public read" ON events
+  FOR SELECT USING (published);
+CREATE POLICY "staff write" ON events FOR INSERT
+  TO authenticated WITH CHECK (
+  EXISTS (SELECT 1 FROM staff WHERE user_id = auth.uid()));</pre>
+  <h2>Be able to answer <small>answers on p. 20</small></h2>
+  <ul class="qs"><li><span class="qn">6.1</span>What does an index cost?</li><li><span class="qn">6.2</span>What does Seq Scan tell you?</li><li><span class="qn">6.3</span>How can one table serve a website and an app?</li><li><span class="qn">6.4</span>What is the danger of the service role key?</li></ul>
+  <p class="build"><b>Build by hand</b> Write the blood-bank schema as a migration. Load 50k generated rows, run a query with <code>EXPLAIN ANALYZE</code>, add an index, run again. Then make an <code>events</code> table with the two policies.</p>
+</div><div class="foot"><span>Study notes</span><span>7</span></div></section>
+<section class="page" style="--c:#7ea6ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 7</span><span class="grp">Full-stack</span></div>
+  <h1>FastAPI, CI/CD and AWS</h1>
+  <p class="why"><b>On your resume</b> FastAPI voice assistant · CI/CD cut bug fix time from two days to four hours · AWS</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li><b>FastAPI</b>: type hints give automatic validation (Pydantic), JSON, and docs at <code>/docs</code>. Bad input returns <b>422</b>.</li><li><code>async def</code> can <code>await</code> I/O without blocking others. A blocking call inside it freezes every request.</li><li><code>Depends()</code> shares logic such as auth or a DB session. <code>BackgroundTasks</code> is for small after-response jobs. Heavy work needs a real queue.</li><li><b>CI</b>: every push builds and tests automatically. <b>CD</b>: passing changes ship (or are ready to ship) automatically.</li><li>Why fixes got faster: automated tests, scripted deploys, small changes, easy rollback. Claim only what you set up yourself.</li><li>AWS: <b>IAM</b> who can do what (least privilege) · <b>EC2</b> a server · <b>S3</b> files · <b>RDS</b> managed Postgres · <b>Lambda</b> code on demand · <b>CloudWatch</b> logs.</li><li>Typical setup: React in S3 + CDN → API on EC2 → Postgres on RDS in a private subnet.</li></ul>
+  <pre>class DonationIn(BaseModel):
+    donor_id: int
+    units: int = Field(gt=0, le=4)
+
+@app.post("/donations", status_code=201)
+async def create(body: DonationIn):
+    ...</pre>
+  <h2>Be able to answer <small>answers on p. 21</small></h2>
+  <ul class="qs"><li><span class="qn">7.1</span>What does Pydantic do in FastAPI?</li><li><span class="qn">7.2</span>Why is a blocking call in async def bad?</li><li><span class="qn">7.3</span>CI vs CD?</li><li><span class="qn">7.4</span>EC2 vs Lambda? What is least privilege?</li></ul>
+  <p class="build"><b>Build by hand</b> Build the donations API with one <code>Depends</code> auth check and a pytest test. Add a GitHub Actions workflow that runs the test on every pull request. Break the test and watch it fail.</p>
+</div><div class="foot"><span>Study notes</span><span>8</span></div></section>
+<section class="page" style="--c:#b595ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 8</span><span class="grp">Systems and ML</span></div>
+  <h1>System design and the job queue</h1>
+  <p class="why"><b>On your resume</b> System design coursework · job queue cut reply wait from 20 s to 7 s</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>Always: requirements → scale estimate → API and data model → simple design → find the bottleneck → trade-offs.</li><li>1M requests a day is about 12 a second. Most systems need an <b>index</b> long before they need sharding.</li><li>Blocks: load balancer (stateless servers), cache (Redis, cache-aside with a TTL), read replicas, sharding (last resort), CDN, queue.</li><li><b>Queue:</b> the API accepts a job and returns an id. Workers do the slow work. The client polls or gets a streamed result.</li><li>Reliable queues: retries with backoff, idempotent jobs, a dead-letter queue.</li><li><b>A queue alone does not make work faster.</b> Parallel calls, not blocking the request, streaming and caching do.</li><li>5 sources × 3 s in a row = 15 s. In parallel it is about 3 s, the slowest one.</li><li>Measure p50 and p95 over many runs, not one try.</li><li>Blood bank: 3 hospitals = one API and one Postgres. 300 hospitals = replicas, cache, a queue for forecasts, per-hospital isolation.</li></ul>
+  <pre>results = await asyncio.gather(
+    *(fetch(client, url) for url in urls),
+    return_exceptions=True)   # one failure won't kill the rest</pre>
+  <h2>Be able to answer <small>answers on p. 21</small></h2>
+  <ul class="qs"><li><span class="qn">8.1</span>Why make servers stateless?</li><li><span class="qn">8.2</span>What is cache-aside?</li><li><span class="qn">8.3</span>Why did your queue make replies faster?</li><li><span class="qn">8.4</span>What is p95 and why use it?</li></ul>
+  <p class="build"><b>Build by hand</b> Draw the blood bank at 3 and at 300 hospitals; label each box with the problem it fixes. Then time 5 fake 3-second calls sequentially and with <code>asyncio.gather</code>.</p>
+</div><div class="foot"><span>Study notes</span><span>9</span></div></section>
+<section class="page" style="--c:#b595ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 9</span><span class="grp">Systems and ML</span></div>
+  <h1>Classical ML and forecasting</h1>
+  <p class="why"><b>On your resume</b> Python ML models on 10,000+ donation records · shortage forecast seven days out</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>Supervised learning: features <code>X</code> → label <code>y</code>. Split train / validation / test. Touch the test set once.</li><li><b>Overfitting:</b> great on train, poor on new data. Look at the gap. Fix with more data, a simpler model, regularization, cross-validation.</li><li><b>Data leakage:</b> the model sees something it won't have in real use (future values, shuffled time data). Scores look great and fail live.</li><li>Rare events: accuracy lies. Use <b>precision</b> (alerts that were real), <b>recall</b> (shortages caught), F1. For numbers use MAE.</li><li>Always beat a <b>baseline</b> first, such as "same as last week".</li><li>Tabular data: gradient boosting (XGBoost, LightGBM) is usually the best choice.</li><li>Forecast features: lags (7, 14 days), rolling means, day of week, holidays. Target = value 7 days ahead.</li><li>Validate <b>walk-forward</b>: train on the past, test on the future. Never shuffle.</li><li>"Shortage" = forecast stock below a threshold, or a classifier trained on that directly.</li></ul>
+  <pre>df["lag_7"]  = df.units.shift(7)
+df["roll_7"] = df.units.shift(1).rolling(7).mean()
+df["target"] = df.units.shift(-7)
+for tr, te in TimeSeriesSplit(5).split(X):
+    ...   # fit on tr, score on te, compare with baseline</pre>
+  <h2>Be able to answer <small>answers on p. 21</small></h2>
+  <ul class="qs"><li><span class="qn">9.1</span>How do you know a model isn't overfitting?</li><li><span class="qn">9.2</span>Why is accuracy bad for rare shortages?</li><li><span class="qn">9.3</span>Why can't you shuffle time series?</li><li><span class="qn">9.4</span>How do you prove the model is worth using?</li></ul>
+  <p class="build"><b>Build by hand</b> Generate 2 years of fake daily data with weekly seasonality. Build the features, train a boosted model, compare MAE with the naive baseline using <code>TimeSeriesSplit</code>.</p>
+</div><div class="foot"><span>Study notes</span><span>10</span></div></section>
+<section class="page" style="--c:#b595ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 10</span><span class="grp">Systems and ML</span></div>
+  <h1>Deep learning and LSTM</h1>
+  <p class="why"><b>On your resume</b> Deep Learning coursework · LSTM models that detect distress in Harmony</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>A neuron is a weighted sum plus a bias, passed through an activation (ReLU). Layers stack neurons.</li><li>Learning loop: forward pass → loss → <b>backprop</b> → optimizer step → repeat.</li><li>Backprop computes the <b>gradients</b> (loss with respect to every weight). The optimizer (Adam) updates the weights.</li><li>Overfitting fixes: dropout, weight decay, early stopping, more data.</li><li>Plain RNNs carry a hidden state step by step. <b>Vanishing gradients</b> make them forget what happened long ago.</li><li><b>LSTM</b> adds a cell state (long-term memory) with three gates: <b>forget</b> (erase), <b>input</b> (write), <b>output</b> (expose).</li><li>Sequence classification: run the LSTM, classify from the final hidden state. It is sequential and slow; transformers replaced it for text.</li><li>Harmony: know your inputs, labels, how you split (by person, not by row), the metric, and the limits.</li></ul>
+  <pre>for xb, yb in train_loader:
+    opt.zero_grad()              # clear old gradients
+    loss = loss_fn(model(xb), yb)  # forward + loss
+    loss.backward()              # backprop
+    opt.step()                   # update weights</pre>
+  <h2>Be able to answer <small>answers on p. 21</small></h2>
+  <ul class="qs"><li><span class="qn">10.1</span>What does backpropagation compute?</li><li><span class="qn">10.2</span>Why activation functions?</li><li><span class="qn">10.3</span>What problem do LSTM gates solve?</li><li><span class="qn">10.4</span>What do backward() and step() do?</li></ul>
+  <p class="build"><b>Build by hand</b> Train a small PyTorch classifier on <code>make_moons</code>. Then train an LSTM on fake sensor sequences (noisy sine waves, label by frequency) and report validation accuracy.</p>
+</div><div class="foot"><span>Study notes</span><span>11</span></div></section>
+<section class="page" style="--c:#b595ff"><div class="inner">
+  <div class="top"><span class="dn">DAY 11</span><span class="grp">Systems and ML</span></div>
+  <h1>Transformers, BERT and fusion</h1>
+  <p class="why"><b>On your resume</b> BERT models · "across three data types" · NLP coursework</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>Text → <b>tokens</b> (subwords) → embeddings, plus position information.</li><li><b>Self-attention:</b> each token scores every other token (Q·K), softmaxes, and takes a weighted mix of the values. <code>softmax(QKᵀ/√d)V</code>.</li><li>Why it beat RNNs: direct long-range links and parallel training. The cost grows with sequence length squared.</li><li><b>BERT</b> is encoder-only: reads both directions, pretrained by predicting hidden words. Fine-tune it with a small classification head. Max 512 tokens.</li><li><b>GPT and Claude</b> are decoder-only: predict the next token and generate text.</li><li>Fine-tune instead of training from scratch: pretraining already taught the language, so a few thousand labels is often enough.</li><li><b>Fusion:</b> early (join inputs), intermediate (one encoder per type → concatenate embeddings → classifier), late (combine predictions).</li><li>Know: your three data types, which fusion you used, and whether it beat the best single type.</li><li>Skim: a CNN slides filters over images. RL = an agent takes actions for rewards (explore vs exploit).</li></ul>
+  <pre># intermediate fusion
+fused = torch.cat([text_emb, signal_emb], dim=1)
+logits = head(fused)   # small MLP classifier</pre>
+  <h2>Be able to answer <small>answers on p. 21</small></h2>
+  <ul class="qs"><li><span class="qn">11.1</span>What is self-attention in one sentence?</li><li><span class="qn">11.2</span>Why did transformers replace RNNs?</li><li><span class="qn">11.3</span>Encoder-only vs decoder-only?</li><li><span class="qn">11.4</span>Early vs late fusion?</li></ul>
+  <p class="build"><b>Build by hand</b> Fine-tune <code>bert-base-uncased</code> for 3 epochs on a small emotion dataset with the Hugging Face Trainer. Then write down your real Harmony architecture in 5 sentences.</p>
+</div><div class="foot"><span>Study notes</span><span>12</span></div></section>
+<section class="page" style="--c:#f0a24a"><div class="inner">
+  <div class="top"><span class="dn">DAY 12</span><span class="grp">LLM and native</span></div>
+  <h1>LLM APIs, embeddings and RAG</h1>
+  <p class="why"><b>On your resume</b> Claude LLM APIs · RAG · grounded answers from five live data sources</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>The API is <b>stateless</b>: resend the conversation every call. It must fit the <b>context window</b>. You pay per token.</li><li>Low temperature = consistent. Streaming = the first words appear fast.</li><li><b>Tool calling:</b> you describe tools. The model returns a <code>tool_use</code> request. Your code runs it and sends back a <code>tool_result</code>. The model then answers.</li><li>An <b>embedding</b> turns text into a vector. Similar meaning = nearby vectors, compared with <b>cosine similarity</b>.</li><li><b>Chunk</b> documents (about 200–500 tokens) so each vector has one focus.</li><li><b>RAG:</b> embed the question → fetch the top-k chunks → put them in the prompt → answer with citations. Say "I don't know" when the context lacks it.</li><li>Better RAG: hybrid keyword + vector search, reranking, metadata filters. Test retrieval (right chunk?) and faithfulness (answer matches chunks?) separately.</li><li>Live APIs and databases are <b>tool calls</b>. A vector index is for documents embedded earlier. Know which of your five sources was which.</li></ul>
+  <pre>resp = client.messages.create(
+    model="claude-sonnet-5-5", max_tokens=600,
+    system="Answer only from the context.",
+    messages=[{"role": "user", "content": prompt}])
+print(resp.content[0].text)</pre>
+  <h2>Be able to answer <small>answers on p. 21</small></h2>
+  <ul class="qs"><li><span class="qn">12.1</span>What is a context window?</li><li><span class="qn">12.2</span>Tool calling, step by step?</li><li><span class="qn">12.3</span>Why does similar meaning mean nearby vectors?</li><li><span class="qn">12.4</span>How does RAG reduce hallucination, and when does it fail?</li></ul>
+  <p class="build"><b>Build by hand</b> A command-line Q&amp;A bot over 3 text files: chunk, embed with sentence-transformers, search by cosine, call Claude with citations. One question must be unanswerable; it should say so.</p>
+</div><div class="foot"><span>Study notes</span><span>13</span></div></section>
+<section class="page" style="--c:#f0a24a"><div class="inner">
+  <div class="top"><span class="dn">DAY 13</span><span class="grp">LLM and native</span></div>
+  <h1>MCP, guardrails and voice</h1>
+  <p class="why"><b>On your resume</b> MCP tools · guardrails for passwords, API keys, one-time codes · voice assistant</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li><b>MCP</b> is an open standard for connecting AI apps to tools. Write a server once and any MCP client can use it (M×N becomes M+N).</li><li>A server exposes <b>tools</b> (actions), <b>resources</b> (data) and <b>prompts</b> (templates). Transport: stdio or HTTP. Tool descriptions are prompts: the model picks tools from them.</li><li>Treat tool results as <b>untrusted</b>. Prompt injection hides instructions inside data.</li><li>Guardrails are layers: input checks, output checks, tool permissions.</li><li>Secret detection: skip concealed pasteboard types from password managers; regex for known key formats; entropy for random strings; short digit-only clips are one-time codes.</li><li>A false negative (storing a secret) is worse than a false positive (blocking something safe). <b>Fail closed</b> and let the user override.</li><li>Voice: mic → VAD → speech-to-text → LLM → text-to-speech. Cut latency by streaming every stage, speaking the first sentence early, and fetching in parallel.</li></ul>
+  <pre>mcp = FastMCP("blood-bank")
+
+@mcp.tool()
+def get_stock(hospital_id: int, blood_type: str) -&gt; str:
+    """Units in stock for a hospital and blood type."""
+    return f"{lookup(hospital_id, blood_type)} units"</pre>
+  <h2>Be able to answer <small>answers on p. 22</small></h2>
+  <ul class="qs"><li><span class="qn">13.1</span>What does MCP solve compared with hand-written wrappers?</li><li><span class="qn">13.2</span>What can an MCP server expose?</li><li><span class="qn">13.3</span>Failure modes of regex secret detection?</li><li><span class="qn">13.4</span>Where does voice latency come from?</li></ul>
+  <p class="build"><b>Build by hand</b> Write the MCP server above (one tool reading a small file) and call it from a client. Then write <code>looks_secret</code> and test it on 20 strings (10 secrets, 10 normal).</p>
+</div><div class="foot"><span>Study notes</span><span>14</span></div></section>
+<section class="page" style="--c:#f0a24a"><div class="inner">
+  <div class="top"><span class="dn">DAY 14</span><span class="grp">LLM and native</span></div>
+  <h1>What agentic AI really is</h1>
+  <p class="why"><b>On your resume</b> Multimodal AI Agent Runtime · MCP tools · using AI coding agents</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li><b>Workflow:</b> your code decides the steps. <b>Agent:</b> the model decides the next step, in a loop, until it stops.</li><li>Spectrum: single call → call with retrieval or a tool → fixed workflow → agent. Use the simplest that works.</li><li>Agent = <b>model + tools + loop + stop condition.</b> Add a step limit and log every step.</li><li>Parts: tools (few, narrow, well described), memory (context, summaries, stores), planning, and feedback from the real world (test results, API errors).</li><li>Workflow patterns: chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer.</li><li>Agents fail by: compounding errors, wrong tools, endless loops, context bloat, prompt injection, irreversible actions, cost.</li><li>Make them reliable: narrow tools, step limits, human approval for risky actions, evals, logs.</li><li>Dangerous combination: private data + untrusted content + a way to send data out.</li><li>Your voice assistant: the model picks sources = agentic. Always fetch all five = a workflow with parallelization.</li></ul>
+  <pre>for step in range(max_steps):
+    resp = client.messages.create(..., tools=TOOLS, messages=msgs)
+    if resp.stop_reason != "tool_use":
+        return resp.content[0].text      # model chose to finish
+    msgs += [assistant_turn(resp), run_tools(resp)]
+return "step limit reached"</pre>
+  <h2>Be able to answer <small>answers on p. 22</small></h2>
+  <ul class="qs"><li><span class="qn">14.1</span>Workflow vs agent?</li><li><span class="qn">14.2</span>Walk through one agent turn.</li><li><span class="qn">14.3</span>Three ways agents fail, one fix each?</li><li><span class="qn">14.4</span>When would you not use an agent?</li></ul>
+  <p class="build"><b>Build by hand</b> Write the agent loop from scratch with no framework and 3 tools you implement. Log every step. Then rebuild the same task as a fixed workflow and compare steps, tokens and reliability.</p>
+</div><div class="foot"><span>Study notes</span><span>15</span></div></section>
+<section class="page" style="--c:#f0a24a"><div class="inner">
+  <div class="top"><span class="dn">DAY 15</span><span class="grp">LLM and native</span></div>
+  <h1>Swift, on-device LLMs and Metal</h1>
+  <p class="why"><b>On your resume</b> Clippy: Swift app with on-device LLM search · Apara: Direct3D 12 to Metal</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>Swift <b>optionals</b> (<code>String?</code>): unwrap with <code>if let</code>, <code>guard let</code> or <code>??</code>. Avoid <code>!</code>. Structs are copied; classes are shared.</li><li>SwiftUI is like React: <code>@State</code> ≈ <code>useState</code>, a <code>View</code> ≈ a component.</li><li>The macOS clipboard has no change event. <b>Poll <code>NSPasteboard.general.changeCount</code></b> about every 0.5 s. Skip concealed types and secrets. Purge anything older than 24 h.</li><li><b>On-device:</b> private, offline, no per-call cost. Trade-off: smaller models, RAM and battery use. Quantization (8 or 4-bit) shrinks models. Tools: Core ML, MLX, llama.cpp.</li><li>Search: embed each clip, embed the query, rank by cosine similarity.</li><li>Windows games call <b>D3D12</b>; Macs only have <b>Metal</b>. A translation layer converts the API calls and the shaders (HLSL → Metal Shading Language).</li><li>Names to know: Wine (Windows APIs), Rosetta 2 (x86 → ARM), D3DMetal (Apple), DXVK, VKD3D-Proton, MoltenVK.</li><li>D3D12 resource barriers have no direct Metal twin (Metal tracks most hazards). Shader compile stalls are a main performance cost.</li><li>Be honest: know exactly what you wrote and what Claude Code wrote.</li></ul>
+  <pre>let pb = NSPasteboard.general
+guard pb.changeCount != lastCount else { return }
+lastCount = pb.changeCount
+if let text = pb.string(forType: .string),
+   !looksSecret(text) { store.add(text) }</pre>
+  <h2>Be able to answer <small>answers on p. 22</small></h2>
+  <ul class="qs"><li><span class="qn">15.1</span>What is an optional and how do you unwrap it safely?</li><li><span class="qn">15.2</span>How do you watch the clipboard on macOS?</li><li><span class="qn">15.3</span>Why on-device for a clipboard, and what did you give up?</li><li><span class="qn">15.4</span>What does a D3D12-to-Metal layer translate?</li></ul>
+  <p class="build"><b>Build by hand</b> A menu bar app that polls the clipboard, skips secrets and expires entries after 24 h. Then write half a page, in your own words, on how one draw call travels from D3D12 to Metal.</p>
+</div><div class="foot"><span>Study notes</span><span>16</span></div></section>
+<section class="page" style="--c:#55c995"><div class="inner">
+  <div class="top"><span class="dn">DAY 16</span><span class="grp">Interview</span></div>
+  <h1>AI coding agents, leadership and FDE</h1>
+  <p class="why"><b>On your resume</b> AI coding agents · led a five-person team · 12+ interviews · trained 20+ staff · panel presentation</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>AI coding agents: <b>you direct, you verify, you own it.</b> Give project context, small tasks, plan first, read every diff, run tests, merge only what you can explain.</li><li>Their failure modes: invented APIs, over-engineering, weakened tests, unrelated edits, hard-coded secrets.</li><li><b>STAR:</b> Situation, Task, <b>Action</b> (the longest part, say "I"), Result (a number, if honest). About 90 seconds out loud.</li><li>Requirements interviews: ask about past behaviour ("walk me through the last time…"), watch the real workflow, summarize back, prioritize. Have one finding that changed what you built.</li><li>Training non-technical staff: start from their tasks, short guide with screenshots, practice on a test copy, fix confusing screens.</li><li><b>Forward deployed engineer:</b> embedded with customers, builds and deploys in their environment. Needs scoping, integration, fast prototypes, clear communication, ownership.</li><li>Starting a customer problem: goal → current workflow → smallest useful thing → prototype → feedback → harden → train.</li><li>Panels: lead with the result, state your limits before they ask, never bluff.</li></ul>
+  <pre>S: context, one or two sentences
+T: what I was responsible for
+A: what I did and why  (use "I")
+R: the result, a number if honest · what I'd change</pre>
+  <h2>Be able to answer <small>answers on p. 22</small></h2>
+  <ul class="qs"><li><span class="qn">16.1</span>How do you keep agent-written code correct?</li><li><span class="qn">16.2</span>Which STAR part should be longest?</li><li><span class="qn">16.3</span>What did the coordinators tell you that changed what you built?</li><li><span class="qn">16.4</span>How is an FDE different from a typical software engineer?</li></ul>
+  <p class="build"><b>Build by hand</b> Write six STAR stories, one per people-bullet (team of 5, 12+ interviews, 20+ trained, panel, 30+ peers, Apara beta). Real details, honest numbers. Say each aloud once.</p>
+</div><div class="foot"><span>Study notes</span><span>17</span></div></section>
+<section class="page" style="--c:#55c995"><div class="inner">
+  <div class="top"><span class="dn">DAY 17</span><span class="grp">Interview</span></div>
+  <h1>Mock drill and defending bullets</h1>
+  <p class="why"><b>On your resume</b> Every bullet and every number</p>
+  <h2>Know this</h2>
+  <ul class="pts"><li>Defend any bullet with four answers: <b>What</b> did you do, <b>Why</b> this approach, <b>How</b> it works one level deeper, <b>Change</b> (what next, how you measured).</li><li>Answer shape: claim → mechanism → evidence → limitation.</li><li>For every number know: the baseline, how it was measured, what caused it, the caveats. If you can't back it up, <b>soften it</b> first.</li><li>Numbers to back: 20 s → 7 s (which change?) · 2 days → 4 hours (what was timed?) · 10,000+ records · 7 days ahead · 12,000+ users · 30+ peers · 15+ beta users · team and reach figures.</li><li>Mock interview, 45 min: intro 5 · resume deep dive 15 · coding 15 · design or SQL 7 · your questions 3.</li><li>Coding habit: clarify → example → brute force → improve → code → test → state complexity.</li><li>"Tell me about yourself": present → past → future, in 60–90 seconds.</li><li>Last-day check: every bullet explainable · a backed answer for every number · six STAR stories said aloud · both architectures drawn from memory · one timed mock done.</li></ul>
+  <pre># sample answer shape (use your own facts)
+"I cut reply time from about 20 s to 7 s. Most of the
+ delay was fetching five sources in a row, so they now
+ run in parallel and replies stream. I measured 20 runs
+ before and after. Limit: the slowest source sets the floor."</pre>
+  <h2>Be able to answer <small>answers on p. 22</small></h2>
+  <ul class="qs"><li><span class="qn">17.1</span>Explain your voice assistant in 60 seconds to a non-technical person.</li><li><span class="qn">17.2</span>What is the weakest part of your own resume, and how will you handle it?</li><li><span class="qn">17.3</span>What would you build next on one project?</li></ul>
+  <p class="build"><b>Build by hand</b> Run one timed 45-minute mock interview with a friend or Claude as the examiner. Answer with no notes.</p>
+</div><div class="foot"><span>Study notes</span><span>18</span></div></section>
+<section class="page" style="--c:#93a0b5"><div class="inner">
+  <div class="top"><span class="dn">REFERENCE</span><span class="grp">Daily practice</span></div>
+  <h1>Data structures and algorithms patterns</h1>
+  <p class="why"><b>How to use</b> Name the pattern first, then code it. Two problems a day, by hand. Try for 30 minutes before reading a solution, then rewrite it from memory.</p>
+  <h2>Pick the pattern</h2>
+  <table class="dsa"><thead><tr><th>Pattern</th><th>Clue in the problem</th><th>Idea</th></tr></thead><tbody><tr><td class="p">Hashing</td><td>pair, duplicate, count, anagram</td><td>Hash map or set: have I seen this? O(n).</td></tr><tr><td class="p">Two pointers</td><td>sorted array, palindrome, pair sum</td><td>One pointer at each end; move by comparison.</td></tr><tr><td class="p">Sliding window</td><td>longest or shortest contiguous run</td><td>Grow right; shrink left until valid again.</td></tr><tr><td class="p">Stack</td><td>brackets, next greater element</td><td>Push openers; pop on match.</td></tr><tr><td class="p">Binary search</td><td>sorted data, or smallest value that works</td><td>Halve the range each step. O(log n).</td></tr><tr><td class="p">Linked list</td><td>reverse, middle, cycle</td><td>Slow and fast pointers; dummy head.</td></tr><tr><td class="p">Trees</td><td>depth, levels, paths</td><td>DFS recursion; BFS with a queue.</td></tr><tr><td class="p">Heap</td><td>top-k, k-th largest</td><td><code>heapq</code> is a min-heap. O(log n) push and pop.</td></tr><tr><td class="p">Graphs</td><td>grid, network, dependencies</td><td>BFS for shortest path; DFS to explore; always track visited.</td></tr><tr><td class="p">Backtracking</td><td>all subsets, permutations, combinations</td><td>Choose → explore → un-choose.</td></tr><tr><td class="p">Dynamic programming</td><td>ways to, minimum cost, can you reach</td><td>State, recurrence, base case. Memoize.</td></tr><tr><td class="p">Intervals and greedy</td><td>overlapping ranges</td><td>Sort first, then merge in one pass.</td></tr><tr><td class="p">Tries</td><td>prefix search, autocomplete</td><td>A tree where each edge is a character.</td></tr></tbody></table>
+  <pre>def two_sum(nums, target):
+    seen = {}                      # value -&gt; index
+    for i, n in enumerate(nums):
+        if target - n in seen:
+            return [seen[target - n], i]
+        seen[n] = i</pre>
+  <h2>For every problem</h2>
+  <ol class="proc"><li>Restate it, ask about edge cases, try a tiny example by hand.</li><li>State the brute force and its complexity.</li><li>Ask: what repeated work can I remove? Pick the pattern.</li><li>Code it. Test the example, empty input, one edge case.</li><li>Say the time and space complexity.</li></ol>
+  <div class="bigo"><span><b>O(1)</b> hash lookup</span><span><b>O(log n)</b> binary search</span><span><b>O(n)</b> one pass</span><span><b>O(n log n)</b> sorting</span><span><b>O(n²)</b> nested loops</span><span><b>O(2ⁿ)</b> all subsets</span></div>
+</div><div class="foot"><span>Study notes</span><span>19</span></div></section>
+<section class="page key"><div class="inner">
+  <div class="top"><span class="dn">ANSWER KEY</span><span class="grp">Days 1 to 6</span></div>
+  <div class="cols"><div class="kd" style="--c:#7ea6ff"><h3><span>01</span>Git, the web and HTTP</h3><div class="ka"><span class="qn">1.1</span><div><p class="q">Merge vs rebase?</p><p class="a">Merge joins histories with a merge commit. Rebase replays your commits on top for a linear history. Don't rebase shared branches.</p></div></div><div class="ka"><span class="qn">1.2</span><div><p class="q">Why is PUT idempotent and POST not?</p><p class="a">PUT sets a resource to a given state, so repeating changes nothing. POST usually creates a new thing each time.</p></div></div><div class="ka"><span class="qn">1.3</span><div><p class="q">What happens when you type a URL?</p><p class="a">DNS → TCP → TLS → HTTP request → server work → response → parse HTML → fetch assets → render.</p></div></div><div class="ka"><span class="qn">1.4</span><div><p class="q">401 vs 403?</p><p class="a">401: I don't know who you are. 403: I know, and you're not allowed.</p></div></div></div><div class="kd" style="--c:#7ea6ff"><h3><span>02</span>JavaScript and TypeScript</h3><div class="ka"><span class="qn">2.1</span><div><p class="q">What prints, and why?  (the code above)</p><p class="a">1, 4, 3, 2. Synchronous code first, then microtasks (promise callbacks), then the timer task.</p></div></div><div class="ka"><span class="qn">2.2</span><div><p class="q">What is a closure?</p><p class="a">A function that keeps access to variables from the scope where it was created, even after that scope returned.</p></div></div><div class="ka"><span class="qn">2.3</span><div><p class="q">Why can fetch succeed on a 404?</p><p class="a">It only rejects on network failure. HTTP errors still resolve, so check <code>res.ok</code>.</p></div></div><div class="ka"><span class="qn">2.4</span><div><p class="q">unknown vs any?</p><p class="a"><code>any</code> turns checks off. <code>unknown</code> makes you narrow the type before using it.</p></div></div></div><div class="kd" style="--c:#7ea6ff"><h3><span>03</span>React and Capacitor</h3><div class="ka"><span class="qn">3.1</span><div><p class="q">What triggers a re-render?</p><p class="a">State change in the component, a parent re-render, or a changed context value.</p></div></div><div class="ka"><span class="qn">3.2</span><div><p class="q">Props vs state?</p><p class="a">Props are passed in and read-only. State is owned by the component; changing it re-renders.</p></div></div><div class="ka"><span class="qn">3.3</span><div><p class="q">What does the useEffect dependency array do?</p><p class="a">Lists the values the effect uses; React reruns it only when one changes. Empty means after the first render only.</p></div></div><div class="ka"><span class="qn">3.4</span><div><p class="q">Why Capacitor over React Native for Mello FM?</p><p class="a">The site already existed in React and TypeScript, so one codebase and one Supabase integration serves web and app.</p></div></div></div><div class="kd" style="--c:#7ea6ff"><h3><span>04</span>Node, Express and REST</h3><div class="ka"><span class="qn">4.1</span><div><p class="q">What is middleware and why does order matter?</p><p class="a">A function that runs before the handler and can change the request, end it, or call next(). Auth must come before the routes it protects.</p></div></div><div class="ka"><span class="qn">4.2</span><div><p class="q">PUT vs PATCH?</p><p class="a">PUT replaces the whole resource. PATCH changes only the fields sent.</p></div></div><div class="ka"><span class="qn">4.3</span><div><p class="q">Sessions vs JWT?</p><p class="a">Sessions keep state on the server and are easy to revoke. JWTs are stateless and good for APIs, but hard to revoke early.</p></div></div><div class="ka"><span class="qn">4.4</span><div><p class="q">How do you stop SQL injection?</p><p class="a">Parameterized queries, never string concatenation, plus validation.</p></div></div></div><div class="kd" style="--c:#7ea6ff"><h3><span>05</span>SQL from scratch</h3><div class="ka"><span class="qn">5.1</span><div><p class="q">WHERE vs HAVING?</p><p class="a">WHERE filters rows before grouping. HAVING filters groups after aggregation.</p></div></div><div class="ka"><span class="qn">5.2</span><div><p class="q">INNER vs LEFT JOIN?</p><p class="a">INNER keeps only matches. LEFT keeps all left rows and fills the right side with NULL.</p></div></div><div class="ka"><span class="qn">5.3</span><div><p class="q">COUNT(*) vs COUNT(col)?</p><p class="a">COUNT(*) counts all rows. COUNT(col) skips rows where col is NULL.</p></div></div><div class="ka"><span class="qn">5.4</span><div><p class="q">Window function vs GROUP BY?</p><p class="a">GROUP BY collapses to one row per group. A window function keeps every row.</p></div></div><div class="ka"><span class="qn">5.5</span><div><p class="q">Donors with no donation in 90 days?</p><p class="a"><code>FROM donors d LEFT JOIN donations x ON x.donor_id=d.id AND x.donated_on &gt;= CURRENT_DATE-90 WHERE x.id IS NULL</code></p></div></div></div><div class="kd" style="--c:#7ea6ff"><h3><span>06</span>PostgreSQL and Supabase</h3><div class="ka"><span class="qn">6.1</span><div><p class="q">What does an index cost?</p><p class="a">Disk space and slower writes. It speeds reads on the indexed columns.</p></div></div><div class="ka"><span class="qn">6.2</span><div><p class="q">What does Seq Scan tell you?</p><p class="a">The whole table was read. On a big table with a selective filter, it often means a missing index.</p></div></div><div class="ka"><span class="qn">6.3</span><div><p class="q">How can one table serve a website and an app?</p><p class="a">Both call the same Supabase API with the same query. The data lives once and RLS applies to both.</p></div></div><div class="ka"><span class="qn">6.4</span><div><p class="q">What is the danger of the service role key?</p><p class="a">It bypasses RLS, so exposing it gives anyone full access to the data.</p></div></div></div></div>
+</div><div class="foot"><span>Study notes · Answer key</span><span>20</span></div></section>
+<section class="page key"><div class="inner">
+  <div class="top"><span class="dn">ANSWER KEY</span><span class="grp">Days 7 to 12</span></div>
+  <div class="cols"><div class="kd" style="--c:#7ea6ff"><h3><span>07</span>FastAPI, CI/CD and AWS</h3><div class="ka"><span class="qn">7.1</span><div><p class="q">What does Pydantic do in FastAPI?</p><p class="a">Validates and parses data against typed models and returns a 422 with details when it doesn't match.</p></div></div><div class="ka"><span class="qn">7.2</span><div><p class="q">Why is a blocking call in async def bad?</p><p class="a">The event loop runs one thing at a time, so no other request is served until it finishes.</p></div></div><div class="ka"><span class="qn">7.3</span><div><p class="q">CI vs CD?</p><p class="a">CI builds and tests every change automatically. CD delivers or deploys passing changes automatically.</p></div></div><div class="ka"><span class="qn">7.4</span><div><p class="q">EC2 vs Lambda? What is least privilege?</p><p class="a">EC2 is an always-on server; Lambda runs short functions on demand. Least privilege means granting only the permissions needed.</p></div></div></div><div class="kd" style="--c:#b595ff"><h3><span>08</span>System design and the job queue</h3><div class="ka"><span class="qn">8.1</span><div><p class="q">Why make servers stateless?</p><p class="a">So any server can handle any request and servers can be added or replaced behind a load balancer.</p></div></div><div class="ka"><span class="qn">8.2</span><div><p class="q">What is cache-aside?</p><p class="a">Check the cache; on a miss read the database and store the result with a TTL.</p></div></div><div class="ka"><span class="qn">8.3</span><div><p class="q">Why did your queue make replies faster?</p><p class="a">Say the real cause: parallel calls to the five sources, not blocking the request, or streaming. Know which one.</p></div></div><div class="ka"><span class="qn">8.4</span><div><p class="q">What is p95 and why use it?</p><p class="a">The time under which 95% of requests finish. It shows the slow tail that averages hide.</p></div></div></div><div class="kd" style="--c:#b595ff"><h3><span>09</span>Classical ML and forecasting</h3><div class="ka"><span class="qn">9.1</span><div><p class="q">How do you know a model isn't overfitting?</p><p class="a">Compare train and validation (or walk-forward) scores. A big gap means overfitting.</p></div></div><div class="ka"><span class="qn">9.2</span><div><p class="q">Why is accuracy bad for rare shortages?</p><p class="a">Always predicting "no shortage" is highly accurate and useless. Use recall, precision or error versus a baseline.</p></div></div><div class="ka"><span class="qn">9.3</span><div><p class="q">Why can't you shuffle time series?</p><p class="a">It leaks the future into training. Always train on the past, test on the future.</p></div></div><div class="ka"><span class="qn">9.4</span><div><p class="q">How do you prove the model is worth using?</p><p class="a">It beats a naive baseline on walk-forward validation, with a metric that matches the real cost.</p></div></div></div><div class="kd" style="--c:#b595ff"><h3><span>10</span>Deep learning and LSTM</h3><div class="ka"><span class="qn">10.1</span><div><p class="q">What does backpropagation compute?</p><p class="a">The gradient of the loss with respect to every weight, using the chain rule backward through the network.</p></div></div><div class="ka"><span class="qn">10.2</span><div><p class="q">Why activation functions?</p><p class="a">They add non-linearity. Without them a deep network is just one linear function.</p></div></div><div class="ka"><span class="qn">10.3</span><div><p class="q">What problem do LSTM gates solve?</p><p class="a">Vanishing gradients and short memory in plain RNNs: they control what to forget, write and output.</p></div></div><div class="ka"><span class="qn">10.4</span><div><p class="q">What do backward() and step() do?</p><p class="a"><code>backward()</code> computes gradients. <code>step()</code> uses them to update the weights.</p></div></div></div><div class="kd" style="--c:#b595ff"><h3><span>11</span>Transformers, BERT and fusion</h3><div class="ka"><span class="qn">11.1</span><div><p class="q">What is self-attention in one sentence?</p><p class="a">Each token computes weights over all other tokens and builds its new vector as a weighted mix of them.</p></div></div><div class="ka"><span class="qn">11.2</span><div><p class="q">Why did transformers replace RNNs?</p><p class="a">Direct long-range connections and parallel training on GPUs.</p></div></div><div class="ka"><span class="qn">11.3</span><div><p class="q">Encoder-only vs decoder-only?</p><p class="a">Encoder-only (BERT) understands text both ways. Decoder-only (GPT, Claude) predicts the next token and generates.</p></div></div><div class="ka"><span class="qn">11.4</span><div><p class="q">Early vs late fusion?</p><p class="a">Early combines inputs or features before one model. Late runs separate models and combines their predictions.</p></div></div></div><div class="kd" style="--c:#f0a24a"><h3><span>12</span>LLM APIs, embeddings and RAG</h3><div class="ka"><span class="qn">12.1</span><div><p class="q">What is a context window?</p><p class="a">The maximum tokens (input plus output) the model can consider in one call. History counts against it each time.</p></div></div><div class="ka"><span class="qn">12.2</span><div><p class="q">Tool calling, step by step?</p><p class="a">Send tools → model returns tool_use → your code runs it → send tool_result → model writes the answer.</p></div></div><div class="ka"><span class="qn">12.3</span><div><p class="q">Why does similar meaning mean nearby vectors?</p><p class="a">The embedding model is trained so texts used in similar contexts get similar vectors.</p></div></div><div class="ka"><span class="qn">12.4</span><div><p class="q">How does RAG reduce hallucination, and when does it fail?</p><p class="a">It gives the model real text to answer from. It fails when retrieval returns the wrong chunks or the model ignores them.</p></div></div></div></div>
+</div><div class="foot"><span>Study notes · Answer key</span><span>21</span></div></section>
+<section class="page key"><div class="inner">
+  <div class="top"><span class="dn">ANSWER KEY</span><span class="grp">Days 13 to 17</span></div>
+  <div class="cols"><div class="kd" style="--c:#f0a24a"><h3><span>13</span>MCP, guardrails and voice</h3><div class="ka"><span class="qn">13.1</span><div><p class="q">What does MCP solve compared with hand-written wrappers?</p><p class="a">It standardizes how tools are described, discovered and called, so one server works with any client.</p></div></div><div class="ka"><span class="qn">13.2</span><div><p class="q">What can an MCP server expose?</p><p class="a">Tools, resources and prompts.</p></div></div><div class="ka"><span class="qn">13.3</span><div><p class="q">Failure modes of regex secret detection?</p><p class="a">Misses new formats and passphrases and flags harmless text. Add entropy, pasteboard hints and context.</p></div></div><div class="ka"><span class="qn">13.4</span><div><p class="q">Where does voice latency come from?</p><p class="a">Speech-to-text, LLM first token, data fetching and text-to-speech. Stream each stage and fetch in parallel.</p></div></div></div><div class="kd" style="--c:#f0a24a"><h3><span>14</span>What agentic AI really is</h3><div class="ka"><span class="qn">14.1</span><div><p class="q">Workflow vs agent?</p><p class="a">In a workflow your code fixes the steps. In an agent the model chooses each next step inside a loop and decides when to stop.</p></div></div><div class="ka"><span class="qn">14.2</span><div><p class="q">Walk through one agent turn.</p><p class="a">Send goal and tools → model asks for a tool → run it → append the result → call the model again, until a final answer or the step limit.</p></div></div><div class="ka"><span class="qn">14.3</span><div><p class="q">Three ways agents fail, one fix each?</p><p class="a">Compounding errors (verify between steps), loops (step limit), prompt injection (least privilege plus human approval).</p></div></div><div class="ka"><span class="qn">14.4</span><div><p class="q">When would you not use an agent?</p><p class="a">When one call or a fixed workflow is enough, or speed, cost and predictability matter, or mistakes are irreversible.</p></div></div></div><div class="kd" style="--c:#f0a24a"><h3><span>15</span>Swift, on-device LLMs and Metal</h3><div class="ka"><span class="qn">15.1</span><div><p class="q">What is an optional and how do you unwrap it safely?</p><p class="a">A value or nil. Use <code>if let</code>, <code>guard let</code> or <code>??</code>, not force-unwrap.</p></div></div><div class="ka"><span class="qn">15.2</span><div><p class="q">How do you watch the clipboard on macOS?</p><p class="a">Poll <code>changeCount</code> on a short timer, then read the new content when it changes.</p></div></div><div class="ka"><span class="qn">15.3</span><div><p class="q">Why on-device for a clipboard, and what did you give up?</p><p class="a">Privacy, offline use, no API cost. You give up the capability of larger cloud models and use local memory and battery.</p></div></div><div class="ka"><span class="qn">15.4</span><div><p class="q">What does a D3D12-to-Metal layer translate?</p><p class="a">Graphics API calls (command lists, pipeline state, bindings, sync) and shaders (HLSL to MSL).</p></div></div></div><div class="kd" style="--c:#55c995"><h3><span>16</span>AI coding agents, leadership and FDE</h3><div class="ka"><span class="qn">16.1</span><div><p class="q">How do you keep agent-written code correct?</p><p class="a">Clear context, small changes, read every diff, run and write tests, merge only what I can explain.</p></div></div><div class="ka"><span class="qn">16.2</span><div><p class="q">Which STAR part should be longest?</p><p class="a">Action: what you personally did.</p></div></div><div class="ka"><span class="qn">16.3</span><div><p class="q">What did the coordinators tell you that changed what you built?</p><p class="a">Prepare one real finding from your project.</p></div></div><div class="ka"><span class="qn">16.4</span><div><p class="q">How is an FDE different from a typical software engineer?</p><p class="a">Embedded with customers, builds and deploys in their environment and owns their specific problem.</p></div></div></div><div class="kd" style="--c:#55c995"><h3><span>17</span>Mock drill and defending bullets</h3><div class="ka"><span class="qn">17.1</span><div><p class="q">Explain your voice assistant in 60 seconds to a non-technical person.</p><p class="a">Problem it solves → what you can say → how it finds answers from live sources → one honest limit.</p></div></div><div class="ka"><span class="qn">17.2</span><div><p class="q">What is the weakest part of your own resume, and how will you handle it?</p><p class="a">Pick it now (a number, or the Apara split) and prepare an honest answer.</p></div></div><div class="ka"><span class="qn">17.3</span><div><p class="q">What would you build next on one project?</p><p class="a">Have one concrete improvement ready per project, with the reason.</p></div></div></div></div>
+</div><div class="foot"><span>Study notes · Answer key</span><span>22</span></div></section></body></html>
