@@ -6,7 +6,7 @@ const path = require('path');
   const out = process.argv[2] || path.join(dir, 'Study-Notes.pdf');
   const b = await chromium.launch();
   const p = await b.newPage();
-  await p.goto('file://' + path.join(dir, 'notes.html'), { waitUntil: 'networkidle' });
+  await p.goto('file://' + path.join(dir, process.argv[3] || 'notes.html'), { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   const report = await p.evaluate(() => [...document.querySelectorAll('.page')].map((pg, i) => {
     const inner = pg.querySelector('.inner');
