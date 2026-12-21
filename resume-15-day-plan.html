@@ -45,6 +45,9 @@ button,input{font:inherit;color:inherit}
 .kicker{font:500 12px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
 h1{font:800 clamp(30px,5.4vw,48px)/1.04 var(--font-display);margin:12px 0 12px;text-wrap:balance;letter-spacing:-.01em}
 .lede{max-width:62ch;color:var(--muted);margin:0;font-size:17px}
+.notesbar{margin:18px 0 0;padding:12px 16px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-left:4px solid var(--accent);border-radius:6px;max-width:62ch;font-size:16px}
+.notesbar a{color:var(--ink);font-weight:600}
+.bc a.nl{font-weight:600;color:var(--accent)}
 .summary{display:grid;grid-template-columns:1fr auto;gap:20px 32px;align-items:end;margin-top:26px}
 .pct{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .pct b{font:600 40px/1 var(--font-mono);font-variant-numeric:tabular-nums}
@@ -168,6 +171,7 @@ footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:12px var(--f
     <p class="kicker">17 days · about 6.5 focused hours a day</p>
     <h1>Defend every line on your resume</h1>
     <p class="lede">One plan for all three resume versions: Software Engineer, FDE and Solutions, and AI Engineer. You write every build yourself with AI turned off. Claude only reviews your finished code and quizzes you afterward. A day is finished when you can explain its topic out loud with no notes.</p>
+    <p class="notesbar"><a href="https://claude.ai/artifact/CxdodUpvn4vQiAvLwhgeEC">Open the study notes</a>. That is where you study. This page is only the schedule and checklist.</p>
     <div class="summary">
       <div>
         <div class="pct"><b id="pct">0%</b><span id="counts">0 of 0 blocks · 0 of 15 days</span></div>
@@ -387,6 +391,7 @@ const NUMS = [
   ["Team and reach figures", "5-person team, 3 hospitals, 12+ coordinators, 20+ staff trained, 7-member panel, 5 data sources, 3 data types. Names, dates and who did what."]
 ];
 
+const NOTES_URL = "https://claude.ai/artifact/CxdodUpvn4vQiAvLwhgeEC";
 const KEY = "resume-defense-plan-v1";
 const hot = window.claude && window.claude.hot;
 let S = {done:{}, nums:{}, role:"all", start:""};
@@ -400,7 +405,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
 function blocksFor(d){
   if(d.blocks) return d.blocks;
-  const learn = "<ul>"+d.learn.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul><p class=\"res\">Resources: "+d.res.map(esc).join(" · ")+"</p>";
+  const learn = "<p><a class=\"nl\" href=\""+NOTES_URL+"#day-"+d.n+"\">Read Day "+d.n+" in the study notes →</a></p><ul>"+d.learn.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";
   const say = "<ul>"+d.say.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>";
   return [
     {k:"learn", label:"Learn", time:"2 hrs", html:learn},

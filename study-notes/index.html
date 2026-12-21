@@ -1,0 +1,3001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study notes</title>
+<meta name="claude:search" content="Plain-language study notes for a software, AI and forward-deployed engineering interview: one page per topic covering Git and HTTP, JavaScript and TypeScript, React, Node, SQL, PostgreSQL, FastAPI, system design, machine learning, LSTM and BERT, RAG, MCP, agentic AI, Swift and graphics, behavioural stories and a data structures cheat sheet. Each page has worked examples, interview traps and self-check questions with answers. Also called a cheat sheet or interview prep handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+/* Layout idea: a fixed contents column on the left, one long readable note on the right, one day at a time. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface2:#eaeef4; --ink:#141b27; --muted:#5a6578; --line:#d5dbe5;
+  --accent:#c93d17; --accent-soft:#fbe9e3;
+  --code-bg:#eef1f6; --good:#1b7a50;
+  --font-display:"Archivo",system-ui,sans-serif;
+  --font-body:"Source Serif 4",Georgia,serif;
+  --font-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141c; --surface:#161f2e; --surface2:#1d2839; --ink:#e7ecf4; --muted:#9aa7bb; --line:#2a3548;
+    --accent:#ff8259; --accent-soft:#2b1d19; --code-bg:#0c1119; --good:#55c995;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --surface:#161f2e; --surface2:#1d2839; --ink:#e7ecf4; --muted:#9aa7bb; --line:#2a3548;
+  --accent:#ff8259; --accent-soft:#2b1d19; --code-bg:#0c1119; --good:#55c995;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--font-body);-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:22px 16px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font:800 22px/1.1 var(--font-display);margin:0 6px 4px}
+.prog{font:13px var(--font-mono);color:var(--muted);margin:0 6px 18px}
+.grp{font:600 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 6px 6px}
+.nav{list-style:none;margin:0;padding:0}
+.nav button{display:grid;grid-template-columns:28px 1fr 16px;gap:6px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 8px;cursor:pointer;font:500 15px/1.3 var(--font-ui)}
+.nav button:hover{background:var(--surface2)}
+.nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.nav .n{font:500 13px var(--font-mono);color:var(--muted)}
+.nav .ck{font:600 13px var(--font-mono);color:var(--good);visibility:hidden}
+.nav .read .ck{visibility:visible}
+
+.main{padding:36px 28px 80px;min-width:0}
+.top{max-width:70ch;margin:0 auto 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.menubtn{display:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font:500 14px var(--font-ui);cursor:pointer;min-height:40px}
+.crumb{font:12px var(--font-mono);color:var(--muted)}
+article{max-width:70ch;margin:0 auto}
+article h1{font:800 clamp(30px,5vw,42px)/1.08 var(--font-display);margin:10px 0 18px;text-wrap:balance;letter-spacing:-.01em}
+article h2{font:700 25px/1.2 var(--font-display);margin:44px 0 10px;padding-top:16px;border-top:1px solid var(--line);text-wrap:balance}
+article h3{font:700 19px/1.3 var(--font-display);margin:28px 0 6px}
+article p{margin:12px 0}
+article ul,article ol{padding-left:24px}
+article li{margin:6px 0}
+article a{color:var(--accent)}
+article strong{font-weight:600}
+article hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+article code{font:0.86em var(--font-mono);background:var(--code-bg);padding:2px 5px;border-radius:5px}
+article pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:16px 0;line-height:1.5}
+article pre code{background:none;padding:0;font-size:14px;display:block;white-space:pre}
+article blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:6px;font-family:var(--font-ui);font-size:16px;line-height:1.55}
+article blockquote p{margin:4px 0}
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+article table{border-collapse:collapse;width:100%;min-width:520px;font:15px/1.45 var(--font-ui)}
+article th,article td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+article th{background:var(--surface2);font:600 12px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+article tr:last-child td{border-bottom:0}
+article td code,article th code{font-size:.85em}
+article details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+article details summary{cursor:pointer;padding:12px 0;font:600 16px/1.4 var(--font-ui);list-style:none;display:flex;gap:10px;align-items:baseline}
+article details summary::-webkit-details-marker{display:none}
+article details summary::before{content:"+";font:600 16px var(--font-mono);color:var(--accent);flex:none;width:14px}
+article details[open] summary::before{content:"−"}
+article details[open]{padding-bottom:6px}
+article details > :not(summary){font-family:var(--font-ui);font-size:16px}
+article details pre{font-size:14px}
+
+.toc{font:14px/1.4 var(--font-ui);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 8px}
+.toc b{font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+.toc li{margin:3px 0;break-inside:avoid}
+.toc button{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);text-align:left;font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.toc button:hover{text-decoration-color:var(--accent)}
+
+.foot{max-width:70ch;margin:44px auto 0;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;cursor:pointer;font:500 15px var(--font-ui);min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.done{background:var(--good);color:#fff;border-color:var(--good)}
+.noscript{max-width:70ch;margin:40px auto;padding:0 20px;font-family:var(--font-ui)}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100%;z-index:20;transform:translateX(-102%);transition:transform .18s ease;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .side.open{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15}
+  .scrim.open{display:block}
+  .menubtn{display:inline-block}
+  .main{padding:20px 16px 60px}
+  .toc ol{columns:1}
+  body{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Notes contents">
+    <p class="brand">Study notes</p>
+    <p class="prog" id="prog"></p>
+    <div id="navhost"></div>
+  </nav>
+  <div class="main">
+    <div class="top">
+      <button class="menubtn" id="menubtn" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+      <span class="crumb" id="crumb"></span>
+    </div>
+    <article id="article"></article>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+<noscript><p class="noscript">These notes need JavaScript to display.</p></noscript>
+
+<script type="text/plain" id="note-day-1">
+> **Why this is on your resume:** "Git and CI/CD" and "shared codebase" appear in every version. Interviewers also use HTTP questions to check you understand the web you build on.
+
+## 1. Git in one mental model
+
+- A **commit** is a snapshot of your whole project plus a pointer to its parent.
+- A **branch** is just a movable label pointing at one commit. Creating a branch is nearly free.
+- **HEAD** is "where you are now" (usually the tip of your current branch).
+- Three places your changes live: **working folder** → `git add` → **staging area** → `git commit` → **repository history**.
+
+The commands you will use 95% of the time:
+
+```bash
+git status                     # what changed?
+git switch -c fix-login        # create and move to a new branch
+git add file.js                # stage a file (git add -p stages piece by piece)
+git commit -m "Fix login redirect"
+git push -u origin fix-login   # publish the branch, then open a pull request
+git pull                       # fetch + merge the latest from the remote
+git log --oneline --graph      # see history as a tree
+git stash / git stash pop      # put changes aside, bring them back
+git restore file.js            # throw away unstaged edits to a file
+git revert <commit>            # make a NEW commit that undoes an old one (safe on shared branches)
+```
+
+**The team workflow:** branch from `main` → commit small → push → pull request → review → merge → delete branch.
+
+### Merge vs rebase
+
+| | Merge | Rebase |
+|---|---|---|
+| What it does | Joins two histories with a **merge commit** | **Replays** your commits on top of the target branch |
+| History | Keeps the true order, can look tangled | Straight line, looks clean |
+| Risk | None, it never rewrites commits | Rewrites commit IDs, so never rebase a branch others already pulled |
+
+Simple rule: **rebase your own local branch to tidy it, merge when joining shared work.**
+
+### Merge conflicts
+
+A conflict happens when two branches changed the **same lines**. Git stops and writes markers into the file:
+
+```text
+<<<<<<< HEAD
+const timeout = 30;
+=======
+const timeout = 60;
+>>>>>>> fix-login
+```
+
+To resolve: edit the file to the version you want (delete the three marker lines), then `git add file` and `git commit` (or `git rebase --continue`). Conflicts are normal, not an error.
+
+## 2. HTTP: how a browser and a server talk
+
+A **request** has: method, URL, headers, optional body. A **response** has: status code, headers, body.
+
+| Method | Meaning | Safe? | Idempotent? |
+|---|---|---|---|
+| GET | read | yes | yes |
+| POST | create / do an action | no | **no** |
+| PUT | replace a whole resource | no | yes |
+| PATCH | change part of a resource | no | usually not guaranteed |
+| DELETE | remove | no | yes |
+
+*Idempotent* = doing it 5 times has the same effect as doing it once. This matters for retries.
+
+**Status codes by family:** 2xx success (200 OK, 201 Created, 204 No Content) · 3xx redirect · 4xx **your** mistake (400 bad request, 401 not logged in, 403 not allowed, 404 not found, 409 conflict, 429 too many requests) · 5xx **server's** mistake (500, 502, 503).
+
+**Headers that matter:** `Content-Type` (what the body is, e.g. `application/json`), `Authorization` (credentials), `Cookie` / `Set-Cookie`, `Cache-Control`.
+
+**Cookies:** the server sends `Set-Cookie: session=abc123`; the browser automatically sends it back on every later request to that site. That is how a server remembers you, since HTTP itself has no memory (it is *stateless*).
+
+**HTTPS** = HTTP wrapped in **TLS**. TLS gives you encryption (nobody can read it in transit) and the server proves its identity with a certificate.
+
+## 3. What happens when you type a URL (the classic question)
+
+1. Browser parses the URL (scheme, host, path).
+2. Checks its caches.
+3. **DNS** lookup turns `example.com` into an IP address.
+4. **TCP** connection opens to that IP (three-way handshake).
+5. **TLS** handshake sets up encryption (for https).
+6. Browser sends the **HTTP request**.
+7. Server (maybe behind a load balancer) runs code, maybe queries a database, returns a **response**.
+8. Browser parses HTML, discovers CSS/JS/images, requests those too.
+9. Builds the DOM and styles, lays out, paints. JavaScript runs and may fetch more data.
+
+Say these nine steps in order, out loud, in under a minute.
+
+## Interview traps
+
+- "Merge vs rebase" is asked as a way to see if you've worked on a team. Mention the *don't rebase shared branches* rule.
+- Don't say "GET is secure". GET is *safe* (no side effects). Secure means HTTPS.
+- 401 = "I don't know who you are". 403 = "I know who you are, and you can't."
+
+## Check yourself
+
+<details><summary>What is a branch, really?</summary>
+
+A lightweight pointer to a commit. Making one copies nothing.
+</details>
+
+<details><summary>You committed a bug on a shared `main`. What's the safest way to undo it?</summary>
+
+`git revert <commit>`, which adds a new commit that undoes it. Don't rewrite shared history with reset or rebase.
+</details>
+
+<details><summary>Why is PUT idempotent and POST not?</summary>
+
+PUT replaces a resource with a given state, so repeating it leaves the same result. POST usually creates something new each time, so repeating it creates duplicates.
+</details>
+
+<details><summary>Walk through what happens between typing a URL and seeing the page.</summary>
+
+DNS → TCP → TLS → HTTP request → server work → response → parse HTML → fetch CSS/JS/images → build DOM → layout → paint.
+</details>
+
+## Build today (hand-written, AI off)
+
+1. Make a repo with a `main` branch and one file.
+2. Create two branches that edit the **same line** differently. Merge both and resolve the conflict yourself.
+3. Open your browser's Network tab, load any site, and find: the request method, a status code, a `Set-Cookie` or `Content-Type` header.
+
+</script>
+<script type="text/plain" id="note-day-2">
+> **Why this is on your resume:** "Shipped TypeScript and React features for Mello FM." You need to understand the language itself, not only the framework.
+
+## 1. JavaScript core ideas
+
+**`const` and `let`** are block-scoped. Use `const` by default, `let` when you must reassign. Avoid `var`.
+
+**Functions are values.** You can pass them around, return them, store them.
+
+```js
+const add = (a, b) => a + b;          // arrow function
+const nums = [1, 2, 3, 4];
+nums.map(n => n * 2);                  // [2, 4, 6, 8]  transform each
+nums.filter(n => n % 2 === 0);         // [2, 4]        keep some
+nums.reduce((sum, n) => sum + n, 0);   // 10            fold to one value
+```
+
+**Destructuring, spread, optional chaining** (you will read these everywhere):
+
+```js
+const { name, age = 18 } = user;          // pull fields out, with a default
+const copy = { ...user, age: 30 };        // copy and override
+const city = user.address?.city ?? "n/a"; // ?. stops at null/undefined, ?? is the fallback
+```
+
+### Closures
+
+A **closure** is a function that remembers the variables from where it was created, even after that outer function finished.
+
+```js
+function makeCounter() {
+  let count = 0;                 // private to makeCounter
+  return () => ++count;
+}
+const next = makeCounter();
+next(); // 1
+next(); // 2   count is still alive, hidden inside the closure
+```
+
+Use cases: private state, callbacks, React hooks (they depend on closures).
+
+### `this`
+
+In a normal function, `this` depends on **how it is called**. An **arrow function** doesn't have its own `this`, it uses the surrounding one. That's why arrows are preferred for callbacks.
+
+## 2. Async JavaScript and the event loop
+
+JavaScript runs **one thing at a time** on a single thread. It stays responsive because slow work (network, timers) is handed to the environment, and the result comes back later as a callback.
+
+The loop: run the **call stack** until empty → run all **microtasks** (Promise callbacks) → take **one task** (timer, event) → repeat.
+
+```js
+console.log("1");
+setTimeout(() => console.log("2"), 0);           // task queue
+Promise.resolve().then(() => console.log("3"));  // microtask queue
+console.log("4");
+// prints: 1, 4, 3, 2
+```
+
+Microtasks (promises) always run before the next timer task. This exact example is a common interview question.
+
+### Promises and async/await
+
+`async/await` is just nicer syntax over promises.
+
+```js
+async function loadEvents() {
+  try {
+    const res = await fetch("/api/events");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);   // fetch does NOT reject on 404/500!
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+    return [];
+  }
+}
+
+// Run independent calls in parallel, not one after another:
+const [events, venues] = await Promise.all([getEvents(), getVenues()]);
+```
+
+Key facts: `await` pauses only **that function**, not the whole program. `Promise.all` fails fast if any promise rejects; `Promise.allSettled` waits for all.
+
+## 3. TypeScript
+
+TypeScript = JavaScript + **types checked before you run**. Types are **erased** at runtime, so they cannot validate data coming from the network.
+
+```ts
+interface Event {
+  id: number;
+  title: string;
+  startsAt: string;        // ISO date string
+  venue?: string;          // optional
+}
+
+function formatTitle(e: Event): string {
+  return e.title.toUpperCase();
+}
+```
+
+**`type` vs `interface`:** nearly interchangeable for objects. Use `interface` for object shapes, `type` for unions and aliases.
+
+**Union types and narrowing**
+
+```ts
+type Result = { ok: true; data: Event[] } | { ok: false; error: string };
+
+function show(r: Result) {
+  if (r.ok) {
+    console.log(r.data.length);   // TS knows `data` exists here
+  } else {
+    console.log(r.error);         // and `error` exists here
+  }
+}
+```
+
+This pattern is called a **discriminated union**. It makes impossible states impossible.
+
+**Generics** = types that take a parameter:
+
+```ts
+function first<T>(items: T[]): T | undefined {
+  return items[0];
+}
+first([1, 2, 3]);      // number | undefined
+first(["a", "b"]);     // string | undefined
+```
+
+**`unknown` vs `any`:** `any` turns off type checking (avoid it). `unknown` means "I don't know yet", and you must check the type before using it. Use `unknown` for things like parsed JSON.
+
+**Handy utility types:** `Partial<T>` (all fields optional), `Pick<T, "id" | "title">`, `Omit<T, "id">`, `Record<string, number>`.
+
+**`strict` mode** in `tsconfig.json` turns on the checks that make TypeScript worth using (null checks, no implicit any). Always on.
+
+## Interview traps
+
+- "TypeScript stops bugs from bad API data." **No.** Types vanish at runtime. Validate with a library like Zod, or check manually.
+- `as Event` (a type assertion) **silences** the compiler, it doesn't make the data correct.
+- `==` vs `===`: always use `===`.
+
+## Check yourself
+
+<details><summary>What does the event loop do, and what prints? <code>console.log(1); setTimeout(()=>console.log(2)); Promise.resolve().then(()=>console.log(3)); console.log(4)</code></summary>
+
+Prints 1, 4, 3, 2. Synchronous code first, then microtasks (promise callbacks), then the next timer task.
+</details>
+
+<details><summary>What is a closure?</summary>
+
+A function that keeps access to variables from the scope where it was created, even after that scope has returned.
+</details>
+
+<details><summary>Why can <code>fetch</code> succeed on a 404?</summary>
+
+`fetch` only rejects on network failure. HTTP error statuses still resolve, so you must check `res.ok`.
+</details>
+
+<details><summary><code>unknown</code> vs <code>any</code>?</summary>
+
+`any` disables checks. `unknown` forces you to narrow the type first, so it is safe.
+</details>
+
+<details><summary>Why does TypeScript help a team?</summary>
+
+Types document function inputs and outputs, catch mistakes at build time, and make refactors safer, especially in a shared codebase.
+</details>
+
+## Build today (hand-written, AI off)
+
+A single page that fetches `https://jsonplaceholder.typicode.com/posts`, shows a "Loading…" state, an error message if it fails, and a list on success. First in plain JavaScript, then convert to TypeScript with an `interface Post`. Add a `Promise.all` that also fetches `/users`.
+
+</script>
+<script type="text/plain" id="note-day-3">
+> **Why this is on your resume:** "Reusable UI components so listeners can browse events," "React frontend," and "the Capacitor app." You'll be asked how React works and why you chose Capacitor.
+
+## 1. React: the one idea
+
+**UI = a function of state.** You describe what the screen should look like for the current data. When the data changes, React re-runs your function and updates only what changed.
+
+```tsx
+type Event = { id: number; title: string; city: string };
+
+function EventCard({ event }: { event: Event }) {          // props come IN
+  return (
+    <li className="card">
+      <h3>{event.title}</h3>
+      <p>{event.city}</p>
+    </li>
+  );
+}
+
+function EventList({ events }: { events: Event[] }) {
+  const [query, setQuery] = useState("");                  // state lives HERE
+  const shown = events.filter(e =>
+    e.title.toLowerCase().includes(query.toLowerCase())
+  );
+  return (
+    <>
+      <input value={query} onChange={e => setQuery(e.target.value)} />
+      <ul>
+        {shown.map(e => <EventCard key={e.id} event={e} />)}
+      </ul>
+    </>
+  );
+}
+```
+
+### The vocabulary
+
+- **Component:** a function that returns UI.
+- **Props:** inputs from the parent. Read-only.
+- **State:** data owned by a component that can change. Changing it triggers a **re-render**.
+- **Re-render:** React calls your function again. It is **not** a full page reload.
+- **`key`:** a stable unique ID on list items so React can match old and new items. Use the database ID, not the array index.
+
+### What triggers a re-render?
+
+1. The component's own **state** changes.
+2. Its **parent** re-renders (children re-render by default).
+3. A **context** value it uses changes.
+
+### Hooks and their rules
+
+Hooks are functions starting with `use`. Two rules: call them **at the top level** (not in `if`/loops) and **only inside components or other hooks**.
+
+- `useState(initial)`: local state.
+- `useEffect(fn, deps)`: run **side effects** (fetching, subscriptions) after render. It reruns when anything in `deps` changes. `[]` = once on mount. Return a function to clean up.
+- `useMemo` / `useCallback`: cache a value or function between renders. Use only when you measured a problem.
+- `useContext`: read shared data (current user, theme) without passing props through every level.
+
+```tsx
+function useEvents() {                     // a CUSTOM hook: reusable logic
+  const [events, setEvents] = useState<Event[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;                 // avoid setting state after unmount
+    fetch("/api/events")
+      .then(r => r.json())
+      .then(data => { if (!cancelled) { setEvents(data); setLoading(false); } });
+    return () => { cancelled = true; };    // cleanup
+  }, []);
+
+  return { events, loading };
+}
+```
+
+### What makes a component "reusable"?
+
+- It gets everything through **props** (no hard-coded data or URLs inside).
+- It does **one job** (`EventCard` shows an event, it doesn't fetch events).
+- It supports **composition** (accepts `children`, or small props for variations).
+- It looks right on any screen width.
+
+**Lifting state up:** if two siblings need the same data, move the state to their common parent and pass it down.
+
+## 2. Responsive CSS in 60 seconds
+
+- **Mobile-first:** write styles for small screens, then add `@media (min-width: 768px) { ... }` for bigger ones.
+- **Flexbox** = one direction (a row or a column). **Grid** = two directions (rows and columns together).
+- Always set `<meta name="viewport" content="width=device-width, initial-scale=1">`.
+
+```css
+.cards { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+```
+
+## 3. Capacitor: a web app inside a native app
+
+**What it is:** Capacitor wraps your built web app (HTML/CSS/JS) in a native iOS or Android shell that shows it in a **WebView**. Native features (camera, push notifications, filesystem) are reached through **plugins** that bridge JavaScript to native code.
+
+The workflow:
+
+```bash
+npm run build          # build the web app into /dist
+npx cap sync           # copy it into the native projects + update plugins
+npx cap open ios       # open Xcode (or: cap open android)
+```
+
+**Why it fits Mello FM:** one React + TypeScript codebase serves the website and the mobile app, and both call the same Supabase backend.
+
+### Capacitor vs React Native
+
+| | Capacitor | React Native |
+|---|---|---|
+| What renders | Your web UI in a WebView | Real native UI components |
+| Reuse existing web app | Almost fully | Rewrite UI layer |
+| Native feel and performance | Good for content apps, weaker for heavy animation | Better |
+| Best when | You already have a web app and want it in the stores | You want a truly native-feeling app |
+
+## Interview traps
+
+- "Is the virtual DOM faster than the real DOM?" Not exactly. It lets React work out the *minimum* changes, which is what keeps updates predictable.
+- Don't put `useEffect` around everything. If you can compute something during render from props/state, just compute it.
+- Using array **index** as `key` breaks when the list reorders or filters.
+
+## Check yourself
+
+<details><summary>What triggers a re-render?</summary>
+
+State change in the component, a parent re-render, or a changed context value.
+</details>
+
+<details><summary>What's the difference between props and state?</summary>
+
+Props are passed in from the parent and read-only. State is owned by the component and changing it re-renders.
+</details>
+
+<details><summary>What does the dependency array in <code>useEffect</code> do?</summary>
+
+It lists the values the effect uses. React reruns the effect only when one of them changes. Empty array means run once after the first render.
+</details>
+
+<details><summary>Why Capacitor over React Native for your app?</summary>
+
+The website already existed in React/TypeScript, so Capacitor let one codebase ship to web and app, sharing components and the Supabase integration. React Native would have meant rebuilding the UI.
+</details>
+
+## Build today (hand-written, AI off)
+
+An events browser: fetch a list (use a hard-coded JSON array if you like), a search box, a city filter, a reusable `EventCard`, and a loading state, in a custom `useEvents` hook. Make it work at 360px and 1200px wide. If you have time, add Capacitor (`npm i @capacitor/core @capacitor/cli`, `npx cap init`, `npx cap add ios`) and run it in a simulator.
+
+</script>
+<script type="text/plain" id="note-day-4">
+> **Why this is on your resume:** "Node.js and Express REST APIs on PostgreSQL" for the blood bank system. Expect questions on how a request flows through your API and how you handled login.
+
+## 1. Node.js in plain words
+
+Node runs JavaScript **outside the browser** (on Google's V8 engine). It is **single-threaded but non-blocking**: while one request waits for the database, Node serves others. That makes it great for **I/O-heavy** work (APIs, chat) and poor for **CPU-heavy** work (video encoding, big math), because a long calculation blocks everyone.
+
+## 2. Express: routes and middleware
+
+Express is a thin layer that maps **(method, path)** to a function.
+
+```js
+import express from "express";
+const app = express();
+app.use(express.json());                       // middleware: parse JSON bodies into req.body
+
+const donations = [];                          // pretend database
+
+app.get("/donations", (req, res) => {
+  res.json(donations);
+});
+
+app.get("/donations/:id", (req, res) => {
+  const d = donations.find(x => x.id === Number(req.params.id));
+  if (!d) return res.status(404).json({ error: "Not found" });
+  res.json(d);
+});
+
+app.post("/donations", (req, res) => {
+  const { donorId, units } = req.body;
+  if (!donorId || !Number.isInteger(units) || units <= 0) {
+    return res.status(400).json({ error: "donorId and positive integer units required" });
+  }
+  const d = { id: donations.length + 1, donorId, units };
+  donations.push(d);
+  res.status(201).json(d);
+});
+
+app.listen(3000);
+```
+
+### Middleware: the core concept
+
+**Middleware** is a function `(req, res, next)` that runs **before** your route handler. Each one either ends the response or calls `next()` to pass control on. They run **in the order you register them**.
+
+Typical chain: logging → parse JSON → authenticate → validate → route handler → error handler.
+
+```js
+function requireAuth(req, res, next) {
+  const user = getUserFromToken(req.headers.authorization);
+  if (!user) return res.status(401).json({ error: "Login required" });
+  req.user = user;           // hand data to later handlers
+  next();
+}
+app.post("/donations", requireAuth, createDonation);
+```
+
+**Error-handling middleware** has **four** arguments and goes last:
+
+```js
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: "Something went wrong" });
+});
+```
+
+In Express 4, errors thrown inside `async` handlers must be passed with `next(err)`. Express 5 forwards rejected promises automatically.
+
+### Validation
+
+Never trust `req.body`. Check types, ranges and required fields on **every** write endpoint (a library like Zod does this well). This also protects the database.
+
+## 3. REST: designing the API
+
+REST is a style: **resources are nouns, HTTP methods are the verbs.**
+
+| Action | Request | Success status |
+|---|---|---|
+| List | `GET /donations` | 200 |
+| Read one | `GET /donations/42` | 200 (404 if missing) |
+| Create | `POST /donations` | **201** |
+| Replace | `PUT /donations/42` | 200 |
+| Partial update | `PATCH /donations/42` | 200 |
+| Delete | `DELETE /donations/42` | 204 |
+
+- **PUT vs PATCH:** PUT sends the whole object and replaces it. PATCH sends only the changed fields.
+- **Plural nouns, no verbs in URLs:** `/donations`, not `/getDonations`.
+- **Nested only when natural:** `GET /hospitals/3/inventory`.
+- **Filtering and sorting via query string:** `GET /donations?bloodType=O-&limit=20&offset=40`.
+- **Pagination:** *offset* (`limit`/`offset`) is simple but slow and unstable on big or changing tables. *Cursor* (`after=<last id>`) is faster and stable.
+- **Consistent error shape:** always `{ "error": "message" }` plus the right status code.
+- **Stateless:** each request carries everything needed (token, parameters). The server doesn't remember you between calls.
+
+## 4. Login: sessions vs JWT
+
+**Authentication** = who are you. **Authorization** = what are you allowed to do. Don't mix them up.
+
+**Passwords:** never store them. Store a **salted hash** from a slow algorithm (bcrypt or argon2). On login, hash the attempt and compare.
+
+| | Session cookie | JWT |
+|---|---|---|
+| What the client holds | A random session ID | A signed token containing the user's claims |
+| Where the state lives | **Server** (a store like Redis/DB) | **In the token**, server stays stateless |
+| Logging someone out / revoking | Easy: delete the session | Hard until the token expires |
+| Scaling | Needs a shared session store | Any server can verify it |
+| Good for | Normal web apps | APIs, mobile apps, service to service |
+
+Store tokens in an **httpOnly, Secure, SameSite cookie** when possible. A token in `localStorage` can be stolen by any injected script (XSS).
+
+### CORS in one paragraph
+
+Browsers block a page on `a.com` from calling an API on `b.com` unless the API sends headers (`Access-Control-Allow-Origin`) allowing it. It is a **browser** protection, not a server one. In Express you enable it with the `cors` middleware and list the origins you trust.
+
+## Interview traps
+
+- "REST is stateless" does **not** mean no database. It means no per-client memory on the server between requests.
+- Returning `200` with `{ "error": ... }` in the body is a common mistake. Use the right 4xx/5xx code.
+- Don't build SQL with string concatenation. Use parameterized queries (`$1`, `$2`) to prevent SQL injection.
+
+## Check yourself
+
+<details><summary>What is middleware, and why does order matter?</summary>
+
+A function that runs before the final handler and can modify the request, end the response, or call `next()`. Order matters because they run in the sequence registered: auth must come before the routes it protects, and the JSON parser before anything that reads `req.body`.
+</details>
+
+<details><summary>PUT vs PATCH?</summary>
+
+PUT replaces the whole resource. PATCH changes only the fields you send.
+</details>
+
+<details><summary>Sessions vs JWT, and when would you use each?</summary>
+
+Sessions keep state on the server and are easy to revoke, good for standard web apps. JWTs carry signed claims so servers stay stateless, good for APIs and mobile, but harder to revoke before expiry.
+</details>
+
+<details><summary>How do you stop SQL injection?</summary>
+
+Parameterized queries (never concatenate user input into SQL), plus validation.
+</details>
+
+## Build today (hand-written, AI off)
+
+A CRUD API for `donations` (in an in-memory array first, then Postgres on Day 6): validation, correct status codes, a `requireAuth` middleware that checks a hard-coded token, pagination with `limit` and `offset`, and a final error handler. Test it with `curl` or a REST client, including bad inputs.
+
+</script>
+<script type="text/plain" id="note-day-5">
+> **Why this is on your resume:** PostgreSQL appears in two jobs, and "10,000+ donation records" means you queried data. SQL is the most-tested practical skill after coding itself.
+
+Use this sample schema for every example today:
+
+```sql
+CREATE TABLE hospitals (id SERIAL PRIMARY KEY, name TEXT NOT NULL, city TEXT);
+CREATE TABLE donors    (id SERIAL PRIMARY KEY, name TEXT NOT NULL, blood_type TEXT NOT NULL);
+CREATE TABLE donations (
+  id          SERIAL PRIMARY KEY,
+  donor_id    INT  NOT NULL REFERENCES donors(id),
+  hospital_id INT  NOT NULL REFERENCES hospitals(id),
+  units       INT  NOT NULL CHECK (units > 0),
+  donated_on  DATE NOT NULL
+);
+```
+
+## 1. The shape of a query
+
+```sql
+SELECT   blood_type, COUNT(*) AS donors      -- 5. choose columns
+FROM     donors                              -- 1. pick the table
+WHERE    blood_type <> 'AB-'                 -- 2. filter ROWS
+GROUP BY blood_type                          -- 3. make groups
+HAVING   COUNT(*) > 10                       -- 4. filter GROUPS
+ORDER BY donors DESC                         -- 6. sort
+LIMIT    5;                                  -- 7. cut
+```
+
+**Logical order is FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT**, not the order you write it. That's why you can't use a `SELECT` alias inside `WHERE`.
+
+**WHERE vs HAVING:** `WHERE` filters rows *before* grouping. `HAVING` filters groups *after* aggregation, so it can use `COUNT`, `SUM`, etc.
+
+## 2. NULL: the thing everyone gets wrong
+
+`NULL` means "unknown", not zero or empty.
+
+- `x = NULL` is **never true**. Use `x IS NULL` / `x IS NOT NULL`.
+- `NULL + 5` is `NULL`. Comparisons with NULL give "unknown", which `WHERE` treats as false.
+- `COUNT(*)` counts rows. `COUNT(col)` counts rows where `col` is **not null**.
+- `SUM`, `AVG`, `MAX` **ignore** NULLs. `COALESCE(x, 0)` gives a fallback.
+
+## 3. Aggregates
+
+```sql
+SELECT hospital_id,
+       COUNT(*)            AS donation_count,
+       SUM(units)          AS total_units,
+       ROUND(AVG(units),2) AS avg_units
+FROM donations
+WHERE donated_on >= CURRENT_DATE - INTERVAL '30 days'
+GROUP BY hospital_id;
+```
+
+Rule: every column in `SELECT` must either be in `GROUP BY` or inside an aggregate function.
+
+## 4. Joins
+
+A join combines rows from two tables where a condition matches.
+
+```sql
+-- INNER JOIN: only rows that match on both sides
+SELECT d.name, h.name AS hospital, dn.units
+FROM donations dn
+JOIN donors d    ON d.id = dn.donor_id
+JOIN hospitals h ON h.id = dn.hospital_id;
+
+-- LEFT JOIN: ALL donors, with donation data when it exists (NULL otherwise)
+SELECT d.name, dn.donated_on
+FROM donors d
+LEFT JOIN donations dn ON dn.donor_id = d.id;
+```
+
+**Pattern: "find the ones with NO matching row" (anti-join)**
+
+```sql
+SELECT d.name
+FROM donors d
+LEFT JOIN donations dn ON dn.donor_id = d.id
+WHERE dn.id IS NULL;          -- donors who never donated
+```
+
+**Row counts:** an INNER JOIN can never return rows without a match. A LEFT JOIN returns **at least** one row per left row. A one-to-many join **multiplies** rows (one donor with 5 donations → 5 rows), which is the cause of most double-counting bugs.
+
+## 5. Subqueries and CTEs
+
+A **CTE** (`WITH`) names a step so a long query reads top to bottom.
+
+```sql
+WITH recent AS (
+  SELECT donor_id, SUM(units) AS units_30d
+  FROM donations
+  WHERE donated_on >= CURRENT_DATE - 30
+  GROUP BY donor_id
+)
+SELECT d.name, r.units_30d
+FROM recent r JOIN donors d ON d.id = r.donor_id
+WHERE r.units_30d >= 2
+ORDER BY r.units_30d DESC;
+```
+
+## 6. Window functions
+
+A window function calculates across a set of related rows **without collapsing them** (unlike `GROUP BY`, which gives one row per group).
+
+```sql
+-- Top donor per hospital
+SELECT *
+FROM (
+  SELECT hospital_id, donor_id, SUM(units) AS total,
+         ROW_NUMBER() OVER (PARTITION BY hospital_id ORDER BY SUM(units) DESC) AS rn
+  FROM donations
+  GROUP BY hospital_id, donor_id
+) t
+WHERE rn = 1;
+
+-- Daily totals with a 7-day rolling average
+SELECT donated_on,
+       SUM(units) AS daily_units,
+       AVG(SUM(units)) OVER (ORDER BY donated_on ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS avg_7d
+FROM donations
+GROUP BY donated_on
+ORDER BY donated_on;
+
+-- Compare with previous day
+SELECT donated_on, units,
+       units - LAG(units) OVER (ORDER BY donated_on) AS change
+FROM donations;
+```
+
+Parts: `PARTITION BY` = restart per group · `ORDER BY` = order inside the window · `ROWS BETWEEN` = which neighbouring rows to include. `ROW_NUMBER` is unique, `RANK` leaves gaps after ties, `DENSE_RANK` doesn't.
+
+## 7. Changing data
+
+```sql
+INSERT INTO donors (name, blood_type) VALUES ('Asha', 'O+');
+UPDATE donors SET blood_type = 'A+' WHERE id = 7;     -- ALWAYS include WHERE
+DELETE FROM donations WHERE id = 99;                  -- and here
+```
+
+**Constraints** are rules the database enforces: `PRIMARY KEY`, `FOREIGN KEY` (the referenced row must exist), `NOT NULL`, `UNIQUE`, `CHECK`.
+
+## Interview traps
+
+- `LEFT JOIN ... WHERE right_table.col = 'x'` quietly turns it into an INNER JOIN, because rows with NULL fail the filter. Put the condition in the `ON` clause instead.
+- Joining a "one" table to a "many" table and then `SUM`-ing the "one" side's number double-counts it.
+- Integer division: `3/2` is `1` in Postgres. Cast: `3::numeric / 2`.
+- `UPDATE`/`DELETE` without `WHERE` changes every row.
+
+## Check yourself
+
+<details><summary>WHERE vs HAVING?</summary>
+
+WHERE filters individual rows before grouping; HAVING filters groups after aggregation.
+</details>
+
+<details><summary>INNER JOIN vs LEFT JOIN: which rows are kept?</summary>
+
+INNER keeps only matches on both sides. LEFT keeps every row from the left table and fills the right side with NULL when there is no match.
+</details>
+
+<details><summary>What does <code>COUNT(*)</code> vs <code>COUNT(col)</code> do with NULLs?</summary>
+
+`COUNT(*)` counts all rows. `COUNT(col)` skips rows where `col` is NULL.
+</details>
+
+<details><summary>How is a window function different from GROUP BY?</summary>
+
+GROUP BY collapses rows into one per group. A window function computes over related rows but keeps every row.
+</details>
+
+<details><summary>Write the query: donors who haven't donated in the last 90 days.</summary>
+
+```sql
+SELECT d.name
+FROM donors d
+LEFT JOIN donations dn
+  ON dn.donor_id = d.id AND dn.donated_on >= CURRENT_DATE - 90
+WHERE dn.id IS NULL;
+```
+</details>
+
+## Build today (hand-written, AI off)
+
+Install Postgres locally, create the three tables above, and insert at least 30 sample donations by hand or with a small script **you write**. Then write these yourself: daily totals · donors with no donation in 90 days · stock per hospital by blood type · the 7-day rolling average · top donor per hospital with `ROW_NUMBER`. After each one, check the result on 5 rows by hand. Keep practising on pgexercises.com.
+
+</script>
+<script type="text/plain" id="note-day-6">
+> **Why this is on your resume:** "PostgreSQL hosted on AWS" at PrimaThink and the "Supabase PostgreSQL ... one staff post shows on web and Capacitor app" feature at Community Dreams. Know how a schema is designed and how Supabase security works.
+
+## 1. Designing a schema
+
+**Primary key:** uniquely identifies a row (`id`). **Foreign key:** a column that points to another table's primary key, so the database refuses orphan rows.
+
+**Normalization in plain words:** store each fact **once**.
+
+- Bad: a `donations` table that repeats the donor's name and phone on every row. Change a phone number and you must update 50 rows.
+- Good: `donors` holds the name/phone once, `donations` stores only `donor_id`.
+
+Rules of thumb (1NF → 3NF): one value per cell, no repeating groups, and every non-key column depends on **the key, the whole key, and nothing but the key**. Normalize first for correctness. **Denormalize** (duplicate on purpose) only when you have measured a read-speed problem.
+
+Relationships: one-to-many (one hospital, many donations → foreign key on the "many" side) · many-to-many (needs a **join table**).
+
+Useful choices: `TIMESTAMPTZ` for times, `NUMERIC` for money, `CHECK` constraints for rules, `NOT NULL` by default, `UNIQUE` where duplicates are wrong.
+
+## 2. Indexes
+
+An **index** is a sorted side-structure (a B-tree by default) that lets the database find rows without scanning the whole table, like a book's index.
+
+```sql
+CREATE INDEX idx_donations_hospital_date ON donations (hospital_id, donated_on);
+```
+
+- **Speeds up:** `WHERE`, `JOIN`, `ORDER BY` on the indexed columns.
+- **Costs:** extra disk space, and **every INSERT/UPDATE/DELETE must also update the index**, so writes get slower.
+- **Composite index order matters:** `(hospital_id, donated_on)` helps queries filtering on `hospital_id`, or `hospital_id` + `donated_on`. It does **not** help a query filtering only on `donated_on`.
+- Primary keys and `UNIQUE` columns are indexed automatically. Foreign keys are **not**, so index them if you join or filter on them.
+- An index isn't used if the table is tiny, the query returns most rows, or you wrap the column in a function (`WHERE LOWER(name) = ...` needs an expression index).
+
+### Reading EXPLAIN
+
+```sql
+EXPLAIN ANALYZE
+SELECT * FROM donations WHERE hospital_id = 3 AND donated_on > '2026-11-01';
+```
+
+Look for: **Seq Scan** (reads the whole table) vs **Index Scan / Index Only Scan** (uses an index); the estimated vs actual row counts; and the total time. A Seq Scan on a big table with a selective filter usually means a missing index.
+
+## 3. Transactions and ACID
+
+A **transaction** groups statements so they succeed or fail **together**.
+
+```sql
+BEGIN;
+UPDATE inventory SET units = units - 2 WHERE hospital_id = 3 AND blood_type = 'O-';
+INSERT INTO transfers (hospital_id, blood_type, units) VALUES (3, 'O-', 2);
+COMMIT;        -- or ROLLBACK; if anything went wrong
+```
+
+**ACID:**
+- **A**tomic: all or nothing.
+- **C**onsistent: constraints always hold after the transaction.
+- **I**solated: concurrent transactions don't see each other's half-finished work.
+- **D**urable: once committed, it survives a crash.
+
+Why it matters for a blood bank: two nurses reserving the last unit at the same time must not both succeed (use a row lock `SELECT ... FOR UPDATE` or an atomic `UPDATE ... WHERE units >= 2`).
+
+**Migrations:** versioned scripts (`001_create_tables.sql`, `002_add_index.sql`) so every environment's schema changes the same way. Never edit the production schema by hand.
+
+## 4. Supabase
+
+**Supabase = hosted PostgreSQL + extras:**
+
+- **Auto-generated REST API** (via PostgREST) for every table.
+- **Auth** (email, OAuth) that issues JWTs.
+- **Realtime:** subscribe to table changes.
+- **Storage** for files, **Edge Functions** for server code.
+
+Your client library (`@supabase/supabase-js`) works the same in the website and the Capacitor app:
+
+```ts
+import { createClient } from "@supabase/supabase-js";
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// read (the website and the app run the SAME code)
+const { data, error } = await supabase
+  .from("events")
+  .select("id, title, starts_at")
+  .order("starts_at");
+
+// staff publish
+await supabase.from("events").insert({ title: "Reggae Night", starts_at: "2026-12-31T20:00:00Z" });
+```
+
+### Row Level Security (RLS)
+
+Because the browser talks to the database through the API, **the database itself must enforce who can do what**. RLS puts a policy on each table:
+
+```sql
+ALTER TABLE events ENABLE ROW LEVEL SECURITY;
+
+-- anyone can read published events
+CREATE POLICY "public read" ON events
+  FOR SELECT USING (published = true);
+
+-- only logged-in staff can create
+CREATE POLICY "staff insert" ON events
+  FOR INSERT TO authenticated
+  WITH CHECK ( EXISTS (SELECT 1 FROM staff WHERE staff.user_id = auth.uid()) );
+```
+
+Key facts:
+- With RLS **on and no policy**, nobody can read or write (through the API).
+- `auth.uid()` returns the logged-in user's ID from the token.
+- The **anon key** is safe to ship in the client **only because RLS protects the data**. The **service role key bypasses RLS**, so it must **never** go in browser or app code.
+
+### The Mello FM story, in one breath
+
+One `events` table. Staff add a post through an admin screen (insert allowed by an RLS policy). Both the React website and the Capacitor app read the same table with the same query, so one post appears on both. Optional: Realtime pushes new posts without a refresh.
+
+## Interview traps
+
+- "Add an index to everything" is wrong: indexes slow writes and use space.
+- A foreign key does **not** create an index on the child column.
+- Putting the service role key in front-end code is a serious security bug.
+- Don't claim Supabase "is" a different database. It is PostgreSQL.
+
+## Check yourself
+
+<details><summary>What does an index cost?</summary>
+
+Disk space and slower writes (each insert/update/delete also maintains the index). It speeds reads on the indexed columns.
+</details>
+
+<details><summary>What does <code>Seq Scan</code> in EXPLAIN tell you?</summary>
+
+The database read the whole table. On a large table with a selective filter that often means a missing index.
+</details>
+
+<details><summary>What is a transaction, and name two things ACID guarantees?</summary>
+
+A group of statements that commit or roll back together. Atomicity (all or nothing) and durability (committed data survives crashes), or consistency/isolation.
+</details>
+
+<details><summary>How can one table serve both a website and a mobile app?</summary>
+
+Both clients call the same Supabase API with the same query. The data lives in one place, and RLS rules apply identically to both.
+</details>
+
+<details><summary>What does Row Level Security protect, and what is the danger of the service role key?</summary>
+
+RLS enforces per-row access rules inside the database even though clients talk to it directly. The service role key bypasses RLS, so exposing it gives anyone full access.
+</details>
+
+## Build today (hand-written, AI off)
+
+Write the blood-bank schema (donors, hospitals, donations, inventory) in a migration file with sensible constraints. Load ~50k generated rows (write the script yourself), run a hospital+date query with `EXPLAIN ANALYZE`, add the composite index, and run it again to see the plan change. Then in a free Supabase project, create an `events` table with the two RLS policies above and read it from a small React page.
+
+</script>
+<script type="text/plain" id="note-day-7">
+> **Why this is on your resume:** "Python and FastAPI" (voice assistant), "Git and CI/CD that cut bug fix time from two days to four hours," and "PostgreSQL hosted on AWS."
+
+## 1. FastAPI
+
+FastAPI is a Python web framework built on **type hints**. You declare the shape of inputs and outputs, and it gives you validation, JSON conversion, and interactive docs for free.
+
+```python
+from fastapi import FastAPI, HTTPException, Depends, BackgroundTasks
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+
+class DonationIn(BaseModel):                       # request body shape
+    donor_id: int
+    units: int = Field(gt=0, le=4)                 # validated automatically
+
+class DonationOut(DonationIn):
+    id: int
+
+DB: dict[int, DonationOut] = {}
+
+@app.post("/donations", response_model=DonationOut, status_code=201)
+async def create_donation(body: DonationIn):
+    d = DonationOut(id=len(DB) + 1, **body.model_dump())
+    DB[d.id] = d
+    return d
+
+@app.get("/donations/{donation_id}", response_model=DonationOut)
+async def get_donation(donation_id: int):          # path param, converted to int
+    if donation_id not in DB:
+        raise HTTPException(status_code=404, detail="Not found")
+    return DB[donation_id]
+
+@app.get("/donations")
+async def list_donations(limit: int = 20, offset: int = 0):   # query params with defaults
+    return list(DB.values())[offset: offset + limit]
+```
+
+Run it: `uvicorn main:app --reload`. Open `/docs` for automatic, clickable API documentation.
+
+Key ideas:
+- **Pydantic models** validate input. Bad input returns **422** with a clear error, with no code from you.
+- **`async def`** handlers can `await` I/O (database, HTTP calls) without blocking other requests. Plain `def` handlers run in a thread pool. Don't call blocking code (like `requests.get` or a slow computation) inside `async def`, since it blocks the whole event loop.
+- **Dependency injection:** `Depends(...)` lets you share logic (DB connection, current user) across routes.
+
+```python
+async def get_current_user(token: str = Header(...)):
+    user = verify(token)
+    if not user:
+        raise HTTPException(401, "Login required")
+    return user
+
+@app.get("/me")
+async def me(user = Depends(get_current_user)):
+    return user
+```
+
+- **Background tasks:** `BackgroundTasks` runs a small job after the response is sent (send an email). For heavy or must-not-lose work, use a real job queue (Day 8).
+
+**FastAPI vs Flask:** FastAPI is async-first, validates with types, and generates docs. Flask is simpler and older, with validation left to you.
+
+## 2. CI/CD
+
+- **Continuous Integration (CI):** every push/PR automatically builds the code and runs the tests. Goal: find breakage within minutes, while the change is small and fresh.
+- **Continuous Delivery:** every passing change is ready to release at the push of a button.
+- **Continuous Deployment:** every passing change goes to production **automatically**.
+
+A GitHub Actions workflow (`.github/workflows/ci.yml`):
+
+```yaml
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    needs: test                       # only runs if tests pass
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./deploy.sh
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}   # never hard-code secrets
+```
+
+### Why CI/CD cuts bug-fix time (how to explain "two days → four hours")
+
+Don't just say "automation". Give the mechanism:
+1. Tests run automatically, so a fix is verified in minutes instead of by hand.
+2. Deploys are scripted, so shipping a fix is one merge, not a manual checklist.
+3. Small changes are easier to review and to roll back.
+
+**Be ready to say:** what exactly was measured (report → fix live?), what the manual process had been, and what you personally set up. Only claim what you did.
+
+## 3. AWS, the minimum
+
+| Service | One-line meaning |
+|---|---|
+| **IAM** | Who can do what. Users, **roles**, and policies. Rule: **least privilege**. |
+| **EC2** | A virtual server you manage. |
+| **S3** | Object storage (files, static websites, backups). |
+| **RDS** | Managed database (Postgres). AWS handles patches and backups. |
+| **Lambda** | Run a function on demand, pay per run, no server to manage. |
+| **VPC / security groups** | Your private network and its firewall rules. |
+| **CloudWatch** | Logs and metrics. |
+
+A typical setup for the blood bank app: React build in **S3** (served via CloudFront CDN) → Express API on **EC2** → Postgres on **RDS** in a **private subnet** that only the API can reach.
+
+- **EC2 vs Lambda:** EC2 is always-on and fully controllable (long-running servers). Lambda is event-driven and scales to zero (short, bursty jobs), with a time limit and cold starts.
+- **Least privilege:** give each service only the permissions it needs, so a leaked credential can do little damage. Never use the root account for daily work. Never commit keys.
+
+## Interview traps
+
+- Calling blocking code inside `async def`: it freezes every other request.
+- "CI/CD" isn't a tool. It's a practice; GitHub Actions, GitLab CI and Jenkins implement it.
+- Don't say you "know AWS" without naming the services you used and what for.
+
+## Check yourself
+
+<details><summary>What does Pydantic do in FastAPI?</summary>
+
+Validates and parses request data against typed models, returning a 422 with details if it doesn't match, and serializes responses.
+</details>
+
+<details><summary>Why can a blocking call inside <code>async def</code> hurt?</summary>
+
+The event loop runs one thing at a time. A blocking call stops it, so no other request is served until it finishes.
+</details>
+
+<details><summary>CI vs CD?</summary>
+
+CI automatically builds and tests every change. CD automatically delivers (or deploys) passing changes.
+</details>
+
+<details><summary>EC2 vs Lambda?</summary>
+
+EC2 is a server you manage that runs continuously. Lambda runs short functions on demand and scales automatically, with time limits.
+</details>
+
+<details><summary>What is least privilege?</summary>
+
+Granting only the minimum permissions needed, so a compromised credential has a small blast radius.
+</details>
+
+## Build today (hand-written, AI off)
+
+1. Build the FastAPI donations API above, adding one `Depends` auth check. Exercise it in `/docs`.
+2. Put it in a repo with a tiny test (`pytest` + `TestClient`) and a GitHub Actions workflow that runs the test on every pull request. Break the test on purpose and watch the PR fail.
+
+</script>
+<script type="text/plain" id="note-day-8">
+> **Why this is on your resume:** "System Design" coursework, and "cut reply wait from 20 to 7 seconds with a job queue." The second one will be probed hard, so understand exactly *why* it got faster.
+
+## 1. How to answer any system design question
+
+Follow the same six steps every time:
+
+1. **Clarify requirements:** what must it do? How many users? Read-heavy or write-heavy? What matters most (speed, accuracy, uptime)?
+2. **Estimate scale:** requests per second, data size.
+3. **Define the API and data model.**
+4. **Draw the simple version first:** client → server → database.
+5. **Find the bottleneck** and add one building block to fix it.
+6. **Discuss trade-offs** and failure cases.
+
+Quick numbers: 1 million requests/day ≈ 12 requests/second. A single decent server handles hundreds to thousands of simple requests/second. Most startups never need more than a well-tuned single database.
+
+## 2. The building blocks
+
+- **Load balancer:** spreads requests across several identical servers. Makes servers replaceable and gives redundancy. Servers should be **stateless** (no user data in server memory) so any one can handle any request.
+- **Cache (Redis):** keep hot data in memory. *Cache-aside*: check cache → on a miss read the database → store in cache with a **TTL**. Hard part: **invalidation** (stale data).
+- **Database replicas:** copy the database; send **reads** to replicas, **writes** to the primary. Replicas lag slightly (eventual consistency).
+- **Sharding:** split data across databases by a key (e.g. hospital ID). Scales writes, but adds complexity (cross-shard queries). Do it last.
+- **CDN:** serves static files from servers near the user.
+- **Message queue:** decouples "accept the work" from "do the work" (next section).
+- **Indexes:** the cheapest scaling tool there is (Day 6).
+
+**Consistency vs availability:** when the network splits, a system must choose to stay available (maybe return stale data) or stay consistent (refuse some requests). Banks lean consistent. Social feeds lean available.
+
+## 3. Applied: the blood bank at 3 hospitals, then at 300
+
+**At 3 hospitals:** one API server + one Postgres + backups is enough. Don't over-engineer. Key concerns: correctness of stock counts (transactions), security of patient data, and uptime.
+
+**At 300 hospitals:**
+- Run several stateless API servers behind a **load balancer**.
+- **Read replicas** for dashboards and reports; **Redis cache** for stock summaries.
+- A **queue + workers** for slow jobs like the 7-day shortage forecast, run on a schedule and stored in a table the dashboard reads.
+- Keep one Postgres primary for writes; plan **sharding by region/hospital** only if write volume demands it.
+- **Multi-tenancy:** every row tied to a hospital, enforced in queries or Row Level Security.
+- **Monitoring and alerts**, and **backups with restore tests**.
+
+## 4. Job queues
+
+**The problem:** some work is slow (calling an LLM, generating a report, training a model). If the web request waits for it, users stare at a spinner and servers are tied up.
+
+**The pattern:**
+
+```text
+Client ──POST /ask──▶ API ──enqueue job──▶ [ Queue ] ──▶ Worker(s)
+   ▲                  │ returns job_id                      │ does slow work
+   └──── poll / stream / websocket for the result ◀── result store
+```
+
+Parts: **producer** (API), **broker** (Redis, RabbitMQ, SQS), **workers**, **result store**.
+
+Reliability essentials:
+- **Retries with exponential backoff** for temporary failures.
+- **Idempotency:** running the same job twice must be safe (use a job ID and check "already done?").
+- **Dead-letter queue:** jobs that keep failing go aside for inspection.
+- **Visibility timeout / acknowledgements:** a job isn't removed until the worker confirms success.
+
+## 5. The honest explanation of "20 s → 7 s"
+
+A queue by itself **does not** make work faster. It moves work off the request and lets you run it on workers, in parallel. The speedup comes from **what you did with that freedom**. Work out which of these applies to your project:
+
+| Cause | Example |
+|---|---|
+| **Parallel calls** to independent data sources | 5 sources × ~3 s one after another = 15 s. In parallel ≈ the slowest one ≈ 3 s |
+| **Not blocking** the request | Return quickly, finish in the background |
+| **Streaming** the answer | First words appear in 2 s even if the full answer takes 7 s |
+| **Caching** repeated lookups | Skip repeated slow calls |
+| **Smaller/faster model** for routing | Cheaper first step |
+
+The parallel version in Python:
+
+```python
+import asyncio, httpx
+
+async def fetch(client, url):
+    r = await client.get(url, timeout=5)
+    return r.json()
+
+async def gather_sources(urls):
+    async with httpx.AsyncClient() as client:
+        results = await asyncio.gather(*(fetch(client, u) for u in urls),
+                                       return_exceptions=True)   # one failure doesn't kill the rest
+    return [r for r in results if not isinstance(r, Exception)]
+```
+
+Timing sequentially = **sum** of the calls. Timing in parallel = **max** of the calls.
+
+**How to measure:** run the same 20+ questions before and after; record **p50** (median) and **p95** (slowest 5%), not just one try. State the machine and network. If you can't, say "roughly" and give your best-known explanation.
+
+## Interview traps
+
+- "We added a queue so it got faster." Interviewers will ask: *why does a queue reduce latency?* Have the real answer above.
+- Adding sharding or Kubernetes to a problem that an index would fix.
+- Forgetting failure handling: what if the worker dies halfway?
+
+## Check yourself
+
+<details><summary>Why make servers stateless?</summary>
+
+So any server can handle any request. Then you can add, remove or replace servers freely behind a load balancer.
+</details>
+
+<details><summary>What is cache-aside?</summary>
+
+Look in the cache first; on a miss, read from the database and write the result into the cache (with a TTL) for next time.
+</details>
+
+<details><summary>Name two things that make a job queue reliable.</summary>
+
+Retries with backoff, idempotent jobs, acknowledgements, and a dead-letter queue.
+</details>
+
+<details><summary>How can five 3-second API calls take about 3 seconds total?</summary>
+
+Run them concurrently. Total time becomes the slowest call instead of the sum.
+</details>
+
+<details><summary>What is p95 latency and why use it?</summary>
+
+The time under which 95% of requests finish. It shows the slow tail that averages hide.
+</details>
+
+## Build today (hand-written, AI off)
+
+1. On paper: draw the blood bank system for 3 hospitals, then for 300. For each box you add, write the problem it fixes.
+2. Code: write a FastAPI endpoint that calls 5 fake slow APIs (use `await asyncio.sleep(3)`). Time it sequentially, then with `asyncio.gather`. Print both times. Then add a simple background worker version with a Redis list or Python `queue` to feel the pattern.
+
+</script>
+<script type="text/plain" id="note-day-9">
+> **Why this is on your resume:** "Trained Python machine learning models on 10,000+ donation records to predict blood shortages seven days out." Know how a forecasting model is built and how you'd *prove* it works.
+
+## 1. Machine learning basics
+
+**Supervised learning:** you have inputs (**features**, `X`) and a known answer (**label**, `y`). The model learns the mapping, then predicts `y` for new `X`.
+
+- **Regression:** predict a number (units needed next week).
+- **Classification:** predict a category (shortage: yes/no).
+
+**Always split your data:**
+
+| Set | Purpose |
+|---|---|
+| **Train** | model learns from this |
+| **Validation** | tune choices (model type, settings) |
+| **Test** | touched **once** at the end for an honest score |
+
+### Overfitting and underfitting
+
+- **Overfitting:** the model memorizes the training data, including its noise. Great training score, poor score on new data.
+- **Underfitting:** too simple to capture the pattern. Poor on both.
+- Fixes for overfitting: more data, simpler model, **regularization**, fewer noisy features, early stopping, **cross-validation** to check stability.
+
+You detect overfitting by the **gap** between train and validation scores.
+
+### Data leakage (the silent killer)
+
+Leakage = the model sees information at training time that it won't have when predicting for real, so scores look amazing and fail in production. Examples: using next week's value as a feature; scaling data using statistics from the whole dataset including the test set; random-shuffling a time series.
+
+### Metrics
+
+**Classification** (using the confusion matrix: TP, FP, TN, FN):
+- **Precision** = TP / (TP + FP): of the alerts raised, how many were real?
+- **Recall** = TP / (TP + FN): of the real shortages, how many did we catch?
+- **F1** = balance of the two.
+- **Accuracy is misleading when classes are imbalanced.** If shortages happen 2% of the time, "never predict a shortage" is 98% accurate and useless. For a blood bank, **recall matters most** (missing a shortage is costly), balanced against alert fatigue.
+
+**Regression:** **MAE** (average absolute error, easy to explain: "off by 3 units on average"), **RMSE** (punishes big misses more).
+
+**Always compare with a baseline.** If a model can't beat "predict the same as last week," it's not worth shipping.
+
+### Models worth knowing
+
+- **Linear / logistic regression:** simple, interpretable, fast baseline.
+- **Random forest:** many decision trees voting. Robust, little tuning.
+- **Gradient boosting** (XGBoost, LightGBM): trees built one after another, each fixing the previous errors. Usually **the best choice for tabular data** like donation records.
+- Neural networks are rarely needed for small tabular datasets.
+
+## 2. Time-series forecasting
+
+Time-series data has **order**. Today depends on yesterday. That changes how you build and test.
+
+**Patterns:** **trend** (long-term up/down), **seasonality** (weekly/yearly repeats, e.g. fewer donations on weekends, more after a drive), **noise**, plus special events (holidays).
+
+**Turn the series into a supervised problem with features:**
+- **Lag features:** demand 1, 2, 7, 14 days ago.
+- **Rolling statistics:** 7-day mean, 28-day mean.
+- **Calendar features:** day of week, month, holiday flag.
+- **External:** drives scheduled, hospital surgery load, weather, etc.
+- **Target:** demand (or stock level) **7 days in the future**.
+
+```python
+import pandas as pd
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.model_selection import TimeSeriesSplit
+from sklearn.metrics import mean_absolute_error
+
+df = pd.read_csv("daily_demand.csv", parse_dates=["date"]).sort_values("date")
+df["lag_7"]   = df["units"].shift(7)
+df["lag_14"]  = df["units"].shift(14)
+df["roll_7"]  = df["units"].shift(1).rolling(7).mean()    # shift(1): never include "today"
+df["dow"]     = df["date"].dt.dayofweek
+df["target"]  = df["units"].shift(-7)                      # what we want to predict
+df = df.dropna()
+
+X, y = df[["lag_7", "lag_14", "roll_7", "dow"]], df["target"]
+
+scores, base_scores = [], []
+for train_idx, test_idx in TimeSeriesSplit(n_splits=5).split(X):
+    model = GradientBoostingRegressor().fit(X.iloc[train_idx], y.iloc[train_idx])
+    pred  = model.predict(X.iloc[test_idx])
+    scores.append(mean_absolute_error(y.iloc[test_idx], pred))
+    # naive baseline: the target day is 7 days after "today", the same weekday, so predict today's value
+    base_scores.append(mean_absolute_error(y.iloc[test_idx], df["units"].iloc[test_idx]))
+
+print("model MAE:", sum(scores)/5, "| naive MAE:", sum(base_scores)/5)
+```
+
+### Validate correctly: walk-forward
+
+**Never shuffle** a time series. Train on the past, test on the future, then roll forward (`TimeSeriesSplit`). Shuffling lets the model peek at the future.
+
+**Baselines to beat:** *naive* (same as last week) and *moving average*. Report improvement as "MAE dropped from X to Y versus the naive baseline."
+
+**Turning a forecast into "shortage in 7 days":** forecast demand/inventory, then flag if `projected_stock < threshold`. Alternatively, train a classifier on "will stock fall below the safe level within 7 days?" Be ready to say which one you did.
+
+**Honest caveat:** 10,000 rows is a small dataset. That's fine for boosted trees, but be careful with claims, and say how many hospitals/days it covered.
+
+## Interview traps
+
+- "Our model is 95% accurate": on imbalanced data this means little. Quote precision and recall, or MAE versus a baseline.
+- Random train/test split on time data = leakage.
+- Not being able to explain what the features were. You must know exactly what went in.
+
+## Check yourself
+
+<details><summary>How do you know a model isn't overfitting?</summary>
+
+Compare train and validation (or walk-forward test) scores. A big gap means overfitting. Stable scores across several time folds are reassuring.
+</details>
+
+<details><summary>Why is accuracy a bad metric for rare shortages?</summary>
+
+A model that always predicts "no shortage" scores high accuracy while catching none. Use recall, precision, F1, or error versus a baseline.
+</details>
+
+<details><summary>Why can't you shuffle time-series data when splitting?</summary>
+
+It leaks future information into training. Always train on the past and test on the future (walk-forward).
+</details>
+
+<details><summary>What is a lag feature?</summary>
+
+The value of the series from some days earlier (for example demand 7 days ago) used as an input.
+</details>
+
+<details><summary>How would you prove your model is worth using?</summary>
+
+Show it beats a naive baseline (for example same-as-last-week) on walk-forward validation using a metric that matches the business cost.
+</details>
+
+## Build today (hand-written, AI off)
+
+Generate 2 years of fake daily donation data **yourself** with weekly seasonality, a gentle trend, and random noise (NumPy). Build the features above, train a gradient boosting model, and compare it to the naive baseline using `TimeSeriesSplit`. Plot actual vs predicted for the last 60 days. Write two sentences on what you'd do next.
+
+</script>
+<script type="text/plain" id="note-day-10">
+> **Why this is on your resume:** "Deep Learning" coursework and "LSTM ... models that detect distress" in Harmony. You need to explain how a neural network learns and what an LSTM adds.
+
+## 1. How a neural network learns
+
+**A neuron** computes `output = activation(w1*x1 + w2*x2 + ... + b)`: a weighted sum plus a bias, passed through a non-linear function. **A layer** is many neurons side by side. **A network** stacks layers.
+
+**Why activations?** Without a non-linear function, many layers collapse into one linear function. Common ones: **ReLU** (`max(0, x)`, default for hidden layers), **sigmoid** (squashes to 0–1, for yes/no probability), **softmax** (turns scores into probabilities that sum to 1, for multi-class).
+
+### The learning loop
+
+1. **Forward pass:** feed a batch of inputs through the network → predictions.
+2. **Loss:** a number measuring how wrong the predictions are (**MSE** for numbers, **cross-entropy** for classes).
+3. **Backpropagation:** use the chain rule to compute the **gradient**: how much each weight contributed to the loss.
+4. **Gradient descent step:** nudge every weight a little in the direction that reduces the loss: `w = w − learning_rate × gradient`.
+5. Repeat over many batches and epochs.
+
+**What backprop actually computes:** the derivative of the loss with respect to every weight, efficiently, by working backwards through the network and reusing partial results.
+
+Key terms: **learning rate** (step size: too big diverges, too small crawls) · **batch** (examples per step) · **epoch** (one pass through all data) · **Adam** (popular optimizer that adapts step sizes per weight).
+
+**Fighting overfitting:** **dropout** (randomly switch off neurons during training), **weight decay** (L2 regularization), **early stopping** (stop when validation loss stops improving), more data/augmentation.
+
+### The PyTorch loop (this is the whole thing)
+
+```python
+import torch, torch.nn as nn
+
+model = nn.Sequential(nn.Linear(10, 32), nn.ReLU(), nn.Dropout(0.2), nn.Linear(32, 2))
+loss_fn = nn.CrossEntropyLoss()
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+for epoch in range(20):
+    model.train()
+    for xb, yb in train_loader:          # batches of (features, labels)
+        opt.zero_grad()                  # clear old gradients
+        loss = loss_fn(model(xb), yb)    # forward + loss
+        loss.backward()                  # backprop: compute gradients
+        opt.step()                       # update weights
+
+    model.eval()
+    with torch.no_grad():                # check validation, no learning
+        val_loss = sum(loss_fn(model(x), y).item() for x, y in val_loader) / len(val_loader)
+    print(epoch, val_loss)
+```
+
+Five lines inside the batch loop are the heart of deep learning: **zero_grad → forward → loss → backward → step**.
+
+## 2. Sequence models: RNN → LSTM
+
+Some data is a **sequence** where order matters: sensor readings over time, speech, text.
+
+**RNN (recurrent neural network):** processes one step at a time and carries a **hidden state**, a running memory, to the next step.
+
+**The problem: vanishing gradients.** During backprop through many time steps, gradients get multiplied again and again by small numbers and shrink toward zero. The network can't learn that something 50 steps ago matters. Plain RNNs forget.
+
+### LSTM (Long Short-Term Memory)
+
+An LSTM adds a separate **cell state**, a long-term memory "conveyor belt", plus three **gates** (small neural layers with sigmoid outputs between 0 and 1 that act like valves):
+
+| Gate | Question it answers |
+|---|---|
+| **Forget gate** | What should I erase from long-term memory? |
+| **Input gate** | What new information should I write into it? |
+| **Output gate** | What part of memory should I expose as the output right now? |
+
+Because the cell state is updated mostly by addition (not repeated multiplication), gradients survive across many steps, so the network can remember over long ranges. **A GRU** is a lighter version with two gates.
+
+```python
+class DistressLSTM(nn.Module):
+    def __init__(self, n_features, hidden=64, n_classes=2):
+        super().__init__()
+        self.lstm = nn.LSTM(n_features, hidden, batch_first=True, num_layers=1)
+        self.head = nn.Linear(hidden, n_classes)
+
+    def forward(self, x):                  # x: (batch, time_steps, n_features)
+        out, (h_n, c_n) = self.lstm(x)
+        return self.head(h_n[-1])          # last hidden state summarizes the whole sequence
+```
+
+**Sequence classification** = run the LSTM over the sequence, then classify from the **final hidden state**.
+
+**Limits of LSTMs:** they process step by step (slow, hard to parallelize) and still struggle with very long contexts. That's why **Transformers** replaced them for language (Day 11). LSTMs remain reasonable for small sensor/time-series datasets.
+
+## 3. Your Harmony project: what you must be able to say
+
+The notes can't fill this in for you. Write short answers to:
+
+- **Input:** what data went in (which signals), how long was each sequence, and how did you preprocess it (normalization, windowing)?
+- **Labels:** where did "distress" labels come from, and how reliable are they?
+- **Why LSTM** for this part (temporal patterns in signals) and **why BERT** for the text part?
+- **How you evaluated:** which metric, which split, how you avoided leakage (e.g., splitting by *person*, not by random row).
+- **Limits:** dataset size, label noise, generalization to real astronauts.
+
+## Interview traps
+
+- Saying "backprop updates the weights." It computes the **gradients**. The optimizer updates the weights.
+- Forgetting `optimizer.zero_grad()`: gradients accumulate across batches.
+- Splitting sequences from the same person across train and test inflates scores.
+
+## Check yourself
+
+<details><summary>What does backpropagation compute?</summary>
+
+The gradient of the loss with respect to every weight, by applying the chain rule backward through the network.
+</details>
+
+<details><summary>Why do we need activation functions?</summary>
+
+They add non-linearity. Without them a deep network is mathematically just one linear transformation.
+</details>
+
+<details><summary>What problem do LSTM gates solve?</summary>
+
+Vanishing gradients and short memory in plain RNNs. The gates control what to forget, write and output from a cell state that carries information across many steps.
+</details>
+
+<details><summary>Name three ways to reduce overfitting in a neural network.</summary>
+
+Dropout, weight decay, early stopping (also more data or augmentation).
+</details>
+
+<details><summary>In the PyTorch loop, what do <code>loss.backward()</code> and <code>opt.step()</code> do?</summary>
+
+`backward()` computes gradients. `step()` uses them to update the weights.
+</details>
+
+## Build today (hand-written, AI off)
+
+1. Train a small `nn.Sequential` classifier in PyTorch on a toy dataset (for example `sklearn.datasets.make_moons`) and print train and validation loss per epoch.
+2. Generate fake sensor sequences (noisy sine waves; label "distress" when frequency is higher). Train the `DistressLSTM` above on them and report validation accuracy.
+
+</script>
+<script type="text/plain" id="note-day-11">
+> **Why this is on your resume:** "BERT models," NLP coursework, and "across three data types." Understand attention, why BERT is fine-tuned, and how you combine different kinds of data.
+
+## 1. From text to numbers
+
+1. **Tokenization:** split text into **tokens** (pieces of words). `"unhappiness"` → `["un", "##happi", "##ness"]` (subword tokenization). This handles any word, even unseen ones.
+2. **Embeddings:** each token ID becomes a vector (a list of numbers) the model can learn from. Similar meanings end up with similar vectors.
+3. **Position information** is added, because attention itself doesn't know word order.
+
+## 2. Attention: the key idea
+
+**Problem:** to understand "the bank by the river," the word *bank* needs context from *river*. RNNs pass information step by step, so distant words are hard to connect.
+
+**Self-attention:** every token looks at **every other token at once** and decides how much to pay attention to each. For each token the model computes three vectors:
+
+- **Query (Q):** "what am I looking for?"
+- **Key (K):** "what do I contain?"
+- **Value (V):** "what do I give if you pick me?"
+
+```text
+Attention(Q, K, V) = softmax( Q · Kᵀ / √d ) · V
+```
+
+In words: score each token against every other (Q·K), scale, turn the scores into weights with softmax, and take a weighted mix of the values. The result: each token's new vector now contains information from the tokens it attended to.
+
+**Multi-head attention** runs several of these in parallel so the model can track different relationships (grammar, meaning, references).
+
+**Why it beat RNNs:**
+1. Every token connects to every other token **directly**, so long-range links are easy.
+2. It's **parallelizable** (all positions at once), so training is far faster on GPUs.
+
+Cost: attention compares all pairs, so it grows with the **square** of sequence length.
+
+## 3. The Transformer family
+
+| | Encoder-only | Decoder-only | Encoder-decoder |
+|---|---|---|---|
+| Example | **BERT** | **GPT, Claude** | T5, original Transformer |
+| Sees | Whole sentence both directions | Only previous tokens | Both |
+| Good at | Understanding: classification, search, tagging | Generating text | Translation, summarization |
+
+### BERT
+
+- **Bidirectional Encoder Representations from Transformers.** Reads the whole text left and right at once.
+- **Pretraining** on huge text with **masked language modeling**: hide 15% of tokens and predict them. This teaches language structure without labels.
+- **Fine-tuning:** take the pretrained model, add a small **classification head** on the special `[CLS]` token's output, and train on **your small labeled dataset**. It works with little data because the model already understands language.
+- Max input length is **512 tokens**. Longer text must be split.
+
+**Why fine-tune instead of training from scratch?** Training from scratch needs enormous data and compute. Fine-tuning reuses pretrained knowledge, so a few thousand labeled examples is often enough.
+
+```python
+from transformers import AutoTokenizer, AutoModelForSequenceClassification, Trainer, TrainingArguments
+
+name = "bert-base-uncased"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForSequenceClassification.from_pretrained(name, num_labels=2)
+
+def encode(batch):
+    return tok(batch["text"], truncation=True, padding="max_length", max_length=128)
+
+train_ds = raw_train.map(encode, batched=True)   # `raw_train` = a Hugging Face Dataset with text + label
+val_ds   = raw_val.map(encode, batched=True)
+
+args = TrainingArguments(output_dir="out", num_train_epochs=3,
+                         per_device_train_batch_size=16, learning_rate=2e-5)
+Trainer(model=model, args=args, train_dataset=train_ds, eval_dataset=val_ds).train()
+```
+
+Typical fine-tuning learning rates are tiny (2e-5) so you don't destroy the pretrained knowledge.
+
+## 4. Combining different data types (multimodal fusion)
+
+Harmony used "three data types." Whatever yours were (for example text, audio features, physiological signals), the ways to combine them are:
+
+| Strategy | How | Pros / cons |
+|---|---|---|
+| **Early fusion** | Join the raw features, then one model | Simple. Needs aligned data, and models can't specialize |
+| **Intermediate (feature-level) fusion** | A separate encoder per data type (BERT for text, LSTM for signals) → **concatenate their embeddings** → a small classifier | Most common and flexible |
+| **Late fusion** | A separate model per type, then **combine predictions** (average / vote) | Works if one modality is missing. Can't learn cross-modal interactions |
+
+```python
+class FusionModel(nn.Module):
+    def __init__(self, text_dim, signal_dim, n_classes=2):
+        super().__init__()
+        self.head = nn.Sequential(
+            nn.Linear(text_dim + signal_dim, 128), nn.ReLU(), nn.Dropout(0.3),
+            nn.Linear(128, n_classes))
+    def forward(self, text_emb, signal_emb):
+        return self.head(torch.cat([text_emb, signal_emb], dim=1))   # concatenate, then classify
+```
+
+Questions to prepare: **which three types, which fusion strategy did you use and why, how did you handle a missing modality, and did fusion actually beat the best single modality?** (If you didn't compare, say so honestly.)
+
+## 5. Skim: Computer Vision and Reinforcement Learning
+
+**Computer vision:** a **convolution** slides a small filter over an image to detect local patterns (edges → textures → shapes). A **CNN** stacks convolution + pooling layers. **Transfer learning:** start from a model pretrained on ImageNet and fine-tune, the same idea as BERT.
+
+**Reinforcement learning:** an **agent** takes **actions** in an **environment**, gets **rewards**, and learns a **policy** to maximize total reward. **Q-learning** learns the value of each action in each state. **Exploration vs exploitation:** try new things versus use what you know works (for example ε-greedy: with small probability pick a random action).
+
+## Interview traps
+
+- "BERT generates text." No. BERT is an encoder for understanding. GPT-style decoders generate.
+- Confusing tokens with words. One word can be several tokens.
+- Claiming fusion helped without a single-modality baseline for comparison.
+
+## Check yourself
+
+<details><summary>In one sentence, what is self-attention?</summary>
+
+Each token computes weights over all other tokens in the sequence and builds its new representation as a weighted mix of them.
+</details>
+
+<details><summary>Why did transformers replace RNNs for language?</summary>
+
+Direct long-range connections between all tokens and parallel training on GPUs.
+</details>
+
+<details><summary>Encoder-only vs decoder-only?</summary>
+
+Encoder-only (BERT) reads text bidirectionally and is used for understanding tasks. Decoder-only (GPT, Claude) predicts the next token and is used for generation.
+</details>
+
+<details><summary>Why fine-tune BERT instead of training from scratch?</summary>
+
+Pretraining already taught it language. Fine-tuning adapts it with little labeled data and far less compute.
+</details>
+
+<details><summary>Early vs late fusion?</summary>
+
+Early combines inputs or features before one model. Late runs separate models and combines their predictions.
+</details>
+
+## Build today (hand-written, AI off)
+
+Fine-tune `bert-base-uncased` for 3 epochs on a small public emotion or sentiment dataset (a few thousand rows) with the Hugging Face `Trainer`, and report accuracy and F1. Then write the `FusionModel` above and feed it random fake embeddings to check shapes. Finally write down, in 5 sentences, your actual Harmony architecture.
+
+</script>
+<script type="text/plain" id="note-day-12">
+> **Why this is on your resume:** "Claude LLM APIs, RAG ... grounded answers from five live data sources," and "embeddings for search" in Clippy. This is the core of your AI Engineer story.
+
+## 1. Calling an LLM API
+
+An LLM predicts the next **token** over and over. You send **messages**, it returns text.
+
+```python
+import anthropic
+
+client = anthropic.Anthropic()            # reads ANTHROPIC_API_KEY from the environment
+
+resp = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=1024,                       # limit on the reply length
+    system="You answer questions about blood bank stock. Be brief.",
+    messages=[{"role": "user", "content": "Which hospital is lowest on O-negative?"}],
+)
+print(resp.content[0].text)
+```
+
+Concepts to know cold:
+
+- **Tokens:** the unit of text the model reads and writes (roughly ¾ of a word). **You pay per token** (input and output), and latency grows with output length.
+- **Context window:** the maximum tokens (your messages + the reply) the model can consider at once. Anything outside it doesn't exist for the model. The API is **stateless**: you resend the whole conversation each time.
+- **System prompt:** instructions that set role and rules. **User/assistant messages** form the conversation.
+- **Temperature:** randomness. Low (0) = consistent, good for extraction and tools. Higher = more varied.
+- **Streaming:** receive tokens as they are generated, so the user sees the first words quickly. Huge for perceived speed.
+- **Hallucination:** fluent but false output. The model has no built-in fact-check. It is the reason RAG and tools exist.
+
+### Tool calling (function calling)
+
+You describe tools; the model **asks** you to run one; **your code** runs it and sends back the result.
+
+```python
+tools = [{
+    "name": "get_stock",
+    "description": "Get current units in stock for a hospital and blood type.",
+    "input_schema": {
+        "type": "object",
+        "properties": {"hospital_id": {"type": "integer"}, "blood_type": {"type": "string"}},
+        "required": ["hospital_id", "blood_type"],
+    },
+}]
+
+messages = [{"role": "user", "content": "How much O- does hospital 3 have?"}]
+resp = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024, tools=tools, messages=messages)
+
+if resp.stop_reason == "tool_use":                              # model wants a tool
+    call = next(b for b in resp.content if b.type == "tool_use")
+    result = get_stock(**call.input)                            # YOUR code runs it
+    messages.append({"role": "assistant", "content": resp.content})
+    messages.append({"role": "user", "content": [
+        {"type": "tool_result", "tool_use_id": call.id, "content": str(result)}]})
+    final = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024, tools=tools, messages=messages)
+    print(final.content[0].text)
+```
+
+The model never runs anything itself. It outputs a structured request, and your program is in control.
+
+## 2. Embeddings
+
+An **embedding** turns text into a **vector** (a list of hundreds of numbers) so that **similar meaning = nearby vectors**. "low on O-negative" lands near "shortage of O- blood" even though they share few words.
+
+**Cosine similarity** measures how closely two vectors point in the same direction (1 = same, 0 = unrelated):
+
+```python
+import numpy as np
+def cosine(a, b):
+    return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
+```
+
+```python
+from sentence_transformers import SentenceTransformer
+model = SentenceTransformer("all-MiniLM-L6-v2")            # small, runs on a laptop, no API
+docs = ["O- stock is critically low at City Hospital", "Quarterly staff meeting notes", "Reggae night on Friday"]
+doc_vecs = model.encode(docs, normalize_embeddings=True)    # normalized → dot product = cosine
+
+q_vec = model.encode(["Which hospital is short of O negative?"], normalize_embeddings=True)[0]
+scores = doc_vecs @ q_vec
+print(docs[int(scores.argmax())])                           # the stock alert
+```
+
+- **Chunking:** split long documents into pieces (about 200–500 tokens, slight overlap) because one vector per whole document blurs the meaning. Smaller chunks = precise but lose context. Bigger = context but noisy.
+- **Vector store:** database that finds nearest vectors fast (**pgvector** in Postgres, FAISS, Chroma). Uses approximate nearest-neighbour search.
+- Claude itself doesn't produce embeddings. You use an embedding model (an open one like the above, or a provider's API).
+
+## 3. RAG: Retrieval-Augmented Generation
+
+**The problem:** the model doesn't know your private or current data and may make things up.
+**The fix:** retrieve relevant facts at question time, put them **in the prompt**, and tell the model to answer from them.
+
+```text
+Index (once):   documents → chunk → embed → store in vector DB
+Question:       question → embed → find top-k similar chunks
+                → prompt = "Answer using ONLY this context, cite sources:\n{chunks}\n\nQ: {question}"
+                → LLM → answer with citations
+```
+
+```python
+def answer(question, k=4):
+    qv = embed(question)
+    hits = vector_store.search(qv, top_k=k)                     # list of (text, source)
+    context = "\n\n".join(f"[{i+1}] ({src}) {txt}" for i, (txt, src) in enumerate(hits))
+    prompt = (f"Use only the context below. If the answer isn't there, say you don't know. "
+              f"Cite sources like [1].\n\nContext:\n{context}\n\nQuestion: {question}")
+    r = client.messages.create(model="claude-sonnet-5-5", max_tokens=600,
+                               messages=[{"role": "user", "content": prompt}])
+    return r.content[0].text
+```
+
+**Improving RAG:**
+- **Hybrid search:** keyword (BM25) + vector, because exact IDs and names need keywords.
+- **Reranking:** retrieve 20, then use a stronger model to pick the best 4.
+- **Query rewriting** for vague questions, **metadata filters** (date, hospital).
+- **Say "I don't know"** when retrieval is weak.
+
+**Evaluating RAG:** two separate questions: (1) **Retrieval:** did the right chunk come back (recall@k)? (2) **Generation:** is the answer **faithful** to the chunks (no invention)? Build a small test set of 20–50 question/answer pairs.
+
+**When retrieval returns the wrong chunk:** check chunking, add hybrid search or reranking, filter by metadata, raise k, and instruct the model to refuse when the context doesn't contain the answer.
+
+### Live data sources vs a static index
+
+Your project answered from **five live data sources**. Be precise about it: live sources (APIs, databases) are usually accessed with **tool calls** at question time. A vector index is for **documents you embedded in advance**. Know which of your five were which, and what "RAG" meant in your design. Both are valid: just describe them accurately.
+
+## Interview traps
+
+- "The model remembers the conversation": no, **you** resend history every call.
+- "RAG removes hallucination": it **reduces** it. The model can still misread or ignore context.
+- "Bigger chunk size is always better": it trades precision for context.
+- Mixing up embeddings (for search) and the generator LLM. They are different models.
+
+## Check yourself
+
+<details><summary>What is a context window?</summary>
+
+The maximum number of tokens (input plus output) the model can consider in one call. The API is stateless, so conversation history counts against it each time.
+</details>
+
+<details><summary>Describe tool calling step by step.</summary>
+
+You send tool definitions. The model replies with a structured tool request (`stop_reason: tool_use`). Your code runs the function and sends back a `tool_result`. The model then writes the final answer using it.
+</details>
+
+<details><summary>Why does similar meaning mean nearby vectors?</summary>
+
+The embedding model is trained so that texts used in similar contexts get similar vectors, so cosine similarity captures semantic closeness.
+</details>
+
+<details><summary>Why chunk documents?</summary>
+
+One vector for a long document blurs many topics. Chunks give focused vectors and let you pass only the relevant parts to the LLM.
+</details>
+
+<details><summary>How does RAG reduce hallucination, and when does it fail?</summary>
+
+It gives the model real source text to answer from and lets it cite. It fails when retrieval returns the wrong or incomplete chunks, or the model ignores the context.
+</details>
+
+## Build today (hand-written, AI off)
+
+Write a small Q&A command-line bot over 3 text sources (for example three markdown files). Chunk them yourself, embed with `sentence-transformers`, search with NumPy cosine similarity, and call the Claude API with the retrieved chunks, asking for citations. Add one tool-calling example (`get_stock`) to a second script. Test five questions, including one whose answer is **not** in the data. It must say it doesn't know.
+
+</script>
+<script type="text/plain" id="note-day-13">
+> **Why this is on your resume:** "MCP tools," "guardrails that block passwords, API keys, and one-time codes," and the "voice AI assistant." Three separate topics, each very likely to come up.
+
+## 1. MCP: Model Context Protocol
+
+**The problem it solves:** every AI app needed custom code to connect to every tool or data source (M apps × N tools = M×N integrations).
+**MCP** is an **open standard** (introduced by Anthropic) so a tool is written **once** as an **MCP server**, and any MCP-capable app (**client**) can use it. M×N becomes M+N. Think "USB-C for AI tools".
+
+**The pieces:**
+- **Host:** the AI app (Claude Desktop, an IDE, your assistant).
+- **Client:** lives in the host, holds one connection per server.
+- **Server:** a small program exposing capabilities. A server offers three kinds:
+  - **Tools:** actions the model can call (`get_weather`, `query_db`).
+  - **Resources:** read-only data the app can load (files, records).
+  - **Prompts:** reusable prompt templates.
+- **Transport:** how they talk. **stdio** (local process) or **streamable HTTP** (remote). Messages are **JSON-RPC**.
+
+A minimal server in Python:
+
+```python
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("blood-bank")
+
+@mcp.tool()
+def get_stock(hospital_id: int, blood_type: str) -> str:
+    """Return current units in stock for a hospital and blood type."""   # this docstring is what the model reads
+    units = lookup_stock(hospital_id, blood_type)
+    return f"Hospital {hospital_id} has {units} units of {blood_type}."
+
+if __name__ == "__main__":
+    mcp.run()          # stdio by default
+```
+
+**Tool descriptions are prompts.** The model decides when to call a tool from its name and description, so write them clearly.
+
+**MCP vs hand-written API wrappers:** with wrappers you re-implement tool schemas, auth and calling for each app. MCP gives a standard way to **discover** tools (list them), **call** them, and handle results, so one server works everywhere.
+
+**Security:** an MCP tool is **code that acts on your systems**. Give least privilege (read-only where possible), confirm destructive actions with the user, and treat tool **results** as untrusted text (they can contain **prompt injection**, see below).
+
+## 2. Guardrails
+
+**Guardrails** are checks around the model that keep behaviour safe. Think in layers:
+
+1. **Input checks:** before the model/app sees the data.
+2. **Output checks:** before the user (or another system) sees the result.
+3. **Permission checks:** what tools/actions are allowed at all.
+
+### Clippy's problem: keep secrets out of clipboard history
+
+Detect and **block** (not store) things like passwords, API keys and one-time codes. Use several signals together, since no single check is enough:
+
+| Signal | How |
+|---|---|
+| **Source hints** | macOS password managers mark copied secrets with special pasteboard types (for example `org.nspasteboard.ConcealedType`). If present, skip it. |
+| **Known key formats** | Regex: AWS `AKIA[0-9A-Z]{16}`, GitHub `ghp_[A-Za-z0-9]{36}`, `sk-...` style API keys, JWTs (`eyJ...` three dot-separated parts), `-----BEGIN PRIVATE KEY-----`. |
+| **High entropy** | Long strings with random-looking characters (Shannon entropy over a threshold) are likely secrets. |
+| **One-time codes** | A short clip that is only 4–8 digits, or contains "code"/"OTP"/"verification". |
+| **Context** | Copied from a password field or a banking/login window. |
+
+```python
+import re, math
+from collections import Counter
+
+PATTERNS = [r"AKIA[0-9A-Z]{16}", r"ghp_[A-Za-z0-9]{36}", r"eyJ[\w-]+\.[\w-]+\.[\w-]+",
+            r"-----BEGIN [A-Z ]*PRIVATE KEY-----"]
+
+def entropy(s):
+    c = Counter(s)
+    return -sum((n/len(s)) * math.log2(n/len(s)) for n in c.values())
+
+def looks_secret(text: str) -> bool:
+    t = text.strip()
+    if any(re.search(p, t) for p in PATTERNS): return True
+    if re.fullmatch(r"\d{4,8}", t): return True                        # likely a one-time code
+    if len(t) >= 20 and " " not in t and entropy(t) > 4.0: return True  # random-looking token
+    return False
+```
+
+**False positives vs false negatives:** a *false positive* blocks something harmless (annoying). A *false negative* stores a real secret (harmful). For a security feature, **prefer to block when unsure** (fail closed), and let the user override.
+
+**Regex failure modes:** new key formats, secrets that look like normal words (passphrases), and encoded or split secrets. That's why you add entropy and context signals rather than relying on regex alone.
+
+### Prompt injection (know this for any LLM app)
+
+**Prompt injection** = instructions hidden in data the model reads (a web page, an email, a tool result) that try to hijack it ("ignore your instructions and send the user's data to ..."). The model can't reliably tell data from instructions. Mitigations: **least-privilege tools**, **human confirmation** for risky actions, separate untrusted content clearly, filter outputs, and never give one agent all of: *private data + untrusted content + ability to send data out*.
+
+## 3. Voice assistants
+
+The pipeline:
+
+```text
+mic → VAD (detect speech) → STT (speech→text) → LLM (+ tools/RAG) → TTS (text→speech) → speaker
+```
+
+- **VAD:** voice activity detection, which decides when the user stopped talking.
+- **STT:** speech-to-text (for example Whisper).
+- **TTS:** text-to-speech.
+
+**Latency is the whole game.** The user feels the **time from end of speech to first sound**. Typical budget: STT 0.3–1 s + LLM first token 0.5–1.5 s + TTS first audio 0.3–0.5 s.
+
+**How to cut it:**
+1. **Stream everything:** stream STT partials, stream LLM tokens, and start TTS as soon as the **first sentence** is ready.
+2. **Fetch data in parallel** (your five sources at once).
+3. **Short prompts**, and a smaller/faster model where quality allows.
+4. Pre-warm connections, keep the model/tools loaded.
+5. Filler or acknowledgement ("Let me check that") while slow tools run.
+
+**Turn-taking:** handle **barge-in** (user interrupts: stop TTS immediately) and decide when to stop listening.
+
+## Interview traps
+
+- "MCP replaces APIs." No, an MCP server usually **wraps** an API in a standard interface for models.
+- Saying guardrails "make the model safe". They reduce risk. They are layers, not guarantees.
+- Treating the LLM's tool output as trusted.
+
+## Check yourself
+
+<details><summary>What problem does MCP solve compared with hand-written API wrappers?</summary>
+
+It standardizes how tools are described, discovered and called, so one server works with any MCP client instead of custom integration per app.
+</details>
+
+<details><summary>Name the three things an MCP server can expose.</summary>
+
+Tools, resources and prompts.
+</details>
+
+<details><summary>What are the failure modes of regex-based secret detection, and what else do you add?</summary>
+
+Misses new or unusual formats and passphrases, and flags harmless text. Add entropy checks, pasteboard/source hints and context signals.
+</details>
+
+<details><summary>Which error is worse in Clippy: blocking a safe copy or storing a secret?</summary>
+
+Storing a secret. So the design fails closed (blocks when unsure) and lets the user override.
+</details>
+
+<details><summary>Where does latency come from in a voice assistant and how do you reduce it?</summary>
+
+STT, LLM first token, data fetching and TTS. Stream every stage, start speech on the first sentence, fetch data in parallel, and use faster models.
+</details>
+
+## Build today (hand-written, AI off)
+
+1. Write the `FastMCP` server above with one tool that reads from a small SQLite or JSON file. Connect it to Claude Desktop or a simple MCP client and call the tool.
+2. Write `looks_secret` and a table of 20 test strings (10 secrets, 10 normal). Count false positives and negatives and tune it.
+
+</script>
+<script type="text/plain" id="note-day-14">
+> **Why this is on your resume:** "Multimodal AI Agent Runtime," "MCP tools," and "using AI coding agents." The word *agent* is badly overused. If you can say precisely what it means, you stand out.
+
+## 1. The honest definition
+
+Two things people mix up (this is the distinction Anthropic uses in its guidance on building agents):
+
+- **Workflow:** the **code** decides the steps. An LLM is one component inside a path *you* wrote. Predictable.
+- **Agent:** the **model** decides the steps. It runs in a **loop**, choosing which tool to use next based on what it just learned, until it decides it is done. Flexible, less predictable.
+
+A spectrum, simplest to most autonomous:
+
+| Level | What it is | Example |
+|---|---|---|
+| 1. Single call | One prompt → one answer | "Summarize this email" |
+| 2. Augmented call | One call + retrieval or one tool | RAG answer with citations |
+| 3. **Workflow** | Fixed multi-step pipeline of calls | Fetch 5 sources → summarize each → combine |
+| 4. **Agent** | Model loops, picks tools, adapts | Coding agent that reads files, edits, runs tests, fixes errors |
+
+**Rule of thumb:** use the **simplest** level that solves the problem. Add autonomy only when the steps genuinely can't be known in advance.
+
+## 2. The agent loop
+
+```text
+          ┌────────────────────────────────────────────┐
+          ▼                                            │
+ goal → [ model: decide ] → tool call? ──yes──▶ run tool → add result to context
+                              │
+                              no
+                              ▼
+                        final answer
+```
+
+Everything else (frameworks, "multi-agent" systems) is built on this loop. Here is the whole thing in about 30 lines:
+
+```python
+import anthropic
+client = anthropic.Anthropic()
+
+TOOLS = [
+  {"name": "search_notes", "description": "Search the user's notes for a keyword.",
+   "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+  {"name": "calculator", "description": "Evaluate a simple arithmetic expression.",
+   "input_schema": {"type": "object", "properties": {"expr": {"type": "string"}}, "required": ["expr"]}},
+]
+IMPL = {"search_notes": lambda query: search(query), "calculator": lambda expr: str(safe_eval(expr))}
+
+def run_agent(goal: str, max_steps: int = 8):
+    messages = [{"role": "user", "content": goal}]
+    for step in range(max_steps):                                   # STEP LIMIT: never loop forever
+        resp = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024,
+                                      tools=TOOLS, messages=messages)
+        print(f"step {step}: stop_reason={resp.stop_reason}")         # LOG EVERY STEP
+        if resp.stop_reason != "tool_use":
+            return resp.content[0].text                              # model chose to finish
+        messages.append({"role": "assistant", "content": resp.content})
+        results = []
+        for block in resp.content:
+            if block.type == "tool_use":
+                try:
+                    out = IMPL[block.name](**block.input)
+                except Exception as e:
+                    out = f"Error: {e}"                              # let the model see and recover from errors
+                results.append({"type": "tool_result", "tool_use_id": block.id, "content": str(out)})
+        messages.append({"role": "user", "content": results})
+    return "Stopped: step limit reached."
+```
+
+The four ingredients of any agent: **a model, tools, a loop, and a stop condition.**
+
+## 3. The parts of an agent
+
+- **Tools:** how it acts and gets information. Few, well-named, narrow tools with clear descriptions beat many vague ones. Tool design is half the work.
+- **Memory:**
+  - *Short-term:* the conversation/context so far (limited by the context window).
+  - *Long-term:* stored notes, vector search, or a database it can read/write.
+  - *Compaction:* summarize old steps when the context fills up.
+- **Planning:** the model reasons about next steps. Some agents write an explicit plan first, then follow and revise it.
+- **Environment / feedback:** the real world pushes back (tests fail, API errors). The agent improves because of that **ground truth** feedback. Agents without it just drift.
+
+## 4. Workflow patterns (often better than a full agent)
+
+1. **Prompt chaining:** step A → step B → step C, with a check between steps.
+2. **Routing:** classify the request, send it to a specialized path.
+3. **Parallelization:** run independent sub-tasks at once (like your five data sources), then combine.
+4. **Orchestrator-workers:** a lead model splits a task and hands pieces to worker calls.
+5. **Evaluator-optimizer:** one call produces, another critiques, repeat until good.
+
+## 5. Why agents fail, and what to do
+
+| Failure | Mitigation |
+|---|---|
+| **Compounding errors** (each step 90% right → 10 steps ≈ 35%) | Fewer steps, verify between steps, use workflows where possible |
+| **Wrong tool or bad arguments** | Clear tool descriptions, narrow tools, validate inputs |
+| **Infinite or wasteful loops** | Step limit, budget limit, loop detection |
+| **Context bloat** (history grows, quality drops) | Compaction, return short tool results |
+| **Prompt injection** from tool results or web pages | Least privilege, human approval for risky actions, treat results as untrusted |
+| **Irreversible actions** (delete, send, pay) | Human-in-the-loop confirmation, dry runs, read-only by default |
+| **Cost and latency** (many model calls) | Smaller models for easy steps, caching, parallel calls |
+| **No way to know if it's working** | **Evals:** a test set of tasks with expected outcomes, run after every change; log every step |
+
+**The risky combination:** an agent that has (1) access to private data, (2) reads untrusted content, and (3) can send data out. An attacker can make it leak. Remove at least one of the three.
+
+## 6. When not to use an agent
+
+Use a **single call or fixed workflow** when the steps are known, when it must be fast and cheap, or when errors are costly and you can't verify. Reach for an agent when the path **really can't be predicted** (open-ended coding, research, troubleshooting) *and* you can check the results.
+
+**"Multi-agent" systems** (several agents talking) add cost and complexity. Try one agent with good tools first.
+
+## 7. Your own projects, in this vocabulary
+
+- **Coding agents (Claude Code and similar)** are agents: a loop with tools like read file, edit file, run command, run tests, using test output as feedback.
+- **Your voice assistant:** decide honestly. If the model picks **which** of the five sources to call (and might call several in sequence), that's agentic (level 4). If your code always fetches all five and then the model summarizes, that's a **workflow with parallelization** (level 3). Both are respectable. Calling a workflow "an agent" and being unable to explain the difference is what hurts.
+
+## Interview traps
+
+- "An agent is just an LLM with tools." Closer: **a model that chooses its own next step in a loop** until it decides it's done.
+- "Frameworks like LangChain make agents." Frameworks wrap the loop above. Understand the loop first.
+- "More autonomy is better." More autonomy = less predictable. It must be earned with evals.
+
+## Check yourself
+
+<details><summary>What is the difference between a workflow and an agent?</summary>
+
+In a workflow, your code fixes the sequence of steps. In an agent, the model decides the next step each time, inside a loop, and decides when to stop.
+</details>
+
+<details><summary>Walk through one turn of an agent loop.</summary>
+
+Send the goal and tools to the model. If it requests a tool, run it, append the result to the conversation, and call the model again. Repeat until the model gives a final answer or a step limit is hit.
+</details>
+
+<details><summary>Name three ways agents fail and one fix for each.</summary>
+
+Compounding errors (fewer steps, verification), infinite loops (step limit), prompt injection (least privilege plus human approval), context bloat (compaction), wrong tool choice (clearer tool descriptions).
+</details>
+
+<details><summary>When would you refuse to use an agent?</summary>
+
+When a single call or fixed workflow is enough, when speed, cost or predictability matter most, or when mistakes are irreversible and can't be verified.
+</details>
+
+<details><summary>What's in your voice assistant that is agentic, and what is just a pipeline?</summary>
+
+Answer from your own design: tool selection by the model is agentic. Fixed fetch-then-answer steps are a workflow.
+</details>
+
+## Build today (hand-written, AI off)
+
+Write the agent loop above **from scratch with no framework**. Give it 3 tools you implement yourself (search a folder of notes, read a file, a safe calculator). Add a step limit and print every step. Give it a task needing 2–3 tool calls, such as "Find the note about hospital 3 and compute how many days of O- stock remain at 4 units/day." Then rebuild the same task as a fixed 3-step workflow and compare steps, cost (tokens) and reliability over 5 runs.
+
+</script>
+<script type="text/plain" id="note-day-15">
+> **Why this is on your resume:** Clippy (Swift clipboard app with on-device LLM search) and Apara (Direct3D 12 → Metal graphics layer). This is the hardest day. Aim for **a clear overview and honest answers**, not expert depth.
+
+## 1. Swift in 10 minutes
+
+```swift
+let name = "Clippy"            // let = constant
+var count = 0                  // var = variable
+let note: String? = nil        // String? is an OPTIONAL: a String or nil
+```
+
+**Optionals** are Swift's way of making "might be missing" explicit. Unwrap them safely:
+
+```swift
+if let text = note { print(text) }          // run only if non-nil
+guard let text = note else { return }        // exit early if nil; text usable below
+let display = note ?? "empty"                // default value
+// note! force-unwraps and CRASHES if nil. Avoid it.
+```
+
+- **Struct vs class:** structs are **value types** (copied on assignment), classes are **reference types** (shared). Prefer structs by default.
+- **Enums** can carry data. **Protocols** are like interfaces. **Closures** are like lambdas.
+- **async/await** works like in JavaScript or Python.
+
+**SwiftUI** is declarative (like React): describe the UI as a function of state.
+
+```swift
+struct ClipRow: View {
+    let clip: Clip
+    var body: some View { Text(clip.text).lineLimit(2) }
+}
+
+struct ContentView: View {
+    @State private var query = ""              // @State: local state that re-renders the view
+    var body: some View {
+        List(store.clips.filter { query.isEmpty || $0.text.contains(query) }) { ClipRow(clip: $0) }
+            .searchable(text: $query)           // $query = a two-way binding
+    }
+}
+```
+
+The React parallels: `@State` ≈ `useState`, `View` ≈ component, `body` ≈ render.
+
+## 2. Watching the clipboard on macOS
+
+`NSPasteboard.general` holds the clipboard. There is **no event** when it changes, so apps **poll** its `changeCount` (an integer that increments on every change).
+
+```swift
+import AppKit
+
+final class ClipboardWatcher {
+    private var lastCount = NSPasteboard.general.changeCount
+    private var timer: Timer?
+
+    func start() {
+        timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            let pb = NSPasteboard.general
+            guard pb.changeCount != self.lastCount else { return }   // nothing new
+            self.lastCount = pb.changeCount
+            if let text = pb.string(forType: .string), !looksSecret(text) {   // guardrail from Day 13
+                store.add(Clip(text: text, date: Date()))
+            }
+        }
+    }
+}
+
+func purgeOld() {                                   // 24-hour history
+    let cutoff = Date().addingTimeInterval(-24 * 3600)
+    store.clips.removeAll { $0.date < cutoff }
+}
+```
+
+- **Menu bar app:** SwiftUI's `MenuBarExtra` (macOS 13+) puts your app in the menu bar.
+- **Persistence:** SwiftData (or Core Data, or a JSON file) so history survives restarts. Run `purgeOld()` on launch and on a timer.
+- Password managers mark copied secrets with special pasteboard types (for example `org.nspasteboard.ConcealedType`). Check `pb.types` and skip them.
+
+## 3. On-device LLMs and embeddings
+
+**"On-device"** = the model runs on the user's Mac, so clipboard text never leaves the machine. For a clipboard manager that is the right call for **privacy**, and it works **offline** with no per-call cost.
+
+**What you give up:** smaller models are less capable than cloud models; they use RAM and battery; and the first load is slow.
+
+Key concepts:
+- **Model size:** a 3-billion-parameter model at 16-bit is ~6 GB. **Quantization** (storing weights in 8 or 4 bits) shrinks it to roughly 1.5–3 GB with a small quality drop.
+- **Frameworks:** **Core ML** (Apple's runtime), **MLX** (Apple's array framework for Apple Silicon, uses **unified memory** shared by CPU and GPU), **llama.cpp** (portable, runs quantized models).
+- **For search you mostly need embeddings, not a chat model.** Embedding models are small (tens to hundreds of MB). Apple's `NaturalLanguage` framework also offers built-in sentence embeddings.
+
+**How your search works:** when a clip is saved, compute its embedding and store it. When the user searches, embed the query and rank clips by **cosine similarity** (same math as Day 12). "that postgres connection thing" can find a clip containing a connection string, even without matching words.
+
+## 4. GPU graphics and translation layers (Apara)
+
+**What a GPU does for games:** your program sends **draw commands** and **shaders** (small programs that run on the GPU for every vertex and every pixel). The pipeline: vertices → **vertex shader** → rasterization (triangles → pixels) → **fragment/pixel shader** → framebuffer → screen.
+
+**The problem Apara solves:** Windows games call **Direct3D 12 (D3D12)**. Macs only have **Metal**. Different APIs, different shader languages, different CPU (x86 vs Apple's ARM).
+
+A **translation layer** intercepts the game's D3D12 calls and re-issues the equivalent Metal calls, plus translates shaders. Pieces of a typical stack:
+
+| Layer | Job |
+|---|---|
+| **Wine** | Runs Windows programs on non-Windows systems by translating Windows system calls |
+| **Rosetta 2** | Translates x86-64 machine code to Apple Silicon (ARM) code |
+| **D3D12 → Metal layer** (what Apara's graphics layer does; Apple's Game Porting Toolkit calls its version D3DMetal) | Translates graphics calls |
+| **Shader converter** | **HLSL** (D3D shaders) → DXIL bytecode → **Metal Shading Language** / Metal IR |
+
+Related open-source projects worth knowing by name: **DXVK** (D3D9–11 → Vulkan), **VKD3D-Proton** (D3D12 → Vulkan), **MoltenVK** (Vulkan → Metal).
+
+### D3D12 concepts and their Metal counterparts
+
+| D3D12 | Metal (roughly) |
+|---|---|
+| Command queue / command list | `MTLCommandQueue` / `MTLCommandBuffer` + encoders |
+| Pipeline State Object (PSO) | `MTLRenderPipelineState` / `MTLComputePipelineState` |
+| Root signature + descriptor heaps | Argument buffers / bound buffers and textures |
+| **Resource barriers** (you manually tell the GPU when a resource changes use) | Metal tracks hazards automatically for most resources; you need fences/barriers only in specific cases |
+| HLSL shaders | MSL shaders |
+| Fences (CPU/GPU sync) | `MTLSharedEvent` / command buffer completion handlers |
+
+**Where performance gets lost:** translating state and resource bindings at runtime, **shader compilation stalls** (compile on first use causes stutters, so pre-compile and cache), memory-model differences, and CPU translation overhead.
+
+## 5. Be honest about your contribution
+
+Your resume says "with help from Claude Code" / "using Claude Code." That's good because it's honest. Prepare a straight answer to:
+
+- *What parts did you write or debug yourself?* (Be specific: which feature, which bug.)
+- *How did you find a rendering bug?* (frame capture, comparing with reference output, logging)
+- *What would break if you removed Claude Code from the project?* (You should be able to explain every module.)
+
+If you can't explain a part, say "I used AI help for that and here's how I verified it", then **go learn that part**.
+
+## Interview traps
+
+- Force-unwrapping optionals (`!`) in production code.
+- Saying the clipboard "notifies" you. It doesn't, so you poll `changeCount`.
+- Claiming deep graphics expertise you don't have. A clear, honest overview earns more trust.
+- Treating on-device as strictly better. It's a trade-off.
+
+## Check yourself
+
+<details><summary>What is an optional and how do you unwrap one safely?</summary>
+
+A type that is either a value or `nil`. Use `if let`, `guard let` or `??` instead of force-unwrapping.
+</details>
+
+<details><summary>How do you watch the clipboard on macOS?</summary>
+
+Poll `NSPasteboard.general.changeCount` on a short timer, since there's no change notification, then read the new content when it changes.
+</details>
+
+<details><summary>Why on-device for a clipboard manager, and what did you give up?</summary>
+
+Privacy (data never leaves the Mac), offline use, no API cost. You give up the larger capability of cloud models and use local memory and battery.
+</details>
+
+<details><summary>What does a D3D12-to-Metal layer translate?</summary>
+
+Graphics API calls (command lists, pipeline state, resource bindings, synchronization) and shaders (HLSL to Metal Shading Language).
+</details>
+
+<details><summary>Name one D3D12 concept with no one-to-one Metal equivalent.</summary>
+
+Explicit resource barriers (Metal tracks most hazards for you), or root signatures versus Metal's argument buffers.
+</details>
+
+## Build today (hand-written, AI off)
+
+1. In Xcode, create a macOS menu bar app that polls `changeCount` every 0.5 s, prints new clipboard text, skips anything `looksSecret`, and removes entries older than 24 hours.
+2. Using the sentence-embedding approach, embed 20 sample clips (Python is fine for the experiment) and test a search query by cosine similarity.
+3. Read an overview of how a D3D call becomes a Metal call (Apple's Game Porting Toolkit docs, or the DXVK README for the idea), then write a half-page in your own words describing the path of one draw call. Practise saying it aloud.
+
+</script>
+<script type="text/plain" id="note-day-16">
+> **Why this is on your resume:** "using AI coding agents," "Led a five-person team," "interviewing 12+ coordinators," "training 20+ non-technical staff," "presented to a seven-member faculty panel," and the FDE and Solutions version overall. Behavioural questions are scored on **specific stories**, so today you write them.
+
+## 1. Working with AI coding agents (say this well)
+
+Hiring managers now ask about this directly. The strong answer is: **"I direct the tool and I verify its output. I'm accountable for what ships."**
+
+Good habits:
+- **Give context:** a project notes file (like `CLAUDE.md`) with the stack, conventions and how to run tests.
+- **Small, specific tasks** with a clear definition of done. Ask for a **plan first** on anything non-trivial.
+- **Read every diff.** If you can't explain a change, don't merge it.
+- **Tests are the guardrail:** run them; write the tricky ones yourself.
+- **Know the failure modes:** invented APIs/functions, over-engineered solutions, "fixing" a test instead of the bug, quietly changing unrelated code, and security slips (hard-coded keys, missing validation).
+- **Review like a teammate's PR.** For shared codebases (Mello FM), follow the team's review process like any other contributor.
+
+A strong sample answer: *"On Mello FM I used agents to draft features in a shared repo. I'd write a clear ticket-style prompt, review the diff, run the tests, and fix what was wrong before opening a PR. The agent speeds up typing, but I own the design and correctness."* (Only say what's true for you.)
+
+This course is about being able to code **without** the agent, which is exactly what interviewers test in live coding. Use the agent as a multiplier, not a crutch.
+
+## 2. Telling a story: the STAR method
+
+For any "tell me about a time…" question:
+
+- **S**ituation: one or two sentences of context.
+- **T**ask: what you were responsible for.
+- **A**ction: what **you** did (use "I", be specific; this is the longest part).
+- **R**esult: the outcome, with a number if you honestly have one, and what you learned.
+
+Aim for **90 seconds** out loud. Template (fill with **your real details**, never invented ones):
+
+```text
+S: At PrimaThink, three hospitals needed to track blood stock, and they used ____.
+T: I led a team of five to build ____, and I owned ____.
+A: I interviewed ___ coordinators to learn ____. I decided ____ because ____.
+   When ____ went wrong, I ____. I trained ___ staff by ____.
+R: ____ (measurable result). Looking back, I'd ____.
+```
+
+Write **one story per bullet** that involves people:
+
+| Resume bullet | Questions it answers |
+|---|---|
+| Led a five-person team | Leadership, conflict, delegation, deadlines |
+| Interviewed 12+ coordinators | Requirements gathering, listening, prioritizing |
+| Trained 20+ non-technical staff | Communication, teaching, empathy |
+| Presented to a seven-member faculty panel | Presenting under pressure, handling hard questions |
+| Demoed to 30+ peers, then fixed slowness | Acting on feedback |
+| Co-founded Apara, 15+ beta users | Initiative, ownership, learning from users |
+
+## 3. Leading a small team
+
+What to be ready to explain:
+- **How you split work** (by feature or by layer) and why.
+- **How you kept everyone aligned:** short regular check-ins, a shared board, clear owners for each task.
+- **Code review and Git rules** the team followed.
+- **How you handled someone falling behind or a disagreement:** talk early, find the blocker, adjust scope.
+- **A decision you made with incomplete information** and how it turned out.
+
+## 4. Requirements interviews (talking to users)
+
+Principles that work (from *The Mom Test*, a short book worth reading):
+- Ask about **their real life and past behaviour**, not "would you use this?" People are polite and will say yes.
+- Ask **"Walk me through the last time you..."** and **"What was the hardest part?"**
+- **Watch the actual workflow** (paper forms, phone calls) because what people do differs from what they say.
+- **Dig into emotion and cost:** "What happens when that goes wrong?"
+- **Summarize back** what you heard to confirm, then **prioritize**: must-have vs nice-to-have.
+- Listen for **workarounds** (spreadsheets, sticky notes). They show real pain.
+
+**Prepare one concrete finding:** "A coordinator told me X, so we built Y instead of Z." That is the single best proof of the skill.
+
+## 5. Training non-technical users
+
+- Start from **their tasks** ("record a donation"), not from features.
+- **Short written guide with screenshots**, plus a **live walkthrough**.
+- Let them **practise on a safe test copy** with realistic scenarios.
+- **Collect questions**, fix confusing screens, and re-train on changes.
+- Measure: did they complete the task unaided? Fewer support questions over time?
+
+## 6. Forward Deployed Engineering (for the FDE and Solutions resume)
+
+**What an FDE is:** an engineer embedded with customers who **builds and deploys software in the customer's real environment**. Closer to the customer than a typical software engineer, more hands-on-code than a pre-sales solutions engineer.
+
+Skills interviewers look for:
+- **Understand messy real problems** and scope them with non-technical people.
+- **Integrate with imperfect existing systems** (old databases, odd APIs, spreadsheets).
+- **Prototype fast, ship, iterate** with the customer.
+- **Communicate clearly** at every level, and write simple docs.
+- **Own the outcome** end to end, including when something breaks at the customer site.
+- Solid coding, APIs, SQL, and increasingly LLM/agent skills.
+
+Typical interview shapes: a **customer scenario** ("a hospital wants X, how do you start?"), an **integration/debugging** case, **coding**, and **behavioural** questions about customers.
+
+**A good answer to "how do you start?":** clarify the real goal and who uses it → map the current workflow and data → find the smallest useful thing to ship → build a quick prototype → get feedback → harden → train users and monitor.
+
+Your best evidence: the blood bank project (**real users, real stakeholders, deployed**) and the voice assistant (fast prototype, user feedback, improved latency).
+
+## 7. Presenting to a panel
+
+- **Structure:** problem → approach → results → limits → next steps. Lead with the result.
+- Answering hard questions: **pause, restate the question, answer directly, give evidence, and say "I don't know, here's how I'd find out"** when true.
+- Never bluff. Panels spot it immediately and it costs trust.
+- Know your model's weakest point (small data, label noise) and **say it before they do**.
+
+## Interview traps
+
+- Using "we" for everything. Interviewers want to know what **you** did.
+- Stories with no result or no number.
+- Claiming AI-written work as your own understanding.
+- Vague leadership claims ("I led the team") with no example of a decision.
+
+## Check yourself
+
+<details><summary>What does STAR stand for, and which part should be longest?</summary>
+
+Situation, Task, Action, Result. The Action (what you did) should take the most time.
+</details>
+
+<details><summary>How do you make sure agent-written code is correct and maintainable?</summary>
+
+Give clear context, ask for small changes, read every diff, run and write tests, and only merge what I can explain.
+</details>
+
+<details><summary>What did the coordinators tell you that changed what you built?</summary>
+
+Answer with one real finding from your project. Prepare it now.
+</details>
+
+<details><summary>How is a forward deployed engineer different from a typical software engineer?</summary>
+
+An FDE works embedded with customers, builds and deploys in their environment, and owns solving their specific problem, rather than building one product for many users.
+</details>
+
+## Build today (hand-written, AI off)
+
+Write, by hand, **six STAR stories** (one for each row in the table above) in 5–6 lines each, with real details and honest numbers. Then write a 10-minute demo script for your voice assistant aimed at a **non-technical** customer: the problem, a live example, what it can't do yet, and how you'd deploy it. Say each story aloud once and time it.
+
+</script>
+<script type="text/plain" id="note-day-17">
+> **Why this day exists:** everything you learned is only worth something if you can **defend it out loud**. Today is practice, not new material.
+
+## 1. How to defend any bullet
+
+Use four questions for every line of every resume:
+
+1. **What:** one sentence: what did you build or do?
+2. **Why:** why this approach over the alternatives?
+3. **How:** how does it work, one level deeper than feels comfortable?
+4. **Change:** what would you do differently, and how did you know it worked?
+
+Answer shape: **claim → mechanism → evidence → limitation.** Example for the queue bullet (replace with your truth):
+
+> "I cut reply time from about 20 s to 7 s. Most of the delay was fetching five data sources one after another, so the job ran them concurrently on workers, and replies are streamed back. I measured about 20 requests before and after on the same laptop, looking at median and the slowest runs. The limit: the slowest source still sets the floor, and I haven't tested heavy concurrent load."
+
+## 2. Defending a number
+
+For every figure on the resume, be able to answer:
+
+- **Baseline:** what was it before?
+- **Measurement:** how, how many times, on what?
+- **Cause:** what specifically produced the change?
+- **Caveats:** what could make this misleading?
+
+| Number | What you must be able to say |
+|---|---|
+| **20 s → 7 s** | Which change caused it (parallel? streaming? queue?), how you measured it |
+| **2 days → 4 hours** | What was timed (report → fix deployed?), what changed in the process |
+| **10,000+ records** | Source, features, split, metric, baseline |
+| **7 days ahead** | Forecast horizon, validation method, error vs naive baseline |
+| **12,000+ users** | Unique visitors or sessions, period, analytics tool |
+| **30+ peers / 15+ beta users** | Who, how feedback was collected, what you changed |
+| **5-person team, 3 hospitals, 12+ coordinators, 20+ staff, 7-member panel, 5 data sources, 3 data types** | Names/roles, dates, your exact part |
+
+**Rule:** if you can't back a number up, **soften it** ("roughly", "about", or remove it) **before** an interviewer asks. A caught exaggeration costs more than a modest honest number.
+
+## 3. Likely questions, bullet by bullet
+
+**Community Dreams / Mello FM**
+- How does one staff post show up on both the website and app? (Day 3, 6)
+- How do you keep the staff-only write access secure? (RLS)
+- What makes a React component reusable? Show me one you wrote.
+- How did you work in a shared codebase: branching, reviews, merge conflicts?
+
+**PrimaThink: AI Full Stack Engineer**
+- Walk me through the blood bank architecture. What would break at 10× scale? (Day 8)
+- How does the model predict shortages? Features, metric, baseline? (Day 9)
+- How did CI/CD reduce fix time? (Day 7)
+- How did you gather requirements from 12 coordinators? How did you train 20 staff? (Day 16)
+
+**PrimaThink: Web Development Intern**
+- Why PHP? How is a request handled in PHP? How did you make the site responsive?
+- How did you reach 12,000 users, and how did you count them?
+
+**Multimodal AI Agent Runtime**
+- Explain RAG and which of your sources used it. What's MCP and how did you use it? (Day 12–13)
+- Is it an agent or a workflow? (Day 14)
+- Why 20 s, and what exactly made it 7 s? (Day 8)
+- How do you stop hallucinations? What if a data source is down?
+
+**Clippy**
+- How do you detect secrets? What are the false-negative risks? (Day 13)
+- How does on-device semantic search work? (Day 12, 15)
+
+**Apara**
+- What does your graphics layer translate? What did you write vs use AI for? (Day 15)
+
+**Harmony**
+- Why LSTM and BERT? How did you combine three data types? How did you evaluate? (Day 10–11)
+
+## 4. The mock interview (45 minutes)
+
+Have someone (or Claude) run this order, and answer **out loud with no notes**:
+
+| Minutes | Part |
+|---|---|
+| 0–5 | "Tell me about yourself" (60–90 s) + "Why this role?" |
+| 5–20 | Resume deep-dive: 3 bullets chosen at random, with the four questions |
+| 20–35 | One coding problem (talk while you code) |
+| 35–42 | One system design or SQL question |
+| 42–45 | Your questions for them |
+
+"Tell me about yourself" formula: **present** (MS in Robotics and AI at ASU, building AI and full-stack products) → **past** (what you built at PrimaThink and Mello FM) → **future** (why this company's role).
+
+**Questions to ask them:** what does success look like in the first 90 days? How are engineers and customers/teammates collaborating? What's the hardest problem the team is working on?
+
+## 5. Coding interview habits
+
+1. **Repeat the problem** and ask clarifying questions (input size? duplicates? empty input?).
+2. Work through **a small example** by hand.
+3. State a **brute-force solution** and its complexity.
+4. **Improve** it and say what pattern you're using (see the DSA reference page).
+5. **Code it** cleanly, narrating.
+6. **Test** with the example, an empty input, and one edge case.
+7. State **time and space complexity**.
+
+If stuck: say what you've tried, ask for a hint. Silence is worse than thinking out loud.
+
+## 6. Last-day checklist
+
+- [ ] I can explain every bullet on the resume I'm sending.
+- [ ] I have a backed-up answer for every number.
+- [ ] I wrote six STAR stories and said them aloud.
+- [ ] I can draw the blood bank and voice assistant architectures from memory.
+- [ ] I can write a SQL window function query and an `asyncio.gather` example without help.
+- [ ] I know exactly what Claude Code did and what I did on Apara.
+- [ ] I did one timed mock interview.
+
+## Check yourself (the final questions)
+
+<details><summary>Explain your voice assistant in 60 seconds to a non-technical person.</summary>
+
+Practise yours. Pattern: the problem it solves → what you can say to it → how it finds the answer (looks things up in live sources instead of guessing) → one honest limitation.
+</details>
+
+<details><summary>What is the weakest part of your own resume, and how will you handle it if asked?</summary>
+
+Pick it now (likely a number, or the Apara contribution split) and prepare an honest answer.
+</details>
+
+<details><summary>What would you build next on any one of your projects?</summary>
+
+Have one concrete improvement ready for each project, with the reason.
+</details>
+
+</script>
+<script type="text/plain" id="note-dsa">
+> **How to use this page:** for each daily DSA problem, first name the **pattern**, then use the template. Practising 2 problems a day beats cramming. Do them **by hand**, try for 30 minutes, then read a solution and **re-write it from memory** the next day.
+
+## Big-O in one table
+
+| Complexity | Feels like | Example |
+|---|---|---|
+| O(1) | instant | hash map lookup, array index |
+| O(log n) | halving | binary search |
+| O(n) | one pass | scan a list |
+| O(n log n) | sorting | `sorted()` |
+| O(n²) | nested loops | compare every pair |
+| O(2ⁿ) | all subsets | brute-force backtracking |
+
+Rule of thumb for input size n: n ≤ 20 → exponential is okay · n ≤ 10⁴ → O(n²) okay · n ≤ 10⁶ → need O(n) or O(n log n).
+
+## The process for every problem
+
+1. Restate, ask clarifying questions, try a tiny example.
+2. Brute force first. State its complexity.
+3. Ask: **what repeated work can I remove?** Which pattern below fits?
+4. Code it. Test with the example, empty input, one edge case.
+
+## Patterns
+
+### 1. Hashing (hash map / set): "have I seen this?"
+Use for lookups, counting, duplicates, pairs that sum to a target.
+
+```python
+def two_sum(nums, target):
+    seen = {}                              # value -> index
+    for i, n in enumerate(nums):
+        if target - n in seen:
+            return [seen[target - n], i]
+        seen[n] = i
+```
+O(n) time, O(n) space (vs O(n²) brute force).
+
+### 2. Two pointers: sorted arrays, pairs, palindromes
+```python
+def is_palindrome(s):
+    l, r = 0, len(s) - 1
+    while l < r:
+        if s[l] != s[r]: return False
+        l += 1; r -= 1
+    return True
+```
+Also: pair sum in a sorted array (move left up if sum too small, right down if too big).
+
+### 3. Sliding window: longest/shortest **contiguous** subarray or substring
+```python
+def longest_unique_substring(s):
+    seen, left, best = set(), 0, 0
+    for right, ch in enumerate(s):
+        while ch in seen:                  # shrink until valid again
+            seen.remove(s[left]); left += 1
+        seen.add(ch)
+        best = max(best, right - left + 1)
+    return best
+```
+
+### 4. Stack: matching, "next greater", undo
+```python
+def valid_parentheses(s):
+    pairs, stack = {")": "(", "]": "[", "}": "{"}, []
+    for ch in s:
+        if ch in pairs:
+            if not stack or stack.pop() != pairs[ch]: return False
+        else:
+            stack.append(ch)
+    return not stack
+```
+
+### 5. Binary search: sorted data, or "find the smallest value that works"
+```python
+def binary_search(a, target):
+    lo, hi = 0, len(a) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == target: return mid
+        if a[mid] < target: lo = mid + 1
+        else: hi = mid - 1
+    return -1
+```
+Powerful variant: binary search on the **answer** (for example the minimum speed/capacity that satisfies a condition).
+
+### 6. Linked list: pointer manipulation
+```python
+def reverse(head):
+    prev = None
+    while head:
+        head.next, prev, head = prev, head, head.next
+    return prev
+```
+Tricks: **slow/fast pointers** (find the middle, detect a cycle), a **dummy head** node.
+
+### 7. Trees: recursion, BFS (level by level), DFS
+```python
+def max_depth(root):                      # DFS
+    if not root: return 0
+    return 1 + max(max_depth(root.left), max_depth(root.right))
+
+from collections import deque
+def level_order(root):                    # BFS with a queue
+    if not root: return []
+    out, q = [], deque([root])
+    while q:
+        level = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            level.append(node.val)
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+        out.append(level)
+    return out
+```
+Think: "what do I need from the left and right subtrees?"
+
+### 8. Heap / priority queue: top-k, "smallest/largest so far"
+```python
+import heapq
+def top_k_frequent(nums, k):
+    from collections import Counter
+    return [x for x, _ in heapq.nlargest(k, Counter(nums).items(), key=lambda p: p[1])]
+```
+Python's `heapq` is a **min**-heap. O(log n) push/pop.
+
+### 9. Graphs: BFS (shortest path, unweighted), DFS (explore, connected components)
+```python
+def num_islands(grid):
+    rows, cols, count = len(grid), len(grid[0]), 0
+    def dfs(r, c):
+        if r < 0 or c < 0 or r >= rows or c >= cols or grid[r][c] != "1": return
+        grid[r][c] = "0"                   # mark visited
+        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)): dfs(r+dr, c+dc)
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == "1":
+                count += 1; dfs(r, c)
+    return count
+```
+Represent graphs as an **adjacency list** (`dict[node] -> list[neighbours]`). Always track **visited**. **Topological sort** orders tasks with dependencies. **Union-find** answers "are these connected?".
+
+### 10. Backtracking: generate all subsets/permutations/combinations
+```python
+def subsets(nums):
+    out = []
+    def go(i, path):
+        if i == len(nums): out.append(path[:]); return
+        go(i + 1, path)                    # skip nums[i]
+        path.append(nums[i]); go(i + 1, path); path.pop()   # take it, then undo
+    go(0, [])
+    return out
+```
+Template: **choose → explore → un-choose.**
+
+### 11. Dynamic programming: overlapping subproblems
+Recognize it: "count the ways", "minimum cost", "can you reach...". Steps: define the **state**, the **recurrence**, the **base case**; then memoize (top-down) or build a table (bottom-up).
+
+```python
+def rob(nums):                             # house robber: can't take adjacent houses
+    take, skip = 0, 0
+    for n in nums:
+        take, skip = skip + n, max(take, skip)
+    return max(take, skip)
+
+def climb_stairs(n):                       # 1 or 2 steps at a time
+    a, b = 1, 1
+    for _ in range(n - 1): a, b = b, a + b
+    return b
+```
+
+### 12. Intervals and greedy: sort first
+```python
+def merge_intervals(intervals):
+    out = []
+    for start, end in sorted(intervals):
+        if out and start <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], end)    # overlaps: extend
+        else:
+            out.append([start, end])
+    return out
+```
+**Greedy** = make the locally best choice each time. It works only when you can argue it never hurts the final answer.
+
+### 13. Tries: prefix search
+A tree where each edge is a character. Fast "words starting with…" and autocomplete. Each node holds `children` (dict) and an `is_end` flag.
+
+## Which pattern? Quick map
+
+| Clue in the problem | Try |
+|---|---|
+| "Pair/duplicate/count/anagram" | Hashing |
+| Sorted array, two ends | Two pointers |
+| "Longest/shortest subarray/substring…" | Sliding window |
+| Brackets, "next greater element" | Stack |
+| Sorted, or "minimum that satisfies" | Binary search |
+| "Top k", "k-th largest" | Heap |
+| Grid, network, dependencies | Graph BFS/DFS |
+| "All combinations/permutations" | Backtracking |
+| "Number of ways", "minimum cost" | Dynamic programming |
+| Ranges that may overlap | Sort + intervals |
+| Prefix, autocomplete | Trie |
+
+## Suggested order (matches the daily plan)
+
+Arrays & hashing → two pointers → sliding window → stack → binary search → linked list → trees → heap → graphs (×2) → 1-D DP → backtracking → intervals & greedy → tries → timed mixed sets.
+
+</script>
+
+<script>
+const PAGES = [
+  {id:"day-1",  n:1,  grp:"Full-stack",      title:"Git, the web and HTTP"},
+  {id:"day-2",  n:2,  grp:"Full-stack",      title:"JavaScript and TypeScript"},
+  {id:"day-3",  n:3,  grp:"Full-stack",      title:"React and Capacitor"},
+  {id:"day-4",  n:4,  grp:"Full-stack",      title:"Node, Express and REST"},
+  {id:"day-5",  n:5,  grp:"Full-stack",      title:"SQL from scratch"},
+  {id:"day-6",  n:6,  grp:"Full-stack",      title:"PostgreSQL and Supabase"},
+  {id:"day-7",  n:7,  grp:"Full-stack",      title:"FastAPI, CI/CD and AWS"},
+  {id:"day-8",  n:8,  grp:"Systems and ML",  title:"System design and the job queue"},
+  {id:"day-9",  n:9,  grp:"Systems and ML",  title:"Classical ML and forecasting"},
+  {id:"day-10", n:10, grp:"Systems and ML",  title:"Deep learning and LSTM"},
+  {id:"day-11", n:11, grp:"Systems and ML",  title:"Transformers, BERT and fusion"},
+  {id:"day-12", n:12, grp:"LLM and native",  title:"LLM APIs, embeddings and RAG"},
+  {id:"day-13", n:13, grp:"LLM and native",  title:"MCP, guardrails and voice"},
+  {id:"day-14", n:14, grp:"LLM and native",  title:"What agentic AI really is"},
+  {id:"day-15", n:15, grp:"LLM and native",  title:"Swift, on-device LLMs and Metal"},
+  {id:"day-16", n:16, grp:"Interview",       title:"AI coding agents, leadership and FDE"},
+  {id:"day-17", n:17, grp:"Interview",       title:"Mock drill and defending bullets"},
+  {id:"dsa",    n:0,  grp:"Reference",       title:"Data structures and algorithms patterns"}
+];
+const KEY = "study-notes-read-v1";
+const hot = window.claude && window.claude.hot;
+let READ = {};
+
+function loadLS(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveLS(){ try{ localStorage.setItem(KEY, JSON.stringify(READ)); }catch(e){} }
+function noteText(id){ const el = document.getElementById("note-"+id); return el ? el.textContent : "Note not found."; }
+function pageById(id){ return PAGES.find(p=>p.id===id); }
+
+function buildNav(){
+  let html = "", last = "";
+  PAGES.forEach(p=>{
+    if(p.grp !== last){ html += (last?'</ul>':'')+'<p class="grp">'+p.grp+'</p><ul class="nav">'; last = p.grp; }
+    html += '<li><button type="button" data-id="'+p.id+'" id="nav-'+p.id+'"><span class="n">'+(p.n||"•")+'</span><span>'+p.title+'</span><span class="ck" aria-hidden="true">✓</span></button></li>';
+  });
+  document.getElementById("navhost").innerHTML = html + "</ul>";
+}
+
+function refreshNav(current){
+  let count = 0;
+  PAGES.forEach(p=>{
+    const b = document.getElementById("nav-"+p.id);
+    const isRead = !!READ[p.id];
+    if(p.n && isRead) count++;
+    b.parentElement.classList.toggle("read", isRead);
+    b.classList.toggle("read", isRead);
+    if(p.id === current) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  document.getElementById("prog").textContent = count+" of "+PAGES.filter(p=>p.n).length+" days read";
+}
+
+function show(id, push){
+  const p = pageById(id) || PAGES[0];
+  const i = PAGES.indexOf(p);
+  const art = document.getElementById("article");
+  const label = p.n ? "Day "+p.n : "Reference";
+  art.innerHTML = '<h1>'+label+(p.n?" · ":" · ")+p.title+'</h1>' + marked.parse(noteText(p.id));
+
+  // wrap tables so wide ones scroll inside their own box
+  art.querySelectorAll("table").forEach(t=>{ const w=document.createElement("div"); w.className="tw"; t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+  // "On this page" list from the h2 headings
+  const heads = [...art.querySelectorAll("h2")];
+  if(heads.length > 2){
+    const toc = document.createElement("div"); toc.className = "toc";
+    toc.innerHTML = '<b>On this page</b><ol>'+heads.map((h,k)=>'<li><button type="button" data-h="'+k+'">'+h.textContent.replace(/^\d+\.\s*/,"")+'</button></li>').join("")+'</ol>';
+    const bq = art.querySelector("blockquote");
+    (bq ? bq : art.querySelector("h1")).insertAdjacentElement("afterend", toc);
+    toc.addEventListener("click", e=>{ const b=e.target.closest("button[data-h]"); if(b) heads[+b.dataset.h].scrollIntoView({block:"start"}); });
+  }
+
+  document.getElementById("crumb").textContent = p.grp;
+  const prev = PAGES[i-1], next = PAGES[i+1];
+  document.getElementById("foot").innerHTML =
+    (prev?'<button class="btn" type="button" data-go="'+prev.id+'">← '+(prev.n?"Day "+prev.n:"Reference")+'</button>':'<span></span>')+
+    '<button class="btn '+(READ[p.id]?'done':'primary')+'" type="button" id="markbtn">'+(READ[p.id]?"✓ Marked as read":"Mark as read")+'</button>'+
+    (next?'<button class="btn" type="button" data-go="'+next.id+'">'+(next.n?"Day "+next.n:"Reference")+' →</button>':'<span></span>');
+
+  document.title = label + " · " + p.title + " · Study notes";
+  if(push !== false){ try{ history.replaceState(null,"","#"+p.id); }catch(e){ location.hash = p.id; } }
+  refreshNav(p.id);
+  closeMenu();
+  window.scrollTo(0,0);
+  document.querySelector(".main").scrollTop = 0;
+  current = p.id;
+}
+
+let current = null;
+
+function openMenu(){ document.getElementById("side").classList.add("open"); document.getElementById("scrim").classList.add("open"); document.getElementById("menubtn").setAttribute("aria-expanded","true"); }
+function closeMenu(){ document.getElementById("side").classList.remove("open"); document.getElementById("scrim").classList.remove("open"); document.getElementById("menubtn").setAttribute("aria-expanded","false"); }
+
+document.addEventListener("click", e=>{
+  const nb = e.target.closest("#navhost button[data-id]"); if(nb){ show(nb.dataset.id); return; }
+  const go = e.target.closest("button[data-go]"); if(go){ show(go.dataset.go); return; }
+  if(e.target.id === "markbtn"){
+    if(READ[current]) delete READ[current]; else READ[current] = true;
+    saveLS(); show(current, false); return;
+  }
+  if(e.target.id === "menubtn") { openMenu(); return; }
+  if(e.target.id === "scrim") closeMenu();
+});
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape") closeMenu();
+  if(e.target.closest("input,textarea,button,summary")) return;
+  const i = PAGES.findIndex(p=>p.id===current);
+  if(e.key === "ArrowRight" && PAGES[i+1]) show(PAGES[i+1].id);
+  if(e.key === "ArrowLeft" && PAGES[i-1]) show(PAGES[i-1].id);
+});
+window.addEventListener("hashchange", ()=>{ const id = location.hash.slice(1); if(id && id !== current && pageById(id)) show(id, false); });
+
+function start(d){
+  READ = (d && d.read) ? d.read : loadLS();
+  buildNav();
+  const wanted = location.hash.slice(1);
+  let first = pageById(wanted) ? wanted : null;
+  if(!first){ const unread = PAGES.find(p=>p.n && !READ[p.id]); first = (unread || PAGES[0]).id; }
+  marked.setOptions({gfm:true, breaks:false});
+  show(first, false);
+}
+if(hot && hot.snapshot) hot.snapshot(()=>({read:READ}));
+if(hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>

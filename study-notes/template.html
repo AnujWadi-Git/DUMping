@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study notes</title>
+<meta name="claude:search" content="Plain-language study notes for a software, AI and forward-deployed engineering interview: one page per topic covering Git and HTTP, JavaScript and TypeScript, React, Node, SQL, PostgreSQL, FastAPI, system design, machine learning, LSTM and BERT, RAG, MCP, agentic AI, Swift and graphics, behavioural stories and a data structures cheat sheet. Each page has worked examples, interview traps and self-check questions with answers. Also called a cheat sheet or interview prep handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+/* Layout idea: a fixed contents column on the left, one long readable note on the right, one day at a time. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface2:#eaeef4; --ink:#141b27; --muted:#5a6578; --line:#d5dbe5;
+  --accent:#c93d17; --accent-soft:#fbe9e3;
+  --code-bg:#eef1f6; --good:#1b7a50;
+  --font-display:"Archivo",system-ui,sans-serif;
+  --font-body:"Source Serif 4",Georgia,serif;
+  --font-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141c; --surface:#161f2e; --surface2:#1d2839; --ink:#e7ecf4; --muted:#9aa7bb; --line:#2a3548;
+    --accent:#ff8259; --accent-soft:#2b1d19; --code-bg:#0c1119; --good:#55c995;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --surface:#161f2e; --surface2:#1d2839; --ink:#e7ecf4; --muted:#9aa7bb; --line:#2a3548;
+  --accent:#ff8259; --accent-soft:#2b1d19; --code-bg:#0c1119; --good:#55c995;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--font-body);-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:22px 16px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font:800 22px/1.1 var(--font-display);margin:0 6px 4px}
+.prog{font:13px var(--font-mono);color:var(--muted);margin:0 6px 18px}
+.grp{font:600 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 6px 6px}
+.nav{list-style:none;margin:0;padding:0}
+.nav button{display:grid;grid-template-columns:28px 1fr 16px;gap:6px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 8px;cursor:pointer;font:500 15px/1.3 var(--font-ui)}
+.nav button:hover{background:var(--surface2)}
+.nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.nav .n{font:500 13px var(--font-mono);color:var(--muted)}
+.nav .ck{font:600 13px var(--font-mono);color:var(--good);visibility:hidden}
+.nav .read .ck{visibility:visible}
+
+.main{padding:36px 28px 80px;min-width:0}
+.top{max-width:70ch;margin:0 auto 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.menubtn{display:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font:500 14px var(--font-ui);cursor:pointer;min-height:40px}
+.crumb{font:12px var(--font-mono);color:var(--muted)}
+article{max-width:70ch;margin:0 auto}
+article h1{font:800 clamp(30px,5vw,42px)/1.08 var(--font-display);margin:10px 0 18px;text-wrap:balance;letter-spacing:-.01em}
+article h2{font:700 25px/1.2 var(--font-display);margin:44px 0 10px;padding-top:16px;border-top:1px solid var(--line);text-wrap:balance}
+article h3{font:700 19px/1.3 var(--font-display);margin:28px 0 6px}
+article p{margin:12px 0}
+article ul,article ol{padding-left:24px}
+article li{margin:6px 0}
+article a{color:var(--accent)}
+article strong{font-weight:600}
+article hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+article code{font:0.86em var(--font-mono);background:var(--code-bg);padding:2px 5px;border-radius:5px}
+article pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:16px 0;line-height:1.5}
+article pre code{background:none;padding:0;font-size:14px;display:block;white-space:pre}
+article blockquote{margin:16px 0;padding:12px 16px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:6px;font-family:var(--font-ui);font-size:16px;line-height:1.55}
+article blockquote p{margin:4px 0}
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+article table{border-collapse:collapse;width:100%;min-width:520px;font:15px/1.45 var(--font-ui)}
+article th,article td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+article th{background:var(--surface2);font:600 12px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+article tr:last-child td{border-bottom:0}
+article td code,article th code{font-size:.85em}
+article details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+article details summary{cursor:pointer;padding:12px 0;font:600 16px/1.4 var(--font-ui);list-style:none;display:flex;gap:10px;align-items:baseline}
+article details summary::-webkit-details-marker{display:none}
+article details summary::before{content:"+";font:600 16px var(--font-mono);color:var(--accent);flex:none;width:14px}
+article details[open] summary::before{content:"−"}
+article details[open]{padding-bottom:6px}
+article details > :not(summary){font-family:var(--font-ui);font-size:16px}
+article details pre{font-size:14px}
+
+.toc{font:14px/1.4 var(--font-ui);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 8px}
+.toc b{font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+.toc li{margin:3px 0;break-inside:avoid}
+.toc button{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);text-align:left;font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.toc button:hover{text-decoration-color:var(--accent)}
+
+.foot{max-width:70ch;margin:44px auto 0;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;cursor:pointer;font:500 15px var(--font-ui);min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.done{background:var(--good);color:#fff;border-color:var(--good)}
+.noscript{max-width:70ch;margin:40px auto;padding:0 20px;font-family:var(--font-ui)}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100%;z-index:20;transform:translateX(-102%);transition:transform .18s ease;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .side.open{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15}
+  .scrim.open{display:block}
+  .menubtn{display:inline-block}
+  .main{padding:20px 16px 60px}
+  .toc ol{columns:1}
+  body{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Notes contents">
+    <p class="brand">Study notes</p>
+    <p class="prog" id="prog"></p>
+    <div id="navhost"></div>
+  </nav>
+  <div class="main">
+    <div class="top">
+      <button class="menubtn" id="menubtn" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+      <span class="crumb" id="crumb"></span>
+    </div>
+    <article id="article"></article>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+<noscript><p class="noscript">These notes need JavaScript to display.</p></noscript>
+
+<!--NOTES-->
+
+<script>
+const PAGES = [
+  {id:"day-1",  n:1,  grp:"Full-stack",      title:"Git, the web and HTTP"},
+  {id:"day-2",  n:2,  grp:"Full-stack",      title:"JavaScript and TypeScript"},
+  {id:"day-3",  n:3,  grp:"Full-stack",      title:"React and Capacitor"},
+  {id:"day-4",  n:4,  grp:"Full-stack",      title:"Node, Express and REST"},
+  {id:"day-5",  n:5,  grp:"Full-stack",      title:"SQL from scratch"},
+  {id:"day-6",  n:6,  grp:"Full-stack",      title:"PostgreSQL and Supabase"},
+  {id:"day-7",  n:7,  grp:"Full-stack",      title:"FastAPI, CI/CD and AWS"},
+  {id:"day-8",  n:8,  grp:"Systems and ML",  title:"System design and the job queue"},
+  {id:"day-9",  n:9,  grp:"Systems and ML",  title:"Classical ML and forecasting"},
+  {id:"day-10", n:10, grp:"Systems and ML",  title:"Deep learning and LSTM"},
+  {id:"day-11", n:11, grp:"Systems and ML",  title:"Transformers, BERT and fusion"},
+  {id:"day-12", n:12, grp:"LLM and native",  title:"LLM APIs, embeddings and RAG"},
+  {id:"day-13", n:13, grp:"LLM and native",  title:"MCP, guardrails and voice"},
+  {id:"day-14", n:14, grp:"LLM and native",  title:"What agentic AI really is"},
+  {id:"day-15", n:15, grp:"LLM and native",  title:"Swift, on-device LLMs and Metal"},
+  {id:"day-16", n:16, grp:"Interview",       title:"AI coding agents, leadership and FDE"},
+  {id:"day-17", n:17, grp:"Interview",       title:"Mock drill and defending bullets"},
+  {id:"dsa",    n:0,  grp:"Reference",       title:"Data structures and algorithms patterns"}
+];
+const KEY = "study-notes-read-v1";
+const hot = window.claude && window.claude.hot;
+let READ = {};
+
+function loadLS(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveLS(){ try{ localStorage.setItem(KEY, JSON.stringify(READ)); }catch(e){} }
+function noteText(id){ const el = document.getElementById("note-"+id); return el ? el.textContent : "Note not found."; }
+function pageById(id){ return PAGES.find(p=>p.id===id); }
+
+function buildNav(){
+  let html = "", last = "";
+  PAGES.forEach(p=>{
+    if(p.grp !== last){ html += (last?'</ul>':'')+'<p class="grp">'+p.grp+'</p><ul class="nav">'; last = p.grp; }
+    html += '<li><button type="button" data-id="'+p.id+'" id="nav-'+p.id+'"><span class="n">'+(p.n||"•")+'</span><span>'+p.title+'</span><span class="ck" aria-hidden="true">✓</span></button></li>';
+  });
+  document.getElementById("navhost").innerHTML = html + "</ul>";
+}
+
+function refreshNav(current){
+  let count = 0;
+  PAGES.forEach(p=>{
+    const b = document.getElementById("nav-"+p.id);
+    const isRead = !!READ[p.id];
+    if(p.n && isRead) count++;
+    b.parentElement.classList.toggle("read", isRead);
+    b.classList.toggle("read", isRead);
+    if(p.id === current) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  document.getElementById("prog").textContent = count+" of "+PAGES.filter(p=>p.n).length+" days read";
+}
+
+function show(id, push){
+  const p = pageById(id) || PAGES[0];
+  const i = PAGES.indexOf(p);
+  const art = document.getElementById("article");
+  const label = p.n ? "Day "+p.n : "Reference";
+  art.innerHTML = '<h1>'+label+(p.n?" · ":" · ")+p.title+'</h1>' + marked.parse(noteText(p.id));
+
+  // wrap tables so wide ones scroll inside their own box
+  art.querySelectorAll("table").forEach(t=>{ const w=document.createElement("div"); w.className="tw"; t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+  // "On this page" list from the h2 headings
+  const heads = [...art.querySelectorAll("h2")];
+  if(heads.length > 2){
+    const toc = document.createElement("div"); toc.className = "toc";
+    toc.innerHTML = '<b>On this page</b><ol>'+heads.map((h,k)=>'<li><button type="button" data-h="'+k+'">'+h.textContent.replace(/^\d+\.\s*/,"")+'</button></li>').join("")+'</ol>';
+    const bq = art.querySelector("blockquote");
+    (bq ? bq : art.querySelector("h1")).insertAdjacentElement("afterend", toc);
+    toc.addEventListener("click", e=>{ const b=e.target.closest("button[data-h]"); if(b) heads[+b.dataset.h].scrollIntoView({block:"start"}); });
+  }
+
+  document.getElementById("crumb").textContent = p.grp;
+  const prev = PAGES[i-1], next = PAGES[i+1];
+  document.getElementById("foot").innerHTML =
+    (prev?'<button class="btn" type="button" data-go="'+prev.id+'">← '+(prev.n?"Day "+prev.n:"Reference")+'</button>':'<span></span>')+
+    '<button class="btn '+(READ[p.id]?'done':'primary')+'" type="button" id="markbtn">'+(READ[p.id]?"✓ Marked as read":"Mark as read")+'</button>'+
+    (next?'<button class="btn" type="button" data-go="'+next.id+'">'+(next.n?"Day "+next.n:"Reference")+' →</button>':'<span></span>');
+
+  document.title = label + " · " + p.title + " · Study notes";
+  if(push !== false){ try{ history.replaceState(null,"","#"+p.id); }catch(e){ location.hash = p.id; } }
+  refreshNav(p.id);
+  closeMenu();
+  window.scrollTo(0,0);
+  document.querySelector(".main").scrollTop = 0;
+  current = p.id;
+}
+
+let current = null;
+
+function openMenu(){ document.getElementById("side").classList.add("open"); document.getElementById("scrim").classList.add("open"); document.getElementById("menubtn").setAttribute("aria-expanded","true"); }
+function closeMenu(){ document.getElementById("side").classList.remove("open"); document.getElementById("scrim").classList.remove("open"); document.getElementById("menubtn").setAttribute("aria-expanded","false"); }
+
+document.addEventListener("click", e=>{
+  const nb = e.target.closest("#navhost button[data-id]"); if(nb){ show(nb.dataset.id); return; }
+  const go = e.target.closest("button[data-go]"); if(go){ show(go.dataset.go); return; }
+  if(e.target.id === "markbtn"){
+    if(READ[current]) delete READ[current]; else READ[current] = true;
+    saveLS(); show(current, false); return;
+  }
+  if(e.target.id === "menubtn") { openMenu(); return; }
+  if(e.target.id === "scrim") closeMenu();
+});
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape") closeMenu();
+  if(e.target.closest("input,textarea,button,summary")) return;
+  const i = PAGES.findIndex(p=>p.id===current);
+  if(e.key === "ArrowRight" && PAGES[i+1]) show(PAGES[i+1].id);
+  if(e.key === "ArrowLeft" && PAGES[i-1]) show(PAGES[i-1].id);
+});
+window.addEventListener("hashchange", ()=>{ const id = location.hash.slice(1); if(id && id !== current && pageById(id)) show(id, false); });
+
+function start(d){
+  READ = (d && d.read) ? d.read : loadLS();
+  buildNav();
+  const wanted = location.hash.slice(1);
+  let first = pageById(wanted) ? wanted : null;
+  if(!first){ const unread = PAGES.find(p=>p.n && !READ[p.id]); first = (unread || PAGES[0]).id; }
+  marked.setOptions({gfm:true, breaks:false});
+  show(first, false);
+}
+if(hot && hot.snapshot) hot.snapshot(()=>({read:READ}));
+if(hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>
